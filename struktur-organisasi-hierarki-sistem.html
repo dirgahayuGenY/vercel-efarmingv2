@@ -416,9 +416,6 @@
       line-height: 1.3;
     }
 
-    .tag-emerald { background: var(--n-green-tag); color: var(--n-green-fg); }
-    .tag-sky { background: var(--n-blue-tag); color: var(--n-blue-fg); }
-    .tag-amber { background: var(--n-amber-tag); color: var(--n-amber-fg); }
     .tag-gray { background: var(--n-gray-bg); color: var(--n-gray-fg); }
 
     /* Notion Center Peek Modals */
@@ -780,7 +777,8 @@
         <a class="nav-pill" href="activity-diagram-alur-pendaftaran-petani.html">1. Petani</a>
         <a class="nav-pill" href="activity-diagram-alur-pendaftaran-lahan.html">2. Lahan &amp; Luar SK</a>
         <a class="nav-pill" href="activity-diagram-alur-tebu-overbooking.html">3. TS &amp; Overbooking</a>
-        <a class="nav-pill is-current" href="struktur-organisasi-hierarki-sistem.html">4. Struktur Organisasi</a>
+        <a class="nav-pill" href="activity-diagram-alur-fast-track.html">4. Fast Track</a>
+        <a class="nav-pill is-current" href="struktur-organisasi-hierarki-sistem.html">5. Struktur Organisasi</a>
       </div>
     </nav>
 
@@ -797,7 +795,7 @@
         </div>
         <div>
           <h1>Struktur Organisasi Hierarki Sistem — e-Farming V2</h1>
-          <div class="brand-sub">Klik card jabatan untuk membuka detail kewenangan RBAC, SK Areal &amp; batas tugas.</div>
+          <div class="brand-sub">Klik card jabatan untuk membuka detail hak akses, pelaporan &amp; kewenangan di dalam modal.</div>
         </div>
       </div>
 
@@ -806,10 +804,11 @@
           <button type="button" class="btn is-active" data-phase="ALL">Semua</button>
           <button type="button" class="btn" data-phase="T0">T0–T1 Pusat &amp; Reg</button>
           <button type="button" class="btn" data-phase="T2">T2 Cluster</button>
-          <button type="button" class="btn" data-phase="T3">T3 Pimpinan PG</button>
-          <button type="button" class="btn" data-phase="T4">T4 Asman</button>
-          <button type="button" class="btn" data-phase="T5">T5 Pelaksana</button>
-          <button type="button" class="btn" data-phase="T6">T6 Mitra</button>
+          <button type="button" class="btn" data-phase="T3">T3 Pimpinan Unit</button>
+          <button type="button" class="btn" data-phase="T4">T4 Manager Unit</button>
+          <button type="button" class="btn" data-phase="T5">T5 Supervisor</button>
+          <button type="button" class="btn" data-phase="T6">T6 Pelaksana</button>
+          <button type="button" class="btn" data-phase="T7">T7 Mitra</button>
         </div>
 
         <div class="zoom-group" aria-label="Kontrol Zoom Diagram">
@@ -832,15 +831,15 @@
         <div class="legend-compact">
           <span class="legend-item">
             <svg width="22" height="14" viewBox="0 0 22 14"><rect x="1" y="2" width="20" height="10" rx="3" fill="#fcf8ed" stroke="#e6cf98" stroke-width="1.5"/></svg>
-            Pimpinan &amp; Approver
+            Pimpinan &amp; Pengendali Unit
           </span>
           <span class="legend-item">
             <svg width="22" height="14" viewBox="0 0 22 14"><rect x="1" y="2" width="20" height="10" rx="3" fill="#eef5fa" stroke="#bcd4e6" stroke-width="1.5"/></svg>
-            Pusat / QA / Spasial
+            Pusat / MKSO / QA &amp; Puslit
           </span>
           <span class="legend-item">
             <svg width="22" height="14" viewBox="0 0 22 14"><rect x="1" y="2" width="20" height="10" rx="3" fill="#ffffff" stroke="#bfd7c6" stroke-width="1.5"/></svg>
-            Operasional Tanaman / Lapangan
+            Operasional Tanaman &amp; Lapangan
           </span>
           <span class="legend-item">
             <svg width="22" height="14" viewBox="0 0 22 14"><rect x="1" y="2" width="20" height="10" rx="3" fill="#f7f7f5" stroke="#d3d1cb" stroke-width="1.5"/></svg>
@@ -852,10 +851,10 @@
           </span>
           <span class="legend-item">
             <svg width="24" height="10" viewBox="0 0 24 10"><path d="M1 5h20" stroke="#9065b0" stroke-width="1.6" stroke-dasharray="4 3"/></svg>
-            Koordinasi / Non-Login
+            Koordinasi / Laporan / Non-Login
           </span>
         </div>
-        <span id="active-phase-badge" class="phase-badge-pill">7 Tingkat · 22 Peran Organisasi (Klik untuk detail)</span>
+        <span id="active-phase-badge" class="phase-badge-pill">8 Tingkat · 23 Peran Organisasi (Klik untuk detail)</span>
       </div>
 
       <div class="canvas-scroll" id="canvas-scroll">
@@ -876,28 +875,21 @@
               <span id="insp-code">ATURAN HIERARKI</span>
               <span id="insp-lane-badge">SK DIREKSI &amp; RBAC V2</span>
             </div>
-            <h2 id="insp-title">Aturan Hierarki Sistem &amp; Pemisahan Tugas</h2>
+            <h2 id="insp-title">Aturan Hierarki Sistem &amp; Kewenangan Utama</h2>
           </div>
           <button type="button" class="inspector-close" id="close-inspector" title="Tutup Popup (Esc)" aria-label="Tutup popup">✕</button>
         </div>
       </div>
       <div class="inspector-body" id="insp-body">
         <div class="insp-block">
-          <div class="insp-block-label">Prinsip Arsitektur Organisasi (<code>units</code> &amp; <code>pegawai</code>)</div>
+          <div class="insp-block-label">Prinsip Hierarki &amp; Hak Akses Pusat / Cluster / Unit</div>
           <ul class="insp-list">
-            <li><strong>Tree Unit Anti-Cycle:</strong> <code>REGION &rarr; CLUSTER (8) &rarr; PABRIK_GULA (36) / KEBUN (15)</code>, diturunkan ke <code>afdeling</code> (<code>KODE_PG-AFD</code> untuk SGN; <code>UNIT-SUB_UNIT-AFD</code> untuk MKSO).</li>
-            <li><strong>Atasan Asmud Wajib (<code>supervisor_id</code>):</strong> Setiap <code>Asmud</code> wajib memiliki <code>supervisor_id &rarr; Asman</code> aktif pada PG yang sama, dengan wilayah desa BPS ditetapkan oleh <strong>SK Areal</strong>.</li>
-            <li><strong>Separation of Duties:</strong> Jabatan pimpinan (<code>GM PG</code>, <code>CH</code>, <code>RH</code>, <code>Manager QC</code>) tidak otomatis mewarisi izin input teknis bawahan atau menyetujui kontrak awal secara berjenjang.</li>
-            <li><strong>Keamanan Keycloak SSO:</strong> Hak akses terikat pada unit dan masa berlaku penugasan (kedaluwarsa otomatis), dikelola terpusat oleh <code>Admin Pusat</code>.</li>
-          </ul>
-        </div>
-        <div class="insp-block">
-          <div class="insp-block-label">Empat Jalur Approval &amp; Keputusan Lintas Hierarki</div>
-          <ul class="insp-list">
-            <li><strong>Pendaftaran Pihak &amp; Lahan TR:</strong> CS Tanaman &rarr; GPS &amp; Asmud &rarr; Mapper (<code>0 m²</code> &amp; satelit) &rarr; <strong>Kontrak 1 Tahap Asman Tanaman</strong> (tanpa GM/CH).</li>
-            <li><strong>Permintaan Areal &amp; Sengketa Wilayah:</strong> Pasca-<code>SELESAI</code>, rantai <code>Asmud &rarr; Asman &rarr; Mgr Tanaman &rarr; Cluster Head</code> (+ <code>CH Pemohon</code> bila lintas cluster/region; RH hanya laporan). Sengketa wilayah diputus <em>Asman</em> (1 unit) atau <em>CH</em> (lintas unit).</li>
-            <li><strong>Tebu Benih TS &amp; Overbooking 2 Arah:</strong> Eksklusif <code>TS</code>: Op. Tanaman &rarr; GPS &rarr; Mapper &rarr; Validasi Atribut Asmud (<code>2.1</code>) &rarr; Kontrak &amp; Review Asman (<em>Asmud info saja</em>) &rarr; <strong>Mgr Tanaman (Tahap 1)</strong> &rarr; <strong>Mgr QC (Tahap 2 Final)</strong>.</li>
-            <li><strong>Fast Track Masa Giling:</strong> Dibuka <strong>Tanaman HO</strong> saat start giling &rarr; CS/Juru Tulis PG input + update PRODIS &rarr; Asman PG &rarr; validasi Mgr Tanaman &amp; Mgr QA &rarr; otorisasi final <strong>Manager QA</strong> &rarr; assign kontrak oleh Mgr Tanaman &amp; QC.</li>
+            <li><strong>Pusat (`T0`):</strong> <code>Divisi TR</code> memiliki hak akses <strong>Report data petani &amp; semua data lahan TR</strong>; <code>HO MKSO</code> memiliki hak akses <strong>laporan semua tebu TS milik MKSO</strong>; <code>Admin Pusat</code> mengelola akun Keycloak &amp; master organisasi.</li>
+            <li><strong>Cluster (`T2`):</strong> <code>Cluster Head (CH)</code> hanya berwenang <strong>melihat laporan sesuai Cluster-nya</strong> (jabatan <em>Manajer QA Cluster</em> tidak ada).</li>
+            <li><strong>Pimpinan Unit (`T3`) &amp; Manager (`T4`):</strong> Pimpinan Unit terdiri dari <strong>GM Pabrik Gula</strong> dan <strong>GM Kebun</strong>. Di bawahnya terdapat 3 Manager: <strong>Manajer Tanaman Unit</strong>, <strong>Manager QA Pabrik Gula</strong> (sama dengan <em>Manager QC / Kepala QC Unit</em>), dan <strong>Puslit MKSO</strong> (<em>proses Overbooking 2 Arah &amp; laporan semua tebu benih</em>).</li>
+            <li><strong>Pembatalan Kontrak Lahan:</strong> Dilakukan oleh <strong>Manajer Tanaman (PG/Kebun)</strong> dan <strong>Manager QA / QC Pabrik Gula</strong>.</li>
+            <li><strong>Supervisor (`T5`):</strong> <code>Asman QA / CS QC</code> hanya memiliki hak akses <strong>laporan saja (Read-Only)</strong> tanpa action mendelegasikan survei GPX ke Operator GPS.</li>
+            <li><strong>Atasan Asmud (`supervisor_id`):</strong> Setiap <code>Asmud</code> terikat ke <code>Asman Tanaman</code> aktif di PG yang sama sesuai SK Areal desa BPS.</li>
           </ul>
         </div>
       </div>
@@ -938,7 +930,7 @@
         <div class="insp-block">
           <div class="insp-block-label">Kantor Pusat &amp; Cakupan Anak Usaha</div>
           <p style="margin:0;">
-            Kantor Pusat menaungi <strong>21 Divisi, Bagian MKSO &amp; Pusat Penelitian</strong> (<em>Divisi Tanaman, Quality Assurance, Tebu Rakyat, Teknologi Informasi, Bagian Business Support &amp; Operasional I–II MKSO, Pusat Penelitian, dll.</em>). Sistem juga menyiapkan integrasi <strong>6 PG RNI 1 &amp; RNI 2</strong> (daftar pembagian final menunggu pengesahan master unit <code>FR-013</code>).
+            Kantor Pusat menaungi <strong>21 Divisi, Bagian MKSO &amp; Pusat Penelitian</strong> (<em>Divisi Tanaman, Divisi Tebu Rakyat, Divisi QA, TI, Bagian MKSO, Pusat Penelitian, dll.</em>). Sistem juga menyiapkan integrasi <strong>6 PG RNI 1 &amp; RNI 2</strong> (daftar pembagian final menunggu pengesahan master unit <code>FR-013</code>).
           </p>
         </div>
       </div>
@@ -949,25 +941,26 @@
     (function () {
       const SVG_NS = 'http://www.w3.org/2000/svg';
 
-      const TOTAL_W = 1460;
-      const TOTAL_H = 904;
+      const TOTAL_W = 1520;
+      const TOTAL_H = 1004;
 
-      // 7 Clean Horizontal Tier Bands
+      // 8 Clean Horizontal Hierarchical Tiers (T0..T7)
       const PHASES = [
-        { id: 'T0', label: 'T0 · PUSAT (HO)',     y1: 12,  y2: 128, bg: '#fafaf9', strip: '#e8e7e4' },
-        { id: 'T1', label: 'T1 · REGIONAL/KSO',   y1: 128, y2: 244, bg: '#f7f9fc', strip: '#e2ebf3' },
-        { id: 'T2', label: 'T2 · CLUSTER (8)',    y1: 244, y2: 368, bg: '#fcfaf5', strip: '#f4ebda' },
-        { id: 'T3', label: 'T3 · PIMPINAN PG',    y1: 368, y2: 494, bg: '#ffffff', strip: '#e5efe8' },
-        { id: 'T4', label: 'T4 · SUPERVISOR',     y1: 494, y2: 618, bg: '#f8faf8', strip: '#e2ede6' },
-        { id: 'T5', label: 'T5 · PELAKSANA',      y1: 618, y2: 760, bg: '#ffffff', strip: '#eef2f6' },
-        { id: 'T6', label: 'T6 · MITRA',          y1: 760, y2: 904, bg: '#fafaf9', strip: '#e9e9e7' }
+        { id: 'T0', label: 'T0 · PUSAT (HO)',     y1: 12,  y2: 124, bg: '#fafaf9', strip: '#e8e7e4' },
+        { id: 'T1', label: 'T1 · REGIONAL',       y1: 124, y2: 236, bg: '#f7f9fc', strip: '#e2ebf3' },
+        { id: 'T2', label: 'T2 · CLUSTER (8)',    y1: 236, y2: 356, bg: '#fcfaf5', strip: '#f4ebda' },
+        { id: 'T3', label: 'T3 · PIMPINAN UNIT',  y1: 356, y2: 476, bg: '#ffffff', strip: '#e5efe8' },
+        { id: 'T4', label: 'T4 · MANAGER UNIT',   y1: 476, y2: 600, bg: '#f8faf8', strip: '#e2ede6' },
+        { id: 'T5', label: 'T5 · SUPERVISOR',     y1: 600, y2: 724, bg: '#ffffff', strip: '#eef2f6' },
+        { id: 'T6', label: 'T6 · PELAKSANA',      y1: 724, y2: 862, bg: '#fafaf9', strip: '#f1f1ef' },
+        { id: 'T7', label: 'T7 · MITRA',          y1: 862, y2: 996, bg: '#ffffff', strip: '#e9e9e7' }
       ];
 
-      // 22 Simplified, Crisp Organizational Nodes (Details stay cleanly inside Click Modal)
+      // 23 Simple, High-Readability Nodes (Details open in Modal)
       const NODES = [
-        // TIER 0: PUSAT
+        // TIER 0: PUSAT (HO)
         {
-          id: 'HO_ADMIN', cx: 260, cy: 70, w: 204, h: 66, phase: 'T0', variant: 'system',
+          id: 'HO_ADMIN', cx: 204, cy: 68, w: 230, h: 66, phase: 'T0', variant: 'system',
           code: 'T0 · IAM', title: 'Admin Pusat (IAM / SSO)', sub: 'Akun, Role & Alih Tugas',
           scope: 'Nasional (Keycloak Enterprise SSO)',
           summary: 'Pengelola otentikasi dan penugasan organisasi pusat di Keycloak SSO. Mengatur master units, positions, pegawai, masa berlaku akses, reset sandi wajib ganti, serta pengalihan pekerjaan tertunda.',
@@ -985,10 +978,25 @@
           ref: 'SRS FR-001..004, units_rbac.md, pegawai_rbac.md'
         },
         {
-          id: 'HO_TAN', cx: 730, cy: 70, w: 218, h: 66, phase: 'T0', variant: 'actor',
-          code: 'T0 · HO', title: 'Divisi Tanaman (HO)', sub: 'SK Areal & Buka Fast Track',
+          id: 'HO_TR', cx: 486, cy: 68, w: 230, h: 66, phase: 'T0', variant: 'system',
+          code: 'T0 · DIV TR', title: 'Divisi TR (Tebu Rakyat)', sub: 'Report Data Petani & Lahan TR',
+          scope: 'Nasional (Divisi Tebu Rakyat Kantor Pusat)',
+          summary: 'Divisi Tebu Rakyat di tingkat Kantor Pusat dengan hak akses monitoring dan pelaporan nasional atas seluruh data pihak/petani mitra serta seluruh data lahan kategori Tebu Rakyat (TR).',
+          actor: 'Divisi Tebu Rakyat (HO)',
+          authorities: [
+            'Report Data Petani nasional (profil individu, kelompok tani, koperasi, perusahaan & status verifikasi).',
+            'Report Semua Data Lahan TR nasional (status pengajuan, luas areal, kontrak & realisasi).'
+          ],
+          limits: [
+            'Akses bersifat pelaporan/monitoring (Read-Only); tidak mengubah data pendaftaran, geometri poligon, atau kontrak di tingkat unit PG.'
+          ],
+          ref: 'SK Direksi Lampiran 71 (#7 Divisi Tebu Rakyat), Arahan Struktur Organisasi'
+        },
+        {
+          id: 'HO_TAN', cx: 768, cy: 68, w: 230, h: 66, phase: 'T0', variant: 'actor',
+          code: 'T0 · TAN', title: 'Divisi Tanaman (HO)', sub: 'SK Areal & Fast Track',
           scope: 'Nasional (Divisi Tanaman Kantor Pusat)',
-          summary: 'Otoritas bisnis tanaman di Kantor Pusat yang menetapkan SK Areal wilayah kerja Asmud (v1; v2 dibahas dengan RH) serta membuka jalur Fast Track masa giling per PG.',
+          summary: 'Otoritas bisnis tanaman di Kantor Pusat yang menetapkan SK Areal wilayah kerja Asmud serta membuka jalur Fast Track masa giling per PG.',
           actor: 'Divisi Tanaman / Tanaman HO',
           authorities: [
             'Penetap SK Areal resmi pembagian desa BPS ke wilayah kerja Asmud dan periode aktifnya.',
@@ -1002,215 +1010,209 @@
           ref: 'Definisi-SK-Areal-dan-Wilayah-Kerja-Asmud.md, MoM 17 Nov 2026 §2.1'
         },
         {
-          id: 'HO_QA', cx: 1200, cy: 70, w: 216, h: 66, phase: 'T0', variant: 'system',
-          code: 'T0 · QA/TI', title: 'Divisi QA & TI Pusat', sub: 'Mutu, PRODIS, SAP & AI',
+          id: 'HO_QA', cx: 1050, cy: 68, w: 230, h: 66, phase: 'T0', variant: 'system',
+          code: 'T0 · QA/TI', title: 'Divisi QA & TI Pusat', sub: 'Mutu, PRODIS & SAP ERP',
           scope: 'Nasional (Divisi QA & Divisi Teknologi Informasi)',
-          summary: 'Penanggung jawab standar QA nasional, integrasi PRODIS Pusat (5 cakupan data) & SAP ERP, engine spasial PostGIS (0 m² overlap) & citra Sentinel-2 (ambang 30%), serta kesiapan 6 PG RNI 1 & RNI 2.',
+          summary: 'Penanggung jawab kebijakan QA nasional, integrasi PRODIS Pusat (5 cakupan data) & SAP ERP, engine spasial PostGIS (overlap 0 m²), serta kesiapan 6 PG RNI 1 & RNI 2.',
           actor: 'Divisi Quality Assurance & Divisi TI Pusat',
           authorities: [
-            'Menetapkan kebijakan mutu nasional & parameter evaluasi spasial (0 m² overlap, 30% satelit).',
+            'Menetapkan kebijakan mutu nasional & parameter evaluasi spasial PostGIS (toleransi overlap 0 m²).',
             'Mengelola akun PRODIS Pusat (petani, petak, polygon, petak/PG, petak/cluster), SAP ERP, S3 & audit append-only.',
             'Standardisasi implementasi V2 termasuk 6 PG anak usaha RNI 1 & RNI 2.'
           ],
           limits: [
             'Kegagalan sinkronisasi API PRODIS/SAP terpisah dan tidak membatalkan status hukum kontrak.',
-            'Engine satelit tidak pernah mengedit poligon otomatis.'
+            'Sistem Web GIS tidak pernah mengubah bentuk poligon secara otomatis tanpa aksi Mapper.'
           ],
           ref: 'SRS FR-013, FR-032..044, SK Direksi Lampiran 71'
         },
-
-        // TIER 1: REGIONAL & KSO
         {
-          id: 'REG_RH', cx: 730, cy: 186, w: 214, h: 66, phase: 'T1', variant: 'amber',
-          code: 'T1 · REGION', title: 'Regional Head (RH)', sub: 'Laporan & Info Satelit',
+          id: 'HO_MKSO', cx: 1332, cy: 68, w: 230, h: 66, phase: 'T0', variant: 'system',
+          code: 'T0 · MKSO', title: 'HO MKSO (MKSO Pusat)', sub: 'Laporan Semua Tebu TS MKSO',
+          scope: 'Pusat MKSO (Bagian Business Support & Operasional I–II MKSO)',
+          summary: 'Unit MKSO tingkat Kantor Pusat (pengganti node KSO/MKSO sebelumnya) yang berwenang memantau laporan seluruh lahan dan tanaman kategori Tebu Sendiri (TS) yang dimiliki MKSO.',
+          actor: 'HO MKSO / MKSO Pusat (PTPN I × SGN)',
+          authorities: [
+            'Hak akses penuh untuk laporan semua tebu TS (Kebun Benih & TS Giling) yang dimiliki oleh MKSO secara nasional.',
+            'Koordinasi tata kelola kebun HGU / MKSO (aset PTPN I, kelola modal SGN) bersama Puslit MKSO & Kebun MKSO.'
+          ],
+          limits: [
+            'Akses MKSO Pusat difokuskan pada pelaporan konsolidasi tebu TS milik MKSO (tidak mengakses data tebu TS non-MKSO atau TR).'
+          ],
+          ref: 'SK Direksi Lampiran 71 (#18–20 MKSO), BRD §1 & §4, Arahan Struktur Organisasi'
+        },
+
+        // TIER 1: REGIONAL
+        {
+          id: 'REG_RH', cx: 768, cy: 180, w: 236, h: 66, phase: 'T1', variant: 'amber',
+          code: 'T1 · REGION', title: 'Regional Head (RH)', sub: 'Laporan Tingkat Regional',
           scope: 'Regional (REGION · Lintas Cluster)',
-          summary: 'Pimpinan tingkat Regional yang menerima laporan konsolidasi proses petak, BBT, serta notifikasi "Mengetahui" atas pengecualian satelit (>30%). Menjadi opsi kandidat penetap SK Areal v2 bersama Divisi Tanaman.',
+          summary: 'Pimpinan tingkat Regional yang menerima laporan konsolidasi proses petak, pasokan BBT, serta monitoring areal di bawah wilayah regionalnya.',
           actor: 'Regional Head (RH)',
           authorities: [
-            'Menerima laporan lintas cluster pada regionalnya.',
-            'Menerima notifikasi Mengetahui atas pengecualian blokir satelit >30% oleh Manajer Tanaman.',
-            'Kandidat opsi penetap SK Areal v2 sesuai finalisasi bisnis (SK-OQ-01).'
+            'Menerima laporan konsolidasi wilayah pada tingkat regional secara read-only.'
           ],
           limits: [
-            'BUKAN approver tambahan pada kontrak awal maupun rantai Permintaan Areal lintas region (rantai selesai di dua CH).',
-            'Tidak memutus sengketa wilayah Asmud.'
+            'BUKAN approver tambahan pada rantai kontrak awal maupun transaksi operasional kebun.'
           ],
-          ref: 'FSD §1, Keputusan Baseline I1-06/07, SK-OQ-01, RBAC §3'
-        },
-        {
-          id: 'ENT_KSO', cx: 1200, cy: 186, w: 226, h: 66, phase: 'T1', variant: 'governance',
-          code: 'T1 · KSO', title: 'KSO / MKSO (PTPN I × SGN)', sub: 'Kebun HGU & SDM MKSO',
-          scope: 'Kebun HGU / MKSO & Bagian Business Support / Operasional MKSO',
-          summary: 'Kerja sama operasi lahan tebu sendiri (TS-HGU / Kebun MKSO): PTPN I sebagai pemilik/asal aset dan PT SGN sebagai penyedia modal & pengelola bisnis, dengan pemisahan SDM sdm_source = MKSO (ts_pegawai) serta afdeling berprefix MKSO.',
-          actor: 'Bagian MKSO · Kebun MKSO · SDM MKSO',
-          authorities: [
-            'Mendukung kode Afdeling berprefix MKSO (UNIT-SUB_UNIT-AFD) dan Penempatan Asmud TS pada kebun MKSO.',
-            'Memisahkan registry SDM MKSO (sdm_source = MKSO) dari pegawai SGN tanpa duplikasi.'
-          ],
-          limits: [
-            'Legalitas KSO dan relasi akhir kebun MKSO ke PG tujuan mengikuti perjanjian resmi (BL-OQ-05).'
-          ],
-          ref: 'BRD §1 & §4, afdeling_asman_db.md, SK Direksi Lampiran 71'
+          ref: 'FSD §1, SK-OQ-01, RBAC §3'
         },
 
-        // TIER 2: CLUSTER
+        // TIER 2: CLUSTER (QA-CH REMOVED)
         {
-          id: 'CL_QACH', cx: 380, cy: 306, w: 216, h: 66, phase: 'T2', variant: 'system',
-          code: 'T2 · QA-CH', title: 'Manajer QA Cluster (QA-CH)', sub: 'Dibantu Asman QA Cluster',
-          scope: 'Tingkat Cluster (Jaminan Mutu Lintas PG)',
-          summary: 'Pejabat struktural QA di organisasi Cluster sesuai Lampiran 21A/21B SK Direksi, dibantu Asisten Manajer QA Cluster. Secara resmi dibedakan dan tidak disamakan dengan Manager QC unit.',
-          actor: 'Manajer QA Cluster (QA-CH) & Asman QA Cluster',
-          authorities: [
-            'Mengawal konsistensi mutu agronomi & cakupan BBT dalam satu Cluster (FR-021).',
-            'Koordinasi jaminan mutu terhadap Manajer QA Pabrik Gula di bawah Cluster.'
-          ],
-          limits: [
-            'TIDAK sama dengan Manager QC unit PG (PRD §3, Penyelarasan QC §2).',
-            'Posisi rinci pada BBT lintas wilayah menunggu penetapan QC-OQ-04.'
-          ],
-          ref: 'SK Direksi Lampiran 21A/21B, PRD §3, SRS FR-021'
-        },
-        {
-          id: 'CL_CH', cx: 730, cy: 306, w: 214, h: 66, phase: 'T2', variant: 'amber',
-          code: 'T2 · CH', title: 'Cluster Head (CH)', sub: '8 Cluster Resmi SGN',
-          scope: 'Cluster (Membawahi 36 PG & 15 Kebun di 8 Cluster)',
-          summary: 'Pimpinan tertinggi Cluster yang memutus persetujuan puncak Permintaan Areal (alih kelola 1 tahun) baik 1 cluster maupun lintas cluster/region (CH Asal & CH Pemohon), serta memutus sengketa wilayah lintas unit PG/Kebun.',
+          id: 'CL_CH', cx: 768, cy: 296, w: 244, h: 66, phase: 'T2', variant: 'amber',
+          code: 'T2 · CH', title: 'Cluster Head (CH)', sub: 'Laporan Sesuai Cluster',
+          scope: 'Cluster (8 Cluster Resmi SGN · Read-Only Monitoring)',
+          summary: 'Pimpinan Cluster yang hanya memiliki kewenangan untuk melihat laporan sesuai cakupan Cluster yang dipimpinnya (8 Cluster resmi sesuai SK Direksi). Jabatan Manajer QA Cluster (QA-CH) tidak ada pada struktur aktif.',
           actor: 'Cluster Head (CH)',
           authorities: [
-            'Approver puncak Permintaan Areal pasca petak SELESAI (1 Cluster atau 2 CH lintas Cluster/Region).',
-            'Pemutus sengketa wilayah kerja Asmud yang melibatkan lintas unit PG/Kebun.',
-            'Menerima laporan proses petak & notifikasi Mengetahui atas pengecualian satelit >30%.'
+            'Hanya memiliki kewenangan melihat laporan operasional lahan, kontrak, dan produksi sesuai Cluster-nya (1 s/d 8 Cluster resmi SK SGN).'
           ],
           limits: [
-            'TIDAK menyetujui kontrak lahan awal (disahkan 1 tahap di Asman) maupun izin BBT lama.',
-            'Tidak mengubah SK Areal atau meluluskan poligon yang overlap > 0 m².'
+            'Tidak melakukan approval kontrak, approval overbooking, atau eksekusi transaksi operasional petak.',
+            'Jabatan Manajer QA Cluster (QA-CH) dihapus karena tidak ada dalam struktur.'
           ],
-          ref: 'SK Direksi Lampiran 21A/21B, FSD §1 & §8, Baseline I1-06/07'
+          ref: 'SK Direksi Lampiran 21A/21B, Arahan Penyesuaian Struktur Organisasi'
         },
         {
-          id: 'CL_BBT', cx: 1080, cy: 306, w: 218, h: 66, phase: 'T2', variant: 'amber',
+          id: 'CL_BBT', cx: 1080, cy: 296, w: 226, h: 66, phase: 'T2', variant: 'amber',
           code: 'T2 · BBT', title: 'Manajer Supply BBT Cluster', sub: 'Dibantu Asman Supply BBT',
           scope: 'Tingkat Cluster (+ Asisten Akuntansi & Keuangan Cluster)',
-          summary: 'Pejabat struktural Cluster sesuai Lampiran 21A/21B SK Direksi yang membidangi perencanaan keseimbangan pasokan Bahan Baku Tebu (BBT) antar-PG/Kebun di lingkungan Cluster.',
+          summary: 'Pejabat struktural Cluster sesuai Lampiran 21A/21B SK Direksi yang membidangi koordinasi pasokan Bahan Baku Tebu (BBT) antar-PG dan kebun dalam Cluster.',
           actor: 'Manajer Supply BBT & Asman Supply Bahan Baku Tebu',
           authorities: [
             'Mengatur keseimbangan rencana pasokan BBT antar-unit PG dalam satu Cluster.',
             'Memonitor proyeksi luas areal, taksasi PRODIS, dan rencana pasok cluster.'
           ],
           limits: [
-            'Persetujuan Permintaan Areal dan kontrak lahan tetap berjalan melalui rantai Asmud–Asman–Mgr Tan–CH.'
+            'Tidak mengambil alih kewenangan kontrak atau validasi spasial di tingkat unit PG/Kebun.'
           ],
           ref: 'SK Direksi Lampiran 21A & 21B, PRD §4'
         },
 
-        // TIER 3: PIMPINAN UNIT PG / KEBUN
+        // TIER 3: PIMPINAN UNIT (GM PG & GM KEBUN)
         {
-          id: 'PG_GM', cx: 210, cy: 432, w: 198, h: 66, phase: 'T3', variant: 'governance',
-          code: 'T3 · GM PG', title: 'GM Pabrik Gula', sub: 'Pimpinan Administratif PG',
-          scope: 'Unit Pabrik Gula (PABRIK_GULA)',
-          summary: 'General Manager sebagai pimpinan administratif tertinggi Pabrik Gula pada Lampiran 21A/21B SK Direksi. Pada alur e-Farming V2 aktif, GM PG tidak menjadi tahap approval kontrak awal atau addendum.',
+          id: 'PG_GM', cx: 560, cy: 416, w: 224, h: 66, phase: 'T3', variant: 'amber',
+          code: 'T3 · UNIT PG', title: 'GM Pabrik Gula', sub: 'Pimpinan Unit Pabrik Gula',
+          scope: 'Unit Pabrik Gula (36 PG Resmi SK Direksi)',
+          summary: 'General Manager Pabrik Gula sebagai Pimpinan Unit PG yang membawahi Manajer Tanaman Unit dan Manager QA Pabrik Gula.',
           actor: 'General Manager (GM) Pabrik Gula',
           authorities: [
-            'Memonitor kinerja luas areal, kontrak, dan realisasi pasokan tebu di unit PG-nya.',
-            'Supervisi administratif unit PG berkoordinasi dengan Cluster Head.'
+            'Memimpin unit Pabrik Gula dan membawahi fungsi Manajer di tingkat PG.',
+            'Memonitor kinerja luas areal, pasokan giling, dan laporan eksekutif unit PG.'
           ],
           limits: [
-            'TIDAK menyetujui kontrak awal maupun addendum kontrak lahan (keputusan I2-08 & Addendum v2).',
-            'Alur lama GM -> CH telah dicabut.'
+            'Tidak melakukan input teknis atau validasi harian kontrak/spasial yang didelegasikan ke jajaran Manajer & Asman unit.'
           ],
-          ref: 'SK Direksi Lampiran 21A/21B, Penyelarasan QC §1 & §4'
+          ref: 'SK Direksi Lampiran 21A/21B & 71, Penyelarasan QC'
         },
         {
-          id: 'PG_MGR_TAN', cx: 540, cy: 432, w: 212, h: 66, phase: 'T3', variant: 'amber',
-          code: 'T3 · MGR TAN', title: 'Manajer Tanaman Unit', sub: 'Satelit & Appv 1 OVB',
-          scope: 'Unit PG / Kebun',
-          summary: 'Pimpinan fungsi tanaman unit PG/Kebun pemegang 3 otoritas kendali utama: pengecualian satelit >30%, Approval Tahap 1 Overbooking 2 Arah, dan approval Permintaan Areal unit wilayah asal.',
-          actor: 'Manajer Tanaman',
+          id: 'PG_GM_KEBUN', cx: 976, cy: 416, w: 224, h: 66, phase: 'T3', variant: 'amber',
+          code: 'T3 · KEBUN', title: 'GM Kebun', sub: 'Pimpinan Unit Kebun / TS',
+          scope: 'Unit Kebun (15 Kebun Resmi SK Direksi / Kebun MKSO)',
+          summary: 'General Manager Kebun sebagai Pimpinan Unit Kebun pada Tier T3 yang membawahi Manajer Tanaman Unit (Kebun) dan berkoordinasi dengan Puslit MKSO dalam pengelolaan tebu benih serta TS.',
+          actor: 'General Manager (GM) Kebun',
           authorities: [
-            'Memutus pengecualian blokir satelit >30% (memicu notifikasi CH & RH Mengetahui).',
-            'Memberi Approval Tahap 1 Overbooking 2 Arah (4.3) pasca Review Asman.',
-            'Tahap approval Permintaan Areal unit sebelum ke Cluster Head; validasi & assign kontrak Fast Track bersama Mgr QA/QC.'
+            'Memimpin unit Kebun (15 Kebun resmi & unit kebun MKSO) beserta jajaran manajer di bawahnya.',
+            'Mengawasi operasional Tebu Sendiri (TS), kebun benih, dan sinkronisasi pasok ke Pabrik Gula.'
           ],
           limits: [
-            'Override satelit tidak bisa membuka blokir overlap > 0 m² atau SK Missing/Conflict.',
-            'Approval OVB Tahap 1 wajib dilanjutkan ke Manager QC sebagai gerbang final.'
+            'Eksekusi persetujuan teknis dan operasional tetap dijalankan oleh Manajer di bawah Pimpinan Unit sesuai tugas masing-masing.'
           ],
-          ref: 'FSD §1 & F-F1-015/031, overbooking_benih_rbac.md, MoM 17 Nov 2026'
-        },
-        {
-          id: 'PG_MGR_QA', cx: 880, cy: 432, w: 204, h: 66, phase: 'T3', variant: 'system',
-          code: 'T3 · MGR QA', title: 'Manager QA Pabrik Gula', sub: 'Mutu & Final Fast Track',
-          scope: 'Unit PG (Lampiran 21A/21B SK Direksi)',
-          summary: 'Kepala fungsi Quality Assurance di tingkat Pabrik Gula. Pada MoM 17 Nov 2026, memegang wewenang validasi administrasi dan otorisasi/approval final pada Jalur Fast Track Masa Giling.',
-          actor: 'Manager QA Pabrik Gula',
-          authorities: [
-            'Validasi kelengkapan Fast Track (0% overlap poligon & komoditas wajib tebu).',
-            'Memberi Otorisasi / Approval Final Jalur Fast Track Masa Giling (MoM 17 Nov 2026).',
-            'Koordinasi mutu tingkat PG ke Manajer QA Cluster (QA-CH) & GM PG.'
-          ],
-          limits: [
-            'Bukan jabatan yang sama dengan Manager QC unit pada proses reguler & Overbooking.'
-          ],
-          ref: 'SK Direksi Lampiran 21A/21B, MoM 17 Nov 2026 §2.1, PRD §3'
-        },
-        {
-          id: 'PG_MGR_QC', cx: 1220, cy: 432, w: 212, h: 66, phase: 'T3', variant: 'amber',
-          code: 'T3 · MGR QC', title: 'Manager QC (QC Unit)', sub: 'Kepala QC Unit & Appv 2 OVB',
-          scope: 'Organisasi QC Unit (Membawahi Operator GPS & QC Staff)',
-          summary: 'Kepala organisasi QC Unit yang mengawasi Operator GPS & QC Staff serta memegang Approval Tahap 2 (Final) atas pengajuan Overbooking 2 Arah sebelum dokumen resmi dicetak.',
-          actor: 'Manager QC',
-          authorities: [
-            'Memimpin organisasi QC Unit (Operator GPS & QC Staff).',
-            'Memberi Approval Tahap 2 (Final) Overbooking 2 Arah (4.4 / G5) setelah Manager Tanaman.',
-            'Bersama Manager Tanaman meng-assign kontrak final pada Jalur Fast Track.'
-          ],
-          limits: [
-            'Tidak otomatis mewarisi izin input teknis GPS/Mapper bawahan.',
-            'Tidak mengesahkan kontrak awal TR atau memutus override satelit.'
-          ],
-          ref: 'Penyelarasan QC §2, overbooking_benih_rbac.md'
+          ref: 'SK Direksi Lampiran 71 (Daftar Unit Kebun), Arahan Penyesuaian Struktur Organisasi'
         },
 
-        // TIER 4: SUPERVISOR UNIT
+        // TIER 4: MANAGER UNIT (DI BAWAH PIMPINAN UNIT)
         {
-          id: 'SUP_ASMAN', cx: 480, cy: 558, w: 222, h: 66, phase: 'T4', variant: 'actor',
-          code: 'T4 · ASMAN', title: 'Asman Tanaman', sub: 'Kontrak 1 Tahap & Review OVB',
+          id: 'MGR_TANAMAN', cx: 410, cy: 538, w: 236, h: 66, phase: 'T4', variant: 'actor',
+          code: 'T4 · MGR TAN', title: 'Manajer Tanaman Unit', sub: 'OVB 1, Areal & Batal Kontrak',
+          scope: 'Unit PG / Kebun (Di bawah Pimpinan Unit)',
+          summary: 'Manager tingkat unit PG/Kebun yang membawahi Asman Tanaman dan memegang kendali operasional tanaman: Approval Tahap 1 Overbooking 2 Arah, persetujuan permintaan areal luar SK, serta pembatalan kontrak pengajuan lahan bersama Manager QA/QC.',
+          actor: 'Manajer Tanaman (PG / Kebun)',
+          authorities: [
+            'Melakukan pembatalan kontrak pengajuan lahan (bersama Manager QA/QC Pabrik Gula).',
+            'Memberi Approval Tahap 1 Overbooking 2 Arah (4.3) pasca Review Asman Tanaman.',
+            'Menyetujui permintaan kelola areal lintas PG / luar SK sesuai kewenangan unit.',
+            'Validasi kelengkapan dan penetapan/assign kontrak Fast Track bersama Manager QA/QC.'
+          ],
+          limits: [
+            'Tidak mengedit poligon Web GIS secara langsung dan tidak membatalkan syarat overlap 0 m² atau SK Areal.',
+            'Approval Overbooking Tahap 1 tetap wajib melalui Manager QA/QC dan/atau Puslit MKSO sesuai alur.'
+          ],
+          ref: 'FSD §1, overbooking_benih_rbac.md, MoM 17 Nov 2026, Arahan Batal Kontrak'
+        },
+        {
+          id: 'MGR_QA', cx: 860, cy: 538, w: 256, h: 66, phase: 'T4', variant: 'system',
+          code: 'T4 · MGR QA/QC', title: 'Manager QA Pabrik Gula', sub: 'Sama dgn Mgr QC · OVB & Batal',
+          scope: 'Unit PG (Di bawah Pimpinan Unit · Satu Peran dgn Manager QC)',
+          summary: 'Jabatan tunggal di unit PG: Manager QC sebenarnya adalah sama dengan Manager QA Pabrik Gula. Membawahi Operator GPS, QC Staff & laporan Asman QA/CS QC; memegang Approval Final Overbooking 2 Arah, otorisasi final Fast Track, serta pembatalan kontrak pengajuan lahan bersama Manajer Tanaman.',
+          actor: 'Manager QA Pabrik Gula (= Manager QC / Kepala QC Unit)',
+          authorities: [
+            'Melakukan pembatalan kontrak pengajuan lahan bersama Manajer Tanaman PG/Kebun.',
+            'Memberi Approval Tahap 2 (Final) Overbooking 2 Arah (4.4) sebelum pencetakan dokumen.',
+            'Otorisasi Final Jalur Fast Track Masa Giling serta validasi 0% overlap komoditas tebu (MoM 17 Nov 2026).',
+            'Memimpin personel QC Unit (Operator GPS & QC Staff) serta menerima pelaporan QA.'
+          ],
+          limits: [
+            'Tidak melakukan digitasi GPX lapangan atau mengedit geometri Web GIS secara langsung (Separation of Duties).'
+          ],
+          ref: 'SK Direksi Lampiran 21A/21B, MoM 17 Nov 2026, Penyelarasan QC, Arahan Struktur Organisasi'
+        },
+        {
+          id: 'MGR_PUSLIT', cx: 1290, cy: 538, w: 236, h: 66, phase: 'T4', variant: 'system',
+          code: 'T4 · PUSLIT', title: 'Puslit MKSO', sub: 'OVB 2 Arah & Laporan Tebu Benih',
+          scope: 'Unit Kebun / MKSO (Di bawah Pimpinan Unit · Koordinasi HO MKSO)',
+          summary: 'Manager unit Puslit MKSO yang ditempatkan di bawah Pimpinan Unit (GM Kebun) dengan kewenangan khusus pada proses Overbooking 2 Arah serta hak akses laporan semua tebu benih.',
+          actor: 'Puslit MKSO (Pusat Penelitian / Riset Benih MKSO)',
+          authorities: [
+            'Memiliki kewenangan terlibat/memproses alur Overbooking 2 Arah (Benih ↔ Giling).',
+            'Memiliki hak akses laporan semua tebu benih (status ketersediaan Luas Kebun Benih, distribusi & realisasi).'
+          ],
+          limits: [
+            'Tidak melakukan pembatalan kontrak pengajuan lahan TR reguler (wewenang Manajer Tanaman & Manager QA/QC).'
+          ],
+          ref: 'SK Direksi Lampiran 71 (#21 Pusat Penelitian), Arahan Struktur Organisasi'
+        },
+
+        // TIER 5: SUPERVISOR UNIT
+        {
+          id: 'SUP_ASMAN', cx: 410, cy: 662, w: 236, h: 66, phase: 'T5', variant: 'actor',
+          code: 'T5 · ASMAN', title: 'Asman Tanaman', sub: 'Kontrak 1 Tahap & Review OVB',
           scope: 'Afdeling / Unit PG & Kebun (Supervisor Asmud via supervisor_id)',
           summary: 'Atasan operasional langsung Asmud (pegawai.supervisor_id) sekaligus pengesah utama transaksi di level unit: verifikasi identitas, kontrak 1 tahap TR/TS, sengketa 1 unit, Review OVB, konsolidasi SPTA PRODIS & TTD basah.',
           actor: 'Asman Tanaman (Areal / Budidaya · afdeling_asman)',
           authorities: [
             'Verifikasi identitas pihak & perubahan NIK/KK eksklusif di PG Verifikasi I (first_verified_pg_id).',
-            'Membuat & mengesahkan kontrak awal TR serta kontrak aktif TS dalam 1 tahap (terbit ID Petak); approver final addendum.',
-            'Memutus sengketa wilayah Asmud dalam 1 PG/Kebun; tahap approval Permintaan Areal.',
+            'Membuat & mengesahkan kontrak awal TR serta kontrak aktif TS dalam 1 tahap (terbit ID Petak); approver addendum.',
+            'Memutus sengketa wilayah Asmud dalam 1 PG/Kebun.',
             'Review Overbooking (4.2), TTD basah Berita Acara (4.6), konsolidasi SPTA/tebang PRODIS (4.7B) & alokasi kebun benih (4.9B).'
           ],
           limits: [
             'Kontrak hanya terbit setelah evaluasi Mapper lolos (dan Validasi Atribut Asmud 2.1 pada TS).',
-            'Tidak boleh melompati Approval Mgr Tanaman & Mgr QC pada OVB atau mengurangi luas giling bila PRODIS tidak aman.'
+            'Tidak membatalkan kontrak lahan yang sudah disetujui tanpa eskalasi ke Manajer Tanaman PG/Kebun & Manager QA/QC.'
           ],
           ref: 'FSD §1, pegawai_db.md L60, overbooking_benih_rbac.md'
         },
         {
-          id: 'SUP_ASMAN_QC', cx: 880, cy: 558, w: 222, h: 66, phase: 'T4', variant: 'system',
-          code: 'T4 · ASMAN QC', title: 'Asman QA / CS QC', sub: 'Delegasi Survei & Mutu PG',
-          scope: 'Unit PG / QC Unit',
-          summary: 'Supervisor penugasan survei PG naungan SK Areal (CS QC / Asman QC) serta Asisten Manajer QA PG sesuai Lampiran 21 SK Direksi. Menugaskan Operator GPS aktif & memastikan Asmud SK terpasang.',
-          actor: 'Asman QA PG / Asman QC / CS QC',
+          id: 'SUP_ASMAN_QC', cx: 860, cy: 662, w: 236, h: 66, phase: 'T5', variant: 'system',
+          code: 'T5 · A-QA/CSQC', title: 'Asman QA / CS QC', sub: 'Hak Akses Laporan Saja',
+          scope: 'Unit PG (Monitoring & Pelaporan Read-Only)',
+          summary: 'Asman QA Pabrik Gula / CS QC pada struktur V2 terbaru hanya memiliki hak akses untuk melihat laporan dan monitoring antrean mutu saja, tanpa action mendelegasikan penugasan survei lapangan GPX ke Operator GPS.',
+          actor: 'Asman QA / CS QC',
           authorities: [
-            'Mendelegasikan penugasan survei lapangan GPX ke Operator GPS & memastikan Asmud SK Areal sesuai.',
-            'Melakukan reassign atau pembatalan awal antrean survei hanya sebelum survei dimulai.',
-            'Memantau antrean evaluasi geospasial unit PG naungan SK.'
+            'Melihat laporan hasil survei, status evaluasi geospasial, dan rekap mutu di unitnya secara Read-Only.'
           ],
           limits: [
-            'Tidak mengesahkan kontrak awal (hak eksklusif Asman Tanaman) atau mengubah data rencana sesudah GPS mulai kerja.'
+            'TIDAK memiliki action mendelegasikan/menugaskan survei lapangan GPX ke Operator GPS.',
+            'Tidak mengesahkan kontrak, tidak mengedit poligon, dan tidak membatalkan kontrak.'
           ],
-          ref: 'pendaftaran_lahan_form-crud.md, Penyelarasan QC §3, SK Direksi Lampiran 21'
+          ref: 'Arahan Struktur Organisasi, SK Direksi Lampiran 21'
         },
 
-        // TIER 5: PELAKSANA & WILAYAH KERJA (ALL 6 IN ONE CLEAN HORIZONTAL ROW)
+        // TIER 6: PELAKSANA & WILAYAH KERJA
         {
-          id: 'OPS_CS', cx: 165, cy: 692, w: 186, h: 66, phase: 'T5', variant: 'actor',
-          code: 'T5 · CS', title: 'CS Tanaman / Juru Tulis', sub: 'Daftar TR & Fast Track',
+          id: 'OPS_CS', cx: 162, cy: 796, w: 192, h: 66, phase: 'T6', variant: 'actor',
+          code: 'T6 · CS', title: 'CS Tanaman / Juru Tulis', sub: 'Daftar TR & Fast Track',
           scope: 'Unit PG (Layanan Petugas · Bisa Catat Lintas PG)',
           summary: 'Petugas administrasi pendaftaran pihak (Individu/Koperasi/Perusahaan + Off-taker), cek duplikasi nasional, input pengajuan petak TR & lokasi SK Areal, serta input & update PRODIS pada Jalur Fast Track.',
           actor: 'CS Tanaman / Juru Tulis PG',
@@ -1225,8 +1227,8 @@
           ref: 'PRD §3, Alur-Pendaftaran-Petani.md, MoM 17 Nov 2026 §2.1'
         },
         {
-          id: 'OPS_ASMUD', cx: 390, cy: 692, w: 192, h: 66, phase: 'T5', variant: 'actor',
-          code: 'T5 · ASMUD', title: 'Asmud Tanaman', sub: 'Pemegang SK Areal Desa',
+          id: 'OPS_ASMUD', cx: 392, cy: 796, w: 196, h: 66, phase: 'T6', variant: 'actor',
+          code: 'T6 · ASMUD', title: 'Asmud Tanaman', sub: 'SK Areal Desa & Validasi TS',
           scope: 'Desa BPS & Kategori pada SK Areal (Di bawah Asman PG Sama)',
           summary: 'Asisten Muda pembina wilayah desa BPS (1 Asmud aktif per kombinasi desa/kategori/masa berlaku SK), wajib berada di bawah supervisor_id Asman aktif PG yang sama.',
           actor: 'Asmud (Asisten Muda Tanaman)',
@@ -1242,8 +1244,8 @@
           ref: 'pegawai_db.md L60, penempatan_asmud, overbooking_benih_rbac.md'
         },
         {
-          id: 'OPS_TANAMAN', cx: 620, cy: 692, w: 196, h: 66, phase: 'T5', variant: 'actor',
-          code: 'T5 · OP TAN', title: 'Operator Tanaman (TS)', sub: 'Benih KB & Pengaju OVB',
+          id: 'OPS_TANAMAN', cx: 626, cy: 796, w: 204, h: 66, phase: 'T6', variant: 'actor',
+          code: 'T6 · OP TAN', title: 'Operator Tanaman (TS)', sub: 'Benih KB & Pengaju OVB',
           scope: 'Unit Kebun / PG Khusus Tebu Sendiri (TS-Only · Non-TR)',
           summary: 'Role operasional khusus Tebu Sendiri (TS): mendaftar lahan & tanaman Bagal/Budchip (tanpa field legacy/inspeksi), mengelola Ketersediaan Luas Kebun Benih (Ha) per ID Petak KB (tanpa ID LOT), serta mengajukan & mengeksekusi Overbooking 2 Arah.',
           actor: 'Operator Tanaman (Kebun TS)',
@@ -1258,13 +1260,13 @@
           ref: 'Alur-Tebu-Benih-dan-Overbooking.md §2, overbooking_benih_rbac.md'
         },
         {
-          id: 'OPS_MAPPER', cx: 880, cy: 692, w: 196, h: 66, phase: 'T5', variant: 'system',
-          code: 'T5 · MAPPER', title: 'Mapper (Web GIS)', sub: 'Cek 0 m² & Edit Poligon',
+          id: 'OPS_MAPPER', cx: 882, cy: 796, w: 200, h: 66, phase: 'T6', variant: 'system',
+          code: 'T6 · MAPPER', title: 'Mapper (Web GIS)', sub: 'Cek 0 m² & Edit Poligon',
           scope: 'Evaluasi Spasial PG Naungan SK Areal',
-          summary: 'Geospatial specialist independen yang mengevaluasi GPX & 2 foto GPS, memeriksa overlap 0 m² & satelit 30%, menahan gerbang SK Missing/Conflict/Tie, menerbitkan ID Polygon, serta mengedit/memecah poligon saat koreksi & Overbooking.',
+          summary: 'Geospatial specialist independen yang mengevaluasi GPX & 2 foto GPS, memeriksa overlap 0 m², menahan gerbang SK Missing/Conflict/Tie, menerbitkan ID Polygon, serta mengedit/memecah poligon saat koreksi & Overbooking.',
           actor: 'Mapper (Operator Map)',
           authorities: [
-            'Uji overlap PostGIS 0 m², pemeriksaan satelit, dan pemecahan konflik sinkronisasi versi.',
+            'Uji overlap PostGIS 0 m², kesesuaian GPX/foto GPS, dan pemecahan konflik sinkronisasi versi.',
             'Satu-satunya role yang berhak edit/trim atau memecah poligon via Web GIS dengan re-evaluasi wajib.',
             'Menerbitkan ID Polygon atau menyetujui recall history Lanjut Tahun.'
           ],
@@ -1275,11 +1277,11 @@
           ref: 'FSD §2 & F-F1-017, polygon-recall.md, overbooking_benih_rbac.md'
         },
         {
-          id: 'OPS_GPS', cx: 1110, cy: 692, w: 186, h: 66, phase: 'T5', variant: 'actor',
-          code: 'T5 · OP GPS', title: 'Operator GPS', sub: 'Digitasi GPX Offline',
-          scope: 'Anggota QC Unit (Aplikasi Mobile Android Offline-First)',
-          summary: 'Surveyor lapangan dalam QC Unit yang mengukur dan mendigitasi batas poligon riil (GPX) + mengambil minimal 2 foto berlabel GPS (EXIF) secara offline maupun online.',
-          actor: 'Operator GPS (QC Unit)',
+          id: 'OPS_GPS', cx: 1126, cy: 796, w: 196, h: 66, phase: 'T6', variant: 'actor',
+          code: 'T6 · OP GPS', title: 'Operator GPS', sub: 'Digitasi GPX Offline',
+          scope: 'Anggota QC Unit (Di bawah Manager QA / QC PG · Android Offline-First)',
+          summary: 'Surveyor lapangan dalam jajaran QC/QA PG yang mengukur dan mendigitasi batas poligon riil (GPX) + mengambil minimal 2 foto berlabel GPS (EXIF). Penugasan lapangan berjalan langsung dari alur pendaftaran petak/TS tanpa perlu aksi delegasi dari Asman QA/CS QC.',
+          actor: 'Operator GPS (QC Unit / QA PG)',
           authorities: [
             'Digitasi track GPX batas lahan (TR, Lanjut Tahun, & Tebu Benih TS) + foto geotagged minimal 2 titik.',
             'Sinkronisasi data lapangan offline ke server untuk evaluasi Mapper.'
@@ -1288,28 +1290,28 @@
             'Hasil digitasi wajib lulus evaluasi Mapper.',
             'Tidak mengedit poligon Web GIS, tidak memvalidasi kontrak, atau approve OVB.'
           ],
-          ref: 'Hasil-Survei-Lahan-GPX-dan-Foto-GPS.md, FR-029/051, Penyelarasan QC §2'
+          ref: 'Hasil-Survei-Lahan-GPX-dan-Foto-GPS.md, FR-029/051'
         },
         {
-          id: 'OPS_QCS', cx: 1330, cy: 692, w: 184, h: 66, phase: 'T5', variant: 'governance',
-          code: 'T5 · QC STAFF', title: 'QC Staff', sub: 'Dokumen Addendum',
-          scope: 'Anggota QC Unit (Di bawah Manager QC)',
-          summary: 'Staf dalam QC Unit yang menyiapkan kelengkapan dokumen perubahan pada pengajuan Addendum Kontrak Lahan aktif. Peran pembuatan/validasi kontrak awal pendaftaran sudah dialihkan sepenuhnya ke Asman Tanaman.',
-          actor: 'QC Staff (QC Unit)',
+          id: 'OPS_QCS', cx: 1372, cy: 796, w: 196, h: 66, phase: 'T6', variant: 'governance',
+          code: 'T6 · QC STAFF', title: 'QC Staff', sub: 'Dokumen Addendum',
+          scope: 'Anggota QC Unit (Di bawah Manager QA / QC PG)',
+          summary: 'Staf dalam unit QA/QC PG yang menyiapkan kelengkapan dokumen perubahan pada pengajuan Addendum Kontrak Lahan aktif. Peran pembuatan/validasi kontrak awal pendaftaran sudah dialihkan ke Asman Tanaman.',
+          actor: 'QC Staff (QA / QC PG)',
           authorities: [
             'Menyiapkan dokumen addendum kontrak setelah evaluasi spasial Mapper lolos.'
           ],
           limits: [
             'TIDAK lagi membuat atau memvalidasi kontrak pendaftaran awal.',
-            'Tidak memperoleh izin Asman hanya karena tergabung di QC Unit.'
+            'Tidak membatalkan kontrak (wewenang Manajer Tanaman PG/Kebun & Manager QA/QC PG).'
           ],
           ref: 'Penyelarasan QC §2 & §4, FSD §1'
         },
 
-        // TIER 6: MITRA EKSTERNAL
+        // TIER 7: MITRA EKSTERNAL (NON-LOGIN)
         {
-          id: 'EXT_PETANI', cx: 260, cy: 832, w: 224, h: 66, phase: 'T6', variant: 'external',
-          code: 'T6 · MITRA', title: 'Petani & Pedagang (TR)', sub: 'Individu Non-Login',
+          id: 'EXT_PETANI', cx: 260, cy: 930, w: 226, h: 66, phase: 'T7', variant: 'external',
+          code: 'T7 · MITRA', title: 'Petani & Pedagang (TR)', sub: 'Individu Non-Login',
           scope: 'Pihak Eksternal Individu (Tanpa Login Fase 1)',
           summary: 'Subjek mitra perorangan pemilik/pengelola lahan TR maupun pedagang independen. Satu NIK dapat memiliki dua peran terpisah, seluruhnya didaftarkan oleh petugas CS Tanaman.',
           actor: 'Petani Mandiri / Pedagang (TR)',
@@ -1322,8 +1324,8 @@
           ref: 'BRD §3, SRS FR-002 & FR-007, Alur-Pendaftaran-Petani.md'
         },
         {
-          id: 'EXT_BADAN', cx: 560, cy: 832, w: 244, h: 66, phase: 'T6', variant: 'external',
-          code: 'T6 · BADAN', title: 'Poktan, Koperasi & Perusahaan', sub: 'Badan Usaha Non-Login',
+          id: 'EXT_BADAN', cx: 560, cy: 930, w: 244, h: 66, phase: 'T7', variant: 'external',
+          code: 'T7 · BADAN', title: 'Poktan, Koperasi & Perusahaan', sub: 'Badan Usaha Non-Login',
           scope: 'Kelompok Tani, Koperasi & Perusahaan Perkebunan (Tanpa Login)',
           summary: 'Entitas kemitraan berbentuk Kelompok Tani, Koperasi Tani (pemegang kontrak utama anggota berperiode), maupun Perusahaan (wajib NIB + NPWP aktif).',
           actor: 'Kelompok Tani / Koperasi / Perusahaan',
@@ -1351,115 +1353,126 @@
         return [n.cx, n.cy];
       }
 
-      // Ultra-Clean Tree Edges (Zero crossing tangles, minimal labels!)
+      // Clean Orthogonal Tree Connectors (Zero tangled crossings or box intersections!)
       const EDGES = [
-        // Tier 0 Peer Divisions (HO horizontal ties)
+        // Tier 0 Peer Kantor Pusat Connections
         {
-          from: 'HO_TAN', to: 'HO_ADMIN', kind: 'coord',
-          pts: () => [port('HO_TAN', 'left'), port('HO_ADMIN', 'right')]
+          from: 'HO_TAN', to: 'HO_TR', kind: 'coord',
+          pts: () => [port('HO_TAN', 'left'), port('HO_TR', 'right')]
+        },
+        {
+          from: 'HO_TR', to: 'HO_ADMIN', kind: 'coord',
+          pts: () => [port('HO_TR', 'left'), port('HO_ADMIN', 'right')]
         },
         {
           from: 'HO_TAN', to: 'HO_QA', kind: 'coord',
           pts: () => [port('HO_TAN', 'right'), port('HO_QA', 'left')]
         },
+        {
+          from: 'HO_QA', to: 'HO_MKSO', kind: 'coord',
+          pts: () => [port('HO_QA', 'right'), port('HO_MKSO', 'left')]
+        },
 
-        // Tier 0 -> Tier 1
+        // Tier 0 -> Tier 1 -> Tier 2
         {
           from: 'HO_TAN', to: 'REG_RH', kind: 'hierarchy',
           pts: () => [port('HO_TAN', 'bottom'), port('REG_RH', 'top')]
         },
         {
-          from: 'REG_RH', to: 'ENT_KSO', kind: 'coord',
-          label: 'KSO / MKSO', labelPos: [964, 186],
-          pts: () => [port('REG_RH', 'right'), port('ENT_KSO', 'left')]
-        },
-
-        // Tier 1 -> Tier 2 (Cluster Head center + Cluster functional wings)
-        {
           from: 'REG_RH', to: 'CL_CH', kind: 'hierarchy',
           pts: () => [port('REG_RH', 'bottom'), port('CL_CH', 'top')]
-        },
-        {
-          from: 'CL_CH', to: 'CL_QACH', kind: 'hierarchy',
-          pts: () => [port('CL_CH', 'left'), port('CL_QACH', 'right')]
         },
         {
           from: 'CL_CH', to: 'CL_BBT', kind: 'hierarchy',
           pts: () => [port('CL_CH', 'right'), port('CL_BBT', 'left')]
         },
 
-        // Tier 2 -> Tier 3 (Clean single T-bus y=370 into all 4 Unit PG Leaders)
+        // Tier 2 Cluster -> Tier 3 Pimpinan Unit (GM PG & GM Kebun)
         {
           from: 'CL_CH', to: 'PG_GM', kind: 'hierarchy',
           pts: () => {
             const s = port('CL_CH', 'bottom');
             const t = port('PG_GM', 'top');
-            return [s, [s[0], 370], [t[0], 370], t];
+            return [s, [s[0], 358], [t[0], 358], t];
           }
         },
         {
-          from: 'CL_CH', to: 'PG_MGR_TAN', kind: 'hierarchy',
+          from: 'CL_CH', to: 'PG_GM_KEBUN', kind: 'hierarchy',
           pts: () => {
             const s = port('CL_CH', 'bottom');
-            const t = port('PG_MGR_TAN', 'top');
-            return [s, [s[0], 370], [t[0], 370], t];
-          }
-        },
-        {
-          from: 'CL_CH', to: 'PG_MGR_QA', kind: 'hierarchy',
-          pts: () => {
-            const s = port('CL_CH', 'bottom');
-            const t = port('PG_MGR_QA', 'top');
-            return [s, [s[0], 370], [t[0], 370], t];
-          }
-        },
-        {
-          from: 'CL_CH', to: 'PG_MGR_QC', kind: 'hierarchy',
-          pts: () => {
-            const s = port('CL_CH', 'bottom');
-            const t = port('PG_MGR_QC', 'top');
-            return [s, [s[0], 370], [t[0], 370], t];
+            const t = port('PG_GM_KEBUN', 'top');
+            return [s, [s[0], 358], [t[0], 358], t];
           }
         },
 
-        // Tier 3 -> Tier 4 (Supervisors)
+        // Tier 3 Pimpinan Unit -> Tier 4 Manager Unit (Bus y = 480 cleanly connects Pimpinan Unit to 3 Managers)
         {
-          from: 'PG_MGR_TAN', to: 'SUP_ASMAN', kind: 'hierarchy',
+          from: 'PG_GM', to: 'MGR_TANAMAN', kind: 'hierarchy',
           pts: () => {
-            const s = port('PG_MGR_TAN', 'bottom');
-            const t = port('SUP_ASMAN', 'top');
-            return [s, [s[0], 496], [t[0], 496], t];
+            const s = port('PG_GM', 'bottom');
+            const t = port('MGR_TANAMAN', 'top');
+            return [s, [s[0], 480], [t[0], 480], t];
           }
         },
         {
-          from: 'PG_MGR_QA', to: 'SUP_ASMAN_QC', kind: 'hierarchy',
-          pts: () => [port('PG_MGR_QA', 'bottom'), port('SUP_ASMAN_QC', 'top')]
+          from: 'PG_GM', to: 'MGR_QA', kind: 'hierarchy',
+          pts: () => {
+            const s = port('PG_GM', 'bottom');
+            const t = port('MGR_QA', 'top');
+            return [s, [s[0], 480], [t[0], 480], t];
+          }
         },
         {
-          from: 'PG_MGR_QC', to: 'SUP_ASMAN_QC', kind: 'coord',
+          from: 'PG_GM_KEBUN', to: 'MGR_TANAMAN', kind: 'hierarchy',
           pts: () => {
-            const s = port('PG_MGR_QC', 'bottom');
-            const t = port('SUP_ASMAN_QC', 'right');
-            return [[s[0] - 42, s[1]], [s[0] - 42, t[1]], t];
+            const s = port('PG_GM_KEBUN', 'bottom');
+            const t = port('MGR_TANAMAN', 'top');
+            return [s, [s[0], 480], [t[0], 480], t];
+          }
+        },
+        {
+          from: 'PG_GM_KEBUN', to: 'MGR_PUSLIT', kind: 'hierarchy',
+          pts: () => {
+            const s = port('PG_GM_KEBUN', 'bottom');
+            const t = port('MGR_PUSLIT', 'top');
+            return [s, [s[0], 480], [1265, 480], [1265, t[1]]];
           }
         },
 
-        // Tier 4 -> Tier 5 (Clean split between Asman Tanaman & QA/QC Unit)
+        // HO MKSO Pusat -> Puslit MKSO (Express vertical corridor along x=1332, clear of all Tier 1-3 boxes)
+        {
+          from: 'HO_MKSO', to: 'MGR_PUSLIT', kind: 'coord',
+          label: 'MKSO TS', labelPos: [1332, 296],
+          pts: () => [port('HO_MKSO', 'bottom'), [1332, 505]]
+        },
+
+        // Tier 4 Manager Unit -> Tier 5 Supervisor
+        {
+          from: 'MGR_TANAMAN', to: 'SUP_ASMAN', kind: 'hierarchy',
+          pts: () => [port('MGR_TANAMAN', 'bottom'), port('SUP_ASMAN', 'top')]
+        },
+        {
+          from: 'MGR_QA', to: 'SUP_ASMAN_QC', kind: 'coord',
+          label: 'Laporan Saja', labelPos: [768, 608],
+          pts: () => [port('MGR_QA', 'bottom'), port('SUP_ASMAN_QC', 'top')]
+        },
+
+        // Tier 5 Asman Tanaman -> Tier 6 (CS, Asmud, Operator Tanaman)
         {
           from: 'SUP_ASMAN', to: 'OPS_CS', kind: 'hierarchy',
           pts: () => {
             const s = port('SUP_ASMAN', 'bottom');
             const t = port('OPS_CS', 'top');
-            return [s, [s[0], 628], [t[0], 628], t];
+            return [s, [s[0], 734], [t[0], 734], t];
           }
         },
         {
           from: 'SUP_ASMAN', to: 'OPS_ASMUD', kind: 'hierarchy',
-          label: 'supervisor_id', labelPos: [390, 628],
+          label: 'supervisor_id', labelPos: [392, 734],
           pts: () => {
             const s = port('SUP_ASMAN', 'bottom');
             const t = port('OPS_ASMUD', 'top');
-            return [s, [s[0], 628], [t[0], 628], t];
+            return [s, [s[0], 734], [t[0], 734], t];
           }
         },
         {
@@ -1467,47 +1480,64 @@
           pts: () => {
             const s = port('SUP_ASMAN', 'bottom');
             const t = port('OPS_TANAMAN', 'top');
-            return [s, [s[0], 628], [t[0], 628], t];
-          }
-        },
-        {
-          from: 'SUP_ASMAN_QC', to: 'OPS_MAPPER', kind: 'hierarchy',
-          pts: () => [port('SUP_ASMAN_QC', 'bottom'), port('OPS_MAPPER', 'top')]
-        },
-        {
-          from: 'PG_MGR_QC', to: 'OPS_GPS', kind: 'hierarchy',
-          label: 'QC Unit', labelPos: [1220, 628],
-          pts: () => {
-            const s = port('PG_MGR_QC', 'bottom');
-            const t = port('OPS_GPS', 'top');
-            return [s, [s[0], 628], [t[0], 628], t];
-          }
-        },
-        {
-          from: 'PG_MGR_QC', to: 'OPS_QCS', kind: 'hierarchy',
-          pts: () => {
-            const s = port('PG_MGR_QC', 'bottom');
-            const t = port('OPS_QCS', 'top');
-            return [s, [s[0], 628], [t[0], 628], t];
+            return [s, [s[0], 734], [t[0], 734], t];
           }
         },
 
-        // Tier 5 -> Tier 6 (Assisted Service to Non-Login Partners)
+        // Tier 4 Manager QA PG -> Tier 6 (Mapper, Operator GPS, QC Staff) bypassing read-only Asman QA along x=1040 gutter
+        {
+          from: 'MGR_QA', to: 'OPS_MAPPER', kind: 'hierarchy',
+          pts: () => {
+            const s = port('MGR_QA', 'right');
+            const t = port('OPS_MAPPER', 'top');
+            return [s, [1040, s[1]], [1040, 742], [t[0], 742], t];
+          }
+        },
+        {
+          from: 'MGR_QA', to: 'OPS_GPS', kind: 'hierarchy',
+          label: 'QC Unit (Tanpa Delegasi CS QC)', labelPos: [1156, 742],
+          pts: () => {
+            const s = port('MGR_QA', 'right');
+            const t = port('OPS_GPS', 'top');
+            return [s, [1040, s[1]], [1040, 742], [t[0], 742], t];
+          }
+        },
+        {
+          from: 'MGR_QA', to: 'OPS_QCS', kind: 'hierarchy',
+          pts: () => {
+            const s = port('MGR_QA', 'right');
+            const t = port('OPS_QCS', 'top');
+            return [s, [1040, s[1]], [1040, 742], [t[0], 742], t];
+          }
+        },
+
+        // Puslit MKSO -> Operator Tanaman (Overbooking 2 Arah & Benih TS along y=608 gap clear of SUP_ASMAN & SUP_ASMAN_QC)
+        {
+          from: 'MGR_PUSLIT', to: 'OPS_TANAMAN', kind: 'coord',
+          label: 'OVB & Benih TS', labelPos: [646, 608],
+          pts: () => {
+            const s = port('MGR_PUSLIT', 'bottom');
+            const t = port('OPS_TANAMAN', 'top');
+            return [s, [s[0], 608], [646, 608], [646, t[1]]];
+          }
+        },
+
+        // Tier 6 -> Tier 7 Mitra Non-Login
         {
           from: 'OPS_CS', to: 'EXT_PETANI', kind: 'coord',
           pts: () => {
             const s = port('OPS_CS', 'bottom');
             const t = port('EXT_PETANI', 'top');
-            return [s, [s[0], 772], [t[0], 772], t];
+            return [s, [s[0], 874], [t[0], 874], t];
           }
         },
         {
           from: 'OPS_CS', to: 'EXT_BADAN', kind: 'coord',
-          label: 'Dilayani CS (Non-Login)', labelPos: [410, 772],
+          label: 'Dilayani CS (Non-Login)', labelPos: [410, 874],
           pts: () => {
             const s = port('OPS_CS', 'bottom');
             const t = port('EXT_BADAN', 'top');
-            return [s, [s[0], 772], [t[0], 772], t];
+            return [s, [s[0], 874], [t[0], 874], t];
           }
         }
       ];
@@ -1582,7 +1612,7 @@
             stroke: '#e9e9e7', 'stroke-width': 1
           }, phaseLayer);
           el('rect', {
-            x: 5, y: p.y1 + 6, width: 38, height: ph - 12, rx: 6,
+            x: 5, y: p.y1 + 5, width: 38, height: ph - 10, rx: 6,
             fill: p.strip, stroke: '#d3d1cb', 'stroke-width': 1,
             'data-phase-band': p.id
           }, phaseLayer);
@@ -1592,8 +1622,8 @@
             x: 24, y: midY,
             transform: `rotate(-90 24 ${midY})`,
             'text-anchor': 'middle', 'dominant-baseline': 'central',
-            fill: '#37352f', 'font-size': '9.8', 'font-weight': '700',
-            'letter-spacing': '0.06em'
+            fill: '#37352f', 'font-size': '9.3', 'font-weight': '700',
+            'letter-spacing': '0.05em'
           }, phaseLayer).textContent = p.label;
         });
 
@@ -1831,7 +1861,7 @@
         document.querySelectorAll('.uml-node.is-selected').forEach(el => el.classList.remove('is-selected'));
         document.getElementById('insp-code').textContent = 'ATURAN HIERARKI';
         document.getElementById('insp-lane-badge').textContent = 'SK DIREKSI & RBAC V2';
-        document.getElementById('insp-title').textContent = 'Aturan Hierarki Sistem & Pemisahan Tugas';
+        document.getElementById('insp-title').textContent = 'Aturan Hierarki Sistem & Kewenangan Utama';
         const body = document.getElementById('insp-body');
         body.innerHTML = overviewBodyHtml;
         body.scrollTop = 0;
@@ -1869,7 +1899,7 @@
 
           ${n.authorities ? `
             <div class="insp-block">
-              <div class="insp-block-label">Kewenangan &amp; Tanggung Jawab Resmi</div>
+              <div class="insp-block-label">Kewenangan &amp; Hak Akses Resmi</div>
               <ul class="insp-list">
                 ${n.authorities.map(x => `<li>${x}</li>`).join('')}
               </ul>
@@ -1877,7 +1907,7 @@
 
           ${n.limits ? `
             <div class="insp-block" style="background:var(--n-red-bg); border-color:#efc2ba;">
-              <div class="insp-block-label" style="color:var(--n-red-fg);">Batas Pemisahan Tugas (Separation of Duties)</div>
+              <div class="insp-block-label" style="color:var(--n-red-fg);">Batas Pemisahan Tugas / Pembatasan Akses</div>
               <ul class="insp-list">
                 ${n.limits.map(x => `<li>${x}</li>`).join('')}
               </ul>
@@ -1982,7 +2012,7 @@
 
         const badge = document.getElementById('active-phase-badge');
         if (phaseId === 'ALL') {
-          badge.textContent = '7 Tingkat · 22 Peran Organisasi (Klik untuk detail)';
+          badge.textContent = '8 Tingkat · 23 Peran Organisasi (Klik untuk detail)';
           document.querySelectorAll('.uml-node').forEach(el => el.classList.remove('is-dimmed'));
           document.querySelectorAll('.uml-edge').forEach(el => el.classList.remove('is-dimmed'));
           canvasScroll.scrollTo({ top: 0, behavior: 'smooth' });

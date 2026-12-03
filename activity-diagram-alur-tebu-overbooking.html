@@ -750,7 +750,8 @@
         <a class="nav-pill" href="activity-diagram-alur-pendaftaran-petani.html">1. Petani</a>
         <a class="nav-pill" href="activity-diagram-alur-pendaftaran-lahan.html">2. Lahan &amp; Luar SK</a>
         <a class="nav-pill is-current" href="activity-diagram-alur-tebu-overbooking.html">3. TS &amp; Overbooking</a>
-        <a class="nav-pill" href="struktur-organisasi-hierarki-sistem.html">4. Struktur Organisasi</a>
+        <a class="nav-pill" href="activity-diagram-alur-fast-track.html">4. Fast Track</a>
+        <a class="nav-pill" href="struktur-organisasi-hierarki-sistem.html">5. Struktur Organisasi</a>
       </div>
     </nav>
     <div class="topbar-inner">
@@ -1003,10 +1004,10 @@
           id: 'A2_MAP', type: 'action', lane: 'MAPPER', cy: 446, w: 202, h: 78, phase: 'P1', variant: 'actor',
           code: '1.3', title: 'Edit & Pengecekan Poligon',
           sub: 'Cek GPX, rapikan & edit poligon di Web GIS',
-          summary: 'Mapper melakukan pengecekan kualitas geometri dan kesesuaian GPX/citra satelit hasil digitasi Operator GPS, serta berwenang mengedit/memotong batas poligon di Web GIS agar presisi dan bebas overlap.',
+          summary: 'Mapper melakukan pengecekan kualitas geometri dan kesesuaian GPX/peta dasar Web GIS hasil digitasi Operator GPS, serta berwenang mengedit/memotong batas poligon di Web GIS agar presisi dan bebas overlap.',
           actor: 'Mapper',
           inputs: [
-            'Review kesesuaian file GPX & foto GPS terhadap citra satelit kebun.',
+            'Review kesesuaian file GPX & foto GPS terhadap peta basemap kebun.',
             'Edit/perbaikan batas poligon di Web GIS (atau instruksikan survei ulang ke Operator GPS bila deviasi fisik besar).'
           ],
           outputs: ['Poligon hasil cek & edit Mapper siap diuji validitas & zero overlap oleh PostGIS.'],

@@ -797,7 +797,8 @@
       <a class="nav-chip" href="activity-diagram-alur-pendaftaran-petani.html">1. Petani</a>
       <a class="nav-chip" href="activity-diagram-alur-pendaftaran-lahan.html">2. Lahan &amp; Luar SK</a>
       <a class="nav-chip" href="activity-diagram-alur-tebu-overbooking.html">3. TS &amp; Overbooking</a>
-      <a class="nav-chip" href="struktur-organisasi-hierarki-sistem.html">4. Struktur Organisasi</a>
+      <a class="nav-chip" href="activity-diagram-alur-fast-track.html">4. Fast Track</a>
+      <a class="nav-chip" href="struktur-organisasi-hierarki-sistem.html">5. Struktur Organisasi</a>
     </div>
   </nav>
 
@@ -816,7 +817,7 @@
       </div>
       <h1 class="page-title">Portal Activity Diagram — e-Farming V2</h1>
       <p class="page-subtitle">
-        Kumpulan diagram aktivitas UML interaktif bergaya Notion untuk memetakan alur pendaftaran pihak/petani, pendaftaran lahan beserta penanganan di luar SK Areal, hingga pengelolaan Tebu Sendiri (TS) kebun benih &amp; overbooking 2 arah.
+        Kumpulan diagram aktivitas UML interaktif bergaya Notion untuk memetakan alur pendaftaran pihak/petani, pendaftaran lahan beserta penanganan di luar SK Areal, pengelolaan Tebu Sendiri (TS) &amp; overbooking 2 arah, Jalur Fast Track masa giling, serta struktur organisasi hierarki sistem.
       </p>
 
       <div class="props-grid" aria-label="Properti Dokumen">
@@ -827,9 +828,9 @@
         <div class="prop-row">
           <div class="prop-key">Cakupan</div>
           <div class="prop-val">
-            <span class="pill pill-green">3 Diagram UML + 1 Org Chart</span>
-            <span class="pill pill-blue">13 Fase &amp; 7 Tier Organisasi</span>
-            <span class="pill pill-purple">152 Node · 177 Relasi</span>
+            <span class="pill pill-green">4 Diagram UML + 1 Org Chart</span>
+            <span class="pill pill-blue">17 Fase &amp; 8 Tier Organisasi</span>
+            <span class="pill pill-purple" id="portal-totals-pill">172 Node · 199 Relasi</span>
           </div>
         </div>
         <div class="prop-row">
@@ -852,7 +853,7 @@
       <div style="min-width:0; flex:1;">
         <p class="callout-copy">
           <strong>Urutan Eksekusi End-to-End Antar-Diagram:</strong>
-          Pemilik lahan wajib beridentitas <code>VERIFIED</code> terlebih dahulu sebelum mengajukan petak pertama, dan petak wajib berstatus <code>SELESAI</code> di PG asal SK Areal sebelum pengajuan alih kelola lintas wilayah atau transaksi hilir/overbooking.
+          Pemilik lahan wajib beridentitas <code>VERIFIED</code> terlebih dahulu sebelum mengajukan petak pertama, dan petak wajib berstatus <code>SELESAI</code> di PG asal SK Areal sebelum alih kelola atau transaksi hilir. Untuk kondisi darurat tebu masuk masa giling PG tersedia jalur percepatan <strong>Fast Track</strong>.
         </p>
         <div class="flow-chain">
           <a class="flow-step" href="struktur-organisasi-hierarki-sistem.html">0. Struktur Organisasi &amp; RBAC</a>
@@ -864,6 +865,8 @@
           <a class="flow-step" href="activity-diagram-alur-pendaftaran-lahan.html?phase=P5">2a. Permintaan Areal Luar SK</a>
           <span class="flow-arrow" aria-hidden="true">/</span>
           <a class="flow-step" href="activity-diagram-alur-tebu-overbooking.html">3. Tebu Benih TS &amp; Overbooking 2 Arah</a>
+          <span class="flow-arrow" aria-hidden="true">/</span>
+          <a class="flow-step" href="activity-diagram-alur-fast-track.html">4. Fast Track Masa Giling (Kode PRODIS &amp; SPTA)</a>
         </div>
       </div>
     </section>
@@ -878,10 +881,11 @@
         </div>
         <div class="db-toolbar">
           <div class="tab-bar" role="tablist" aria-label="Filter Kategori Diagram">
-            <button type="button" class="tab-btn is-active" data-filter="ALL">Semua (4)</button>
+            <button type="button" class="tab-btn is-active" data-filter="ALL">Semua (5)</button>
             <button type="button" class="tab-btn" data-filter="petani">Pihak &amp; Identitas</button>
             <button type="button" class="tab-btn" data-filter="lahan">Lahan &amp; Luar SK</button>
             <button type="button" class="tab-btn" data-filter="overbooking">TS &amp; Overbooking</button>
+            <button type="button" class="tab-btn" data-filter="fasttrack">Fast Track</button>
             <button type="button" class="tab-btn" data-filter="organisasi">Organisasi &amp; RBAC</button>
           </div>
           <div class="search-box">
@@ -946,7 +950,7 @@
         </article>
 
         <!-- Card 2: Pendaftaran Lahan & Luar SK Areal -->
-        <article class="gallery-card" data-cat="lahan" data-search="lahan petak sk areal luar sk permintaan areal lintas pg cluster head majority rule overlap 0 m2 satelit 30% operator gps mapper asmud asman manajer tanaman id polygon id petak fr-059 fr-073">
+        <article class="gallery-card" data-cat="lahan" data-search="lahan petak sk areal luar sk permintaan areal lintas pg cluster head majority rule overlap 0 m2 operator gps mapper asmud asman manajer tanaman id polygon id petak fr-059 fr-073">
           <a href="activity-diagram-alur-pendaftaran-lahan.html" class="card-preview theme-purple" tabindex="-1">
             <div class="preview-top">
               <span class="card-badge-num">02 · LAHAN &amp; SK AREAL</span>
@@ -957,7 +961,7 @@
               <span class="flow-arrow">&rarr;</span>
               <span class="mini-box" style="background:#e8deee; border-color:#d5c1e3;">Cek SK / Alih PG</span>
               <span class="flow-arrow">&rarr;</span>
-              <span class="mini-box">Mapper + Satelit</span>
+              <span class="mini-box">Mapper &amp; 0 m²</span>
               <span class="flow-arrow">&rarr;</span>
               <span class="mini-box" style="background:#dbeddb; border-color:#bad8c2;">Permintaan Areal</span>
             </div>
@@ -971,11 +975,11 @@
               <span>Alur Pendaftaran Lahan &amp; Penanganan Di Luar SK Areal</span>
             </a>
             <p class="card-desc">
-              Alur spasial penuh mulai dari lookup SK Areal (<em>majority rule</em>), survei GPX &amp; foto GPS, evaluasi Mapper (0 m² overlap &amp; satelit 30%), Dual ID, kontrak 1 tahap Asman, hingga rantai persetujuan Permintaan Areal lintas PG/Cluster.
+              Alur spasial penuh mulai dari lookup SK Areal (<em>majority rule</em>), survei GPX &amp; foto GPS, evaluasi Mapper (overlap 0 m² &amp; gate SK), Dual ID, kontrak 1 tahap Asman, hingga rantai persetujuan Permintaan Areal lintas PG/Cluster.
             </p>
             <div class="card-metrics">
-              <span class="pill pill-gray">43 Langkah</span>
-              <span class="pill pill-gray">56 Transisi</span>
+              <span class="pill pill-gray">41 Langkah</span>
+              <span class="pill pill-gray">52 Transisi</span>
               <span class="pill pill-blue">FR-059..073</span>
               <span class="pill pill-amber">AC-22..36</span>
             </div>
@@ -1049,21 +1053,72 @@
           </div>
         </article>
 
-        <!-- Card 4: Struktur Organisasi Berdasarkan Hierarki Sistem -->
-        <article class="gallery-card" data-cat="organisasi" data-search="struktur organisasi hierarki sistem rbac units pegawai supervisor_id regional head rh cluster head ch qa-ch manager qc manager tanaman gm pg asman asmud mapper operator gps operator tanaman cs tanaman juru tulis mkso kso sk direksi">
-          <a href="struktur-organisasi-hierarki-sistem.html" class="card-preview theme-purple" tabindex="-1" style="background: linear-gradient(135deg, #eef5fa, #f6f3fa);">
+        <!-- Card 4: Jalur Fast Track Masa Giling -->
+        <article class="gallery-card" data-cat="fasttrack" data-search="fast track fasttrack masa giling tanaman ho cs tanaman juru tulis pg asman pg manager tanaman manager qa manager qc prodis kode lahan spta mobile gpx overlap 0% kredit non-kredit pasca giling cross unit">
+          <a href="activity-diagram-alur-fast-track.html" class="card-preview theme-amber" tabindex="-1" style="background: linear-gradient(135deg, #fcf8ed, #eef5fa);">
             <div class="preview-top">
-              <span class="card-badge-num">04 · ORGANISASI &amp; RBAC</span>
-              <span class="pill pill-blue">7 Tier · 22 Peran Organisasi</span>
+              <span class="card-badge-num">04 · JALUR FAST TRACK</span>
+              <span class="pill pill-amber">4 Fase · 7 Swimlane</span>
             </div>
             <div class="mini-diagram">
-              <span class="mini-box" style="background:#d3e5ef; border-color:#bad3e6;">HO &amp; RH</span>
+              <span class="mini-dot"></span>
               <span class="flow-arrow">&rarr;</span>
-              <span class="mini-box" style="background:#fdecc8; border-color:#e5c887;">Cluster (CH)</span>
+              <span class="mini-box" style="background:#dbeddb; border-color:#bad8c2;">Tanaman HO · JT PG</span>
               <span class="flow-arrow">&rarr;</span>
-              <span class="mini-box" style="background:#dbeddb; border-color:#bad8c2;">PG · Asman</span>
+              <span class="mini-box" style="background:#e8deee; border-color:#d5c1e3;">Otorisasi QA PG</span>
               <span class="flow-arrow">&rarr;</span>
-              <span class="mini-box">Asmud · Tim Teknis</span>
+              <span class="mini-box" style="background:#d3e5ef; border-color:#bad3e6;">PRODIS · SPTA</span>
+            </div>
+          </a>
+          <div class="card-body">
+            <a href="activity-diagram-alur-fast-track.html" class="card-title-link">
+              <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+              </svg>
+              <span>Alur Jalur Fast Track Masa Giling (Darurat Masuk Pabrik)</span>
+            </a>
+            <p class="card-desc">
+              Percepatan masa giling dibuka <strong>Tanaman HO</strong>: <strong>CS Tanaman / Juru Tulis PG</strong> input poligon GPX &amp; master PRODIS, cek <code>0% overlap</code>, Approval Asman PG, Otorisasi Final Manager QA (= Mgr QC), Assign Kontrak &amp; cetak <strong>SPTA Mobile</strong>.
+            </p>
+            <div class="card-metrics">
+              <span class="pill pill-gray">21 Langkah</span>
+              <span class="pill pill-gray">23 Transisi</span>
+              <span class="pill pill-blue">0% Overlap</span>
+              <span class="pill pill-amber">MoM 17 Nov 2026</span>
+            </div>
+            <ul class="card-highlights">
+              <li>Pelaksana input PG: <strong>CS Tanaman / Juru Tulis PG</strong> langsung update master PRODIS (§2.10)</li>
+              <li>Bukti penguasaan lahan opsional (<strong>wajib bila Kredit</strong>) + persetujuan Cross-Unit bila lintas PG</li>
+              <li>Pasca giling wajib ukur presisi tahun depan &amp; <strong>hapus data FT</strong> cegah overlay</li>
+            </ul>
+            <div class="phase-jumps">
+              <div class="phase-jumps-label">Lompat Langsung ke Fase</div>
+              <div class="phase-links">
+                <a class="phase-link" href="activity-diagram-alur-fast-track.html?phase=P1">1. Buka &amp; GPX</a>
+                <a class="phase-link" href="activity-diagram-alur-fast-track.html?phase=P2">2. Asman &amp; 0% Ovl</a>
+                <a class="phase-link" href="activity-diagram-alur-fast-track.html?phase=P3">3. Otorisasi &amp; Kontrak</a>
+                <a class="phase-link" href="activity-diagram-alur-fast-track.html?phase=P4">4. PRODIS &amp; Pasca</a>
+              </div>
+              <a class="card-cta" href="activity-diagram-alur-fast-track.html">Buka Diagram Fast Track &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 5: Struktur Organisasi Berdasarkan Hierarki Sistem -->
+        <article class="gallery-card" data-cat="organisasi" data-search="struktur organisasi hierarki sistem rbac units pegawai supervisor_id divisi tr regional head rh cluster head ch gm pg gm kebun manajer tanaman manager qa pabrik gula manager qc puslit mkso ho mkso asman asmud mapper operator gps operator tanaman cs tanaman juru tulis sk direksi">
+          <a href="struktur-organisasi-hierarki-sistem.html" class="card-preview theme-purple" tabindex="-1" style="background: linear-gradient(135deg, #eef5fa, #f6f3fa);">
+            <div class="preview-top">
+              <span class="card-badge-num">05 · ORGANISASI &amp; RBAC</span>
+              <span class="pill pill-blue">8 Tier · 23 Peran Organisasi</span>
+            </div>
+            <div class="mini-diagram">
+              <span class="mini-box" style="background:#d3e5ef; border-color:#bad3e6;">HO · TR · MKSO</span>
+              <span class="flow-arrow">&rarr;</span>
+              <span class="mini-box" style="background:#fdecc8; border-color:#e5c887;">Pimpinan Unit</span>
+              <span class="flow-arrow">&rarr;</span>
+              <span class="mini-box" style="background:#dbeddb; border-color:#bad8c2;">3 Manager</span>
+              <span class="flow-arrow">&rarr;</span>
+              <span class="mini-box">Asman · Tim Teknis</span>
             </div>
           </a>
           <div class="card-body">
@@ -1078,27 +1133,27 @@
               <span>Struktur Organisasi Berdasarkan Hierarki Sistem</span>
             </a>
             <p class="card-desc">
-              Peta organisasi interaktif dari <strong>Kantor Pusat (HO)</strong> &rarr; <strong>Regional</strong> &rarr; <strong>8 Cluster</strong> &rarr; <strong>36 PG / 15 Kebun</strong> &rarr; <strong>Asman &amp; Asmud (<code>supervisor_id</code>)</strong> &rarr; <strong>Pelaksana &amp; Mitra</strong> selaras SK Direksi 16 Juli 2026 &amp; RBAC V2.
+              Bagan pohon ringkas dari <strong>Kantor Pusat (Divisi TR, Tanaman, QA &amp; HO MKSO)</strong> &rarr; <strong>RH &amp; CH (Laporan)</strong> &rarr; <strong>Pimpinan Unit (GM PG &amp; GM Kebun)</strong> &rarr; <strong>3 Manager (Tanaman, QA/QC PG, Puslit MKSO)</strong> &rarr; <strong>Asman, Asmud &amp; Pelaksana</strong>.
             </p>
             <div class="card-metrics">
-              <span class="pill pill-gray">22 Peran Org</span>
-              <span class="pill pill-gray">22 Relasi Pohon</span>
+              <span class="pill pill-gray">23 Peran Org</span>
+              <span class="pill pill-gray">25 Relasi Pohon</span>
               <span class="pill pill-blue">units · pegawai</span>
               <span class="pill pill-amber">SK Direksi 2026</span>
             </div>
             <ul class="card-highlights">
-              <li>Bagan pohon top-down ringkas (<code>T0 HO &rarr; T6 Mitra</code>)</li>
-              <li>Detail kewenangan RBAC &amp; larangan tampil di modal saat card diklik</li>
-              <li>Tersedia modal direktori <strong>8 Cluster, 36 PG &amp; 15 Kebun</strong></li>
+              <li><strong>Divisi TR</strong> (Report Petani &amp; TR), <strong>HO MKSO</strong> (Laporan TS MKSO), <strong>Puslit MKSO</strong> (OVB 2 Arah &amp; Benih)</li>
+              <li><strong>Manager QA PG (= Mgr QC)</strong> &amp; <strong>Manajer Tanaman Unit</strong> berwenang batal kontrak lahan</li>
+              <li><strong>Asman QA / CS QC</strong> akses laporan saja; detail lengkap muncul di modal saat klik card</li>
             </ul>
             <div class="phase-jumps">
               <div class="phase-jumps-label">Lompat Langsung ke Tier</div>
               <div class="phase-links">
-                <a class="phase-link" href="struktur-organisasi-hierarki-sistem.html?phase=T0">T0. Pusat / HO</a>
-                <a class="phase-link" href="struktur-organisasi-hierarki-sistem.html?phase=T2">T2. Cluster (8)</a>
-                <a class="phase-link" href="struktur-organisasi-hierarki-sistem.html?phase=T3">T3. Pimpinan PG</a>
-                <a class="phase-link" href="struktur-organisasi-hierarki-sistem.html?phase=T4">T4. Asman &amp; QC</a>
-                <a class="phase-link" href="struktur-organisasi-hierarki-sistem.html?phase=T5">T5. Pelaksana &amp; Asmud</a>
+                <a class="phase-link" href="struktur-organisasi-hierarki-sistem.html?phase=T0">T0. Pusat &amp; HO MKSO</a>
+                <a class="phase-link" href="struktur-organisasi-hierarki-sistem.html?phase=T2">T2. Cluster</a>
+                <a class="phase-link" href="struktur-organisasi-hierarki-sistem.html?phase=T3">T3. Pimpinan Unit</a>
+                <a class="phase-link" href="struktur-organisasi-hierarki-sistem.html?phase=T4">T4. Manager Unit</a>
+                <a class="phase-link" href="struktur-organisasi-hierarki-sistem.html?phase=T5">T5. Supervisor</a>
               </div>
               <a class="card-cta" href="struktur-organisasi-hierarki-sistem.html">Buka Diagram Struktur Organisasi &rarr;</a>
             </div>
@@ -1140,7 +1195,7 @@
             <tr>
               <td><strong>2. Pendaftaran Lahan &amp; Luar SK Areal</strong></td>
               <td>CS Tanaman, CS/Asman QC &amp; Op. GPS, Asmud, Sistem, Mapper, Asman, Mgr. Tanaman, CH &amp; Admin SK</td>
-              <td>Overlap <code>0 m²</code> + edit Web GIS; <strong>Luar SK Pencatat</strong> dialihkan ke PG SK; <code>MISSING/CONFLICT/TIE</code> ditahan Mapper; Satelit <code>&gt;30%</code> (Mgr. Tan); Rantai Permintaan Areal 1 Cluster / Lintas CH</td>
+              <td>Overlap <code>0 m²</code> + edit Web GIS; <strong>Luar SK Pencatat</strong> dialihkan ke PG SK; <code>MISSING/CONFLICT/TIE</code> ditahan Mapper; Rantai Permintaan Areal 1 Cluster / Lintas CH</td>
               <td><code>ID Polygon</code> + <code>ID Petak</code> (<code>SELESAI</code>), API PRODIS/SAP, Pengalihan <code>PG Tujuan Giling</code> (1 Thn)</td>
               <td><a href="../docs/fase-1/development/DESIGN/Alur-Pendaftaran-Lahan.md" class="pill pill-gray">Alur-Pendaftaran-Lahan.md</a></td>
             </tr>
@@ -1152,10 +1207,17 @@
               <td><a href="../docs/fase-1/development/DESIGN/Alur-Tebu-Benih-dan-Overbooking.md" class="pill pill-gray">Alur-Tebu-Benih-dan-Overbooking.md</a></td>
             </tr>
             <tr>
-              <td><strong>4. Struktur Organisasi &amp; Hierarki Sistem</strong></td>
-              <td>HO (Admin/Tanaman/QA), RH, Cluster (CH, QA-CH, Supply BBT), Unit PG (GM, Mgr Tan, Mgr QA, Mgr QC), Asman &amp; Asmud, CS/Opt/Mapper/GPS/QC Staff, Mitra Eksternal</td>
-              <td>Separation of Duties (<code>Manager QC &ne; QA-CH</code>, no self-approval); pengesahan 1 tahap Asman; <code>supervisor_id</code> Asmud &rarr; Asman PG sama; Rantai CH Permintaan Areal</td>
-              <td>Tree <code>units</code> anti-cycle (8 Cluster · 36 PG · 15 Kebun), Assignment Keycloak SSO &amp; Direktori Unit SK Direksi 16 Juli 2026</td>
+              <td><strong>4. Jalur Fast Track Masa Giling</strong></td>
+              <td>Tanaman HO, CS Tanaman / Juru Tulis PG, Sistem &amp; PRODIS, Asman PG, Manager Tanaman, Manager QA/QC PG, Mapper / Op. GPS Pasca-Giling</td>
+              <td>Dibuka saat start giling PG; Komoditas wajib <code>Tebu</code> &amp; <code>0% overlap</code>; Bukti lahan wajib untuk <code>Kredit</code>; Otorisasi Final <code>Manager QA</code> &amp; Assign Kontrak bersama QC</td>
+              <td><code>Kode Lahan PRODIS</code>, Cetak <code>SPTA Mobile Apps</code>, Mapping Presisi Pasca-Giling &amp; Hapus Data FT Anti-Overlay</td>
+              <td><a href="../docs/refrence/mom-docs/MoM Pembahasan Jalur Fast Track dan Tebu Benih Overbooking E-Farming V2 17 November 2026.md" class="pill pill-gray">MoM Fast Track 17 Nov 2026</a></td>
+            </tr>
+            <tr>
+              <td><strong>5. Struktur Organisasi &amp; Hierarki Sistem</strong></td>
+              <td>Pusat (Admin, Div. TR, Div. Tanaman, QA &amp; HO MKSO), RH, Cluster (CH Laporan &amp; Supply BBT), Pimpinan Unit (GM PG &amp; GM Kebun), Manager (Mgr Tanaman, Mgr QA/QC PG, Puslit MKSO), Supervisor, Pelaksana &amp; Mitra</td>
+              <td><code>Divisi TR</code> (Report Petani/TR); <code>HO MKSO</code> (Laporan TS MKSO); <code>CH</code> Laporan Cluster; <code>Mgr QA PG (= Mgr QC)</code> &amp; <code>Mgr Tan</code> Batal Kontrak; <code>Puslit MKSO</code> OVB &amp; Benih; <code>Asman QA/CS QC</code> Laporan Saja</td>
+              <td>Tree <code>units</code> 8 Tier (8 Cluster · 36 PG · 15 Kebun), Detail RBAC via Modal &amp; Direktori Unit SK Direksi 16 Juli 2026</td>
               <td><a href="../docs/fase-1/support/RBAC-Fase-1.md" class="pill pill-gray">RBAC-Fase-1.md</a></td>
             </tr>
           </tbody>
@@ -1178,6 +1240,10 @@
         <a class="doc-link-btn" href="../docs/fase-1/development/moduls/sk_areal/sk_areal_db.md">
           <svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
           <span>Spesifikasi DB SK Areal</span>
+        </a>
+        <a class="doc-link-btn" href="../docs/refrence/mom-docs/MoM Pembahasan Jalur Fast Track dan Tebu Benih Overbooking E-Farming V2 17 November 2026.md">
+          <svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          <span>MoM Fast Track &amp; Overbooking</span>
         </a>
       </div>
     </section>

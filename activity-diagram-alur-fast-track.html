@@ -1,0 +1,1968 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Activity Diagram — Alur Jalur Fast Track Masa Giling (e-Farming V2)</title>
+  <style>
+    :root {
+      --bg-page: #ffffff;
+      --bg-subtle: #f7f7f5;
+      --bg-hover: #f1f1ef;
+      --ink: #37352f;
+      --ink-muted: #5f5e59;
+      --ink-subtle: #666560;
+      --border: #e9e9e7;
+      --border-strong: #d3d1cb;
+      --focus-ring: #2383e2;
+
+      --n-gray-bg: #f1f1ef;    --n-gray-fg: #37352f;
+      --n-green-bg: #edf5ef;   --n-green-tag: #dbeddb;  --n-green-fg: #183224;
+      --n-blue-bg: #eef5fa;    --n-blue-tag: #d3e5ef;   --n-blue-fg: #142c3d;
+      --n-amber-bg: #fcf8ed;   --n-amber-tag: #fdecc8;  --n-amber-fg: #3b2816;
+      --n-purple-bg: #f6f3fa;  --n-purple-tag: #e8deee; --n-purple-fg: #3b204d;
+      --n-red-bg: #fdf3f1;     --n-red-tag: #ffe2dd;    --n-red-fg: #581513;
+      --n-brown-bg: #faf4f0;   --n-brown-tag: #eee0da;  --n-brown-fg: #442a1e;
+
+      --sp-1: 4px;
+      --sp-2: 8px;
+      --sp-3: 12px;
+      --sp-4: 16px;
+      --sp-5: 20px;
+      --sp-6: 24px;
+      --sp-8: 32px;
+      --sp-10: 40px;
+      --measure-prose: 65ch;
+
+      --shadow-sm: 0 1px 2px rgba(15, 15, 15, 0.06);
+      --shadow-modal: 0 20px 56px rgba(15, 15, 15, 0.16), 0 0 0 1px rgba(55, 53, 47, 0.09);
+      --font-sans: 'Inter', ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, 'Apple Color Emoji', Arial, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-padding-top: 120px;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--bg-page);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Notion Sticky Header & Breadcrumb */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .notion-nav {
+      min-height: 44px;
+      padding: var(--sp-1) var(--sp-6);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-3);
+      font-size: 13.5px;
+      background: #ffffff;
+    }
+
+    .breadcrumbs {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-2);
+      min-width: 0;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .crumb-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--sp-2);
+      min-height: 32px;
+      padding: var(--sp-1) var(--sp-2);
+      border-radius: 6px;
+      color: var(--ink);
+      font-weight: 500;
+      transition: background 0.12s ease;
+    }
+
+    .crumb-link:hover {
+      background: var(--bg-hover);
+    }
+
+    .icon-inline {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: -2px;
+    }
+
+    .crumb-sep {
+      color: var(--ink-subtle);
+      user-select: none;
+    }
+
+    .sibling-tabs {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-1);
+      flex-shrink: 0;
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
+      padding: var(--sp-1) var(--sp-3);
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      transition: all 0.12s ease;
+    }
+
+    .nav-pill:hover {
+      background: var(--bg-hover);
+      color: var(--ink);
+    }
+
+    .nav-pill.is-current {
+      background: var(--n-gray-bg);
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .topbar-inner {
+      max-width: 1720px;
+      margin: 0 auto;
+      padding: var(--sp-3) var(--sp-6);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-4);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-3);
+      min-width: 280px;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .brand .meta {
+      margin-top: var(--sp-1);
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--sp-2);
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--sp-1);
+      padding: 3px var(--sp-2);
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.3;
+      font-family: var(--font-mono);
+    }
+
+    .tag-emerald { background: var(--n-green-tag); color: var(--n-green-fg); }
+    .tag-amber { background: var(--n-amber-tag); color: var(--n-amber-fg); }
+    .tag-sky { background: var(--n-blue-tag); color: var(--n-blue-fg); }
+    .tag-purple { background: var(--n-purple-tag); color: var(--n-purple-fg); }
+
+    .controls-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--sp-2);
+    }
+
+    .phase-pills, .zoom-group {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: var(--sp-1);
+      gap: var(--sp-1);
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.35;
+      min-height: 32px;
+      padding: var(--sp-1) var(--sp-3);
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.14s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: var(--bg-hover);
+      color: var(--ink);
+    }
+
+    .btn.is-active {
+      background: #ffffff;
+      color: var(--ink);
+      font-weight: 600;
+      border-color: var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--ink);
+      border-radius: 6px;
+      padding: var(--sp-1) var(--sp-3);
+    }
+
+    .btn-outline:hover {
+      background: var(--bg-hover);
+    }
+
+    .zoom-label {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      padding: 0 var(--sp-2);
+      min-width: 48px;
+      text-align: center;
+    }
+
+    /* Main Workspace Layout */
+    .workspace {
+      max-width: 1720px;
+      margin: var(--sp-4) auto var(--sp-8);
+      padding: 0 var(--sp-6);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--sp-4);
+    }
+
+    /* Summary & Legend Strip */
+    .summary-strip {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: var(--sp-4);
+    }
+
+    .panel {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: var(--sp-4) var(--sp-5);
+    }
+
+    .panel-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      margin: 0 0 var(--sp-3) 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-2);
+    }
+
+    .mom-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(150px, 1fr));
+      gap: var(--sp-3);
+    }
+
+    .mom-chip {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: var(--sp-3) var(--sp-4);
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--ink);
+      overflow-wrap: break-word;
+    }
+
+    .mom-chip strong {
+      display: block;
+      color: var(--ink);
+      font-size: 13px;
+      line-height: 1.4;
+      margin-bottom: var(--sp-1);
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      background: var(--n-gray-bg);
+      color: #b42318;
+      padding: 2px 5px;
+      border-radius: 4px;
+      overflow-wrap: anywhere;
+    }
+
+    .legend-items {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--sp-2) var(--sp-4);
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--sp-2);
+      font-weight: 500;
+    }
+
+    /* Diagram Viewport */
+    .diagram-layout {
+      display: block;
+    }
+
+    .canvas-shell {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .canvas-hint {
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border);
+      color: var(--ink-muted);
+      font-size: 13px;
+      line-height: 1.5;
+      padding: var(--sp-2) var(--sp-4);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-2);
+    }
+
+    .phase-badge-pill {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--n-amber-tag);
+      color: var(--n-amber-fg);
+      padding: 3px var(--sp-2);
+      border-radius: 4px;
+    }
+
+    .canvas-scroll {
+      overflow: auto;
+      background-color: #ffffff;
+      background-image: radial-gradient(circle, #e2e2df 1px, transparent 1px);
+      background-size: 22px 22px;
+      padding: var(--sp-4);
+      max-height: calc(100vh - 150px);
+      min-height: 580px;
+      position: relative;
+    }
+
+    .svg-stage {
+      transform-origin: top left;
+      display: inline-block;
+      position: relative;
+      min-width: min-content;
+    }
+
+    .swimlane-header-sticky {
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      background: var(--bg-subtle);
+      border-radius: 6px 6px 0 0;
+      line-height: 0;
+      transition: box-shadow 0.16s ease;
+    }
+
+    .swimlane-header-sticky.is-stuck {
+      box-shadow: 0 6px 14px -4px rgba(15, 15, 15, 0.14);
+    }
+
+    svg#swimlane-header-svg,
+    svg#activity-svg {
+      display: block;
+      user-select: none;
+    }
+
+    /* Interactive SVG Node & Edge Styling */
+    .uml-node {
+      cursor: pointer;
+      transition: opacity 0.16s ease, filter 0.16s ease;
+    }
+
+    .uml-node:focus-visible {
+      outline: none;
+    }
+
+    .uml-node:focus-visible .node-body {
+      stroke: var(--focus-ring) !important;
+      stroke-width: 2.4 !important;
+      filter: drop-shadow(0 0 0 3px rgba(35, 131, 226, 0.25));
+    }
+
+    .uml-node:hover {
+      filter: drop-shadow(0 4px 10px rgba(15, 15, 15, 0.12));
+    }
+
+    .uml-node.is-selected .node-body {
+      stroke: #37352f !important;
+      stroke-width: 2.2 !important;
+      filter: drop-shadow(0 0 0 3px rgba(35, 131, 226, 0.25));
+    }
+
+    .uml-edge {
+      transition: opacity 0.16s ease;
+    }
+
+    .is-dimmed {
+      opacity: 0.2 !important;
+    }
+
+    /* Notion Center Peek Modal */
+    .inspector-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(15, 15, 15, 0.42);
+      backdrop-filter: blur(2px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--sp-6);
+      animation: modalFadeIn 0.14s ease-out;
+    }
+
+    .inspector-modal[hidden] {
+      display: none !important;
+    }
+
+    @keyframes modalFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes modalPopIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .inspector {
+      width: min(640px, 100%);
+      max-height: calc(100vh - 48px);
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow-modal);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      animation: modalPopIn 0.15s ease-out;
+    }
+
+    .inspector-head {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      color: var(--ink);
+      padding: var(--sp-5) var(--sp-6) var(--sp-4);
+      flex-shrink: 0;
+    }
+
+    .inspector-head-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--sp-3);
+    }
+
+    .inspector-head-main {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .inspector-kicker {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: var(--sp-2);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--sp-2);
+    }
+
+    .inspector-kicker span {
+      background: var(--n-gray-bg);
+      color: var(--ink);
+      padding: 3px var(--sp-2);
+      border-radius: 4px;
+    }
+
+    .inspector-head h2 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.35;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    .inspector-close {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--ink-muted);
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      transition: all 0.12s ease;
+    }
+
+    .inspector-close:hover {
+      background: var(--bg-hover);
+      color: var(--ink);
+    }
+
+    .inspector-body {
+      padding: var(--sp-5) var(--sp-6) var(--sp-6);
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-3);
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--ink);
+      flex: 1 1 auto;
+      overflow-y: auto;
+    }
+
+    .inspector-body p {
+      max-width: var(--measure-prose);
+      overflow-wrap: break-word;
+    }
+
+    .insp-block {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: var(--sp-3) var(--sp-4);
+    }
+
+    .insp-block-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      margin-bottom: var(--sp-2);
+    }
+
+    .insp-list {
+      margin: 0;
+      padding-left: var(--sp-5);
+      max-width: var(--measure-prose);
+    }
+
+    .insp-list li + li {
+      margin-top: 6px;
+    }
+
+    .nav-neighbors {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-2);
+    }
+
+    .neighbor-btn {
+      width: 100%;
+      min-height: 40px;
+      text-align: left;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: var(--sp-2) var(--sp-3);
+      font-size: 13.5px;
+      line-height: 1.45;
+      font-family: inherit;
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-2);
+      transition: background 0.12s ease;
+    }
+
+    .neighbor-btn:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
+    }
+
+    .neighbor-btn span.dir {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--n-blue-fg);
+      background: var(--n-blue-tag);
+      padding: 3px var(--sp-2);
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    @media (max-width: 1180px) {
+      .summary-strip {
+        grid-template-columns: 1fr;
+      }
+      .sibling-tabs {
+        display: none;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .mom-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media print {
+      body { background: #ffffff; }
+      .topbar, .canvas-hint, .inspector-modal, .inspector, .summary-strip { display: none !important; }
+      .workspace { margin: 0; padding: 0; max-width: none; }
+      .diagram-layout { display: block; }
+      .canvas-shell { border: none; }
+      .canvas-scroll { overflow: visible; max-height: none; padding: 0; background: #ffffff; }
+      .svg-stage { transform: scale(1) !important; width: 100% !important; }
+      .swimlane-header-sticky { position: static !important; box-shadow: none !important; }
+      svg#swimlane-header-svg, svg#activity-svg { width: 100% !important; height: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="notion-nav" aria-label="Breadcrumb Portal">
+      <div class="breadcrumbs">
+        <a class="crumb-link" href="index.html">
+          <svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          e-Farming V2 · Portal Diagram
+        </a>
+        <span class="crumb-sep">/</span>
+        <span style="color:var(--ink); font-weight:600;">Jalur Fast Track Masa Giling</span>
+      </div>
+      <div class="sibling-tabs">
+        <a class="nav-pill" href="activity-diagram-alur-pendaftaran-petani.html">1. Petani</a>
+        <a class="nav-pill" href="activity-diagram-alur-pendaftaran-lahan.html">2. Lahan &amp; Luar SK</a>
+        <a class="nav-pill" href="activity-diagram-alur-tebu-overbooking.html">3. TS &amp; Overbooking</a>
+        <a class="nav-pill is-current" href="activity-diagram-alur-fast-track.html">4. Fast Track</a>
+        <a class="nav-pill" href="struktur-organisasi-hierarki-sistem.html">5. Struktur Organisasi</a>
+      </div>
+    </nav>
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#37352f" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" fill="#fdecc8"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Activity Diagram — Alur Jalur Fast Track Masa Giling (e-Farming V2)</h1>
+          <div class="meta">
+            <span>e-Farming V2 · PT Sinergi Gula Nusantara (SGN)</span>
+            <span class="tag tag-amber">Jalur Darurat Giling · 0% Overlap</span>
+            <span class="tag tag-sky">Acuan: MoM 17 Nov 2026 &amp; PRODIS/SPTA Mobile</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls-wrap">
+        <div class="phase-pills" role="group" aria-label="Filter atau Fokus Tahap">
+          <button type="button" class="btn is-active" data-phase="ALL">Semua Tahap</button>
+          <button type="button" class="btn" data-phase="P1">1. Buka &amp; Input GPX</button>
+          <button type="button" class="btn" data-phase="P2">2. Asman PG &amp; Overlap</button>
+          <button type="button" class="btn" data-phase="P3">3. Otorisasi &amp; Kontrak</button>
+          <button type="button" class="btn" data-phase="P4">4. PRODIS, SPTA &amp; Pasca-Giling</button>
+        </div>
+
+        <div class="zoom-group" aria-label="Kontrol Zoom">
+          <button type="button" class="btn" id="zoom-out" title="Perkecil">−</button>
+          <span class="zoom-label" id="zoom-label">100%</span>
+          <button type="button" class="btn" id="zoom-in" title="Perbesar">+</button>
+          <button type="button" class="btn" id="zoom-fit" title="Sesuaikan Lebar Layar">Fit</button>
+        </div>
+
+        <button type="button" class="btn btn-outline" id="toggle-inspector">Ringkasan Alur</button>
+        <button type="button" class="btn btn-outline" id="btn-print">Cetak / PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Context & UML Legend Strip -->
+    <section class="summary-strip" aria-label="Ringkasan Ketentuan dan Legenda UML">
+      <div class="panel">
+        <div class="panel-title">
+          <span>Ketentuan Bisnis Jalur Fast Track Masa Giling (MoM 17 Nov 2026)</span>
+          <span class="tag tag-purple">Manager QA PG = Manager QC · Anti-Overlay</span>
+        </div>
+        <div class="mom-grid">
+          <div class="mom-chip">
+            <strong>1. Pembukaan &amp; Pelaksana (§2.10)</strong>
+            Dibuka <strong>Tanaman HO</strong> saat PG start giling. Input poligon/GPX dilakukan <strong>CS Tanaman / Juru Tulis PG</strong> langsung ke PRODIS (truk sudah di PG).
+          </div>
+          <div class="mom-chip">
+            <strong>2. Syarat &amp; Integritas Spasial</strong>
+            Komoditas wajib <code>Tebu</code>, toleransi overlap tetap <strong>0% (0 m²)</strong>, barrier luasan minimum, dan bukti penguasaan lahan opsional (<strong>Kredit = wajib</strong>).
+          </div>
+          <div class="mom-chip">
+            <strong>3. Otorisasi &amp; Kontrak Final</strong>
+            Review Asman PG (&amp; Cross-Unit bila lintas PG) &rarr; Validasi Manager Tanaman &amp; QA &rarr; <strong>Otorisasi Final Manager QA</strong> &rarr; <strong>Assign Final Kontrak</strong>.
+          </div>
+          <div class="mom-chip">
+            <strong>4. PRODIS, SPTA &amp; Pasca-Giling</strong>
+            Sistem terbitkan <code>Kode Lahan</code> ke PRODIS &rarr; cetak <strong>SPTA via Mobile Apps</strong> &rarr; pasca giling ukur ulang resmi &amp; <strong>hapus data FT</strong> cegah overlay.
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">
+          <span>Legenda Notasi UML Activity Diagram</span>
+          <span style="font-size:12px; font-weight:500; color:var(--ink-muted); text-transform:none; letter-spacing:0;">Klik card untuk popup detail</span>
+        </div>
+        <div class="legend-items">
+          <span class="legend-item">
+            <svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="#37352f"/></svg>
+            Initial (Mulai)
+          </span>
+          <span class="legend-item">
+            <svg width="28" height="20" viewBox="0 0 28 20"><rect x="2" y="2" width="24" height="16" rx="4" fill="#ffffff" stroke="#bfd7c6" stroke-width="1.6"/></svg>
+            Aktor Lapangan / PG
+          </span>
+          <span class="legend-item">
+            <svg width="28" height="20" viewBox="0 0 28 20"><rect x="2" y="2" width="24" height="16" rx="4" fill="#f4f8fc" stroke="#bcd4e6" stroke-width="1.6"/></svg>
+            Sistem &amp; PRODIS
+          </span>
+          <span class="legend-item">
+            <svg width="28" height="20" viewBox="0 0 28 20"><rect x="2" y="2" width="24" height="16" rx="4" fill="#f6f3fa" stroke="#d5c1e3" stroke-width="1.6"/></svg>
+            Otorisasi / Assign Manager
+          </span>
+          <span class="legend-item">
+            <svg width="24" height="22" viewBox="0 0 24 22"><polygon points="12,2 22,11 12,20 2,11" fill="#fcf8ed" stroke="#d9a441" stroke-width="1.6"/></svg>
+            Decision (Gerbang)
+          </span>
+          <span class="legend-item">
+            <svg width="30" height="14" viewBox="0 0 30 14"><path d="M2 7h22" stroke="#d44c47" stroke-width="1.8" stroke-dasharray="4 3"/><polygon points="28,7 22,3.5 22,10.5" fill="#d44c47"/></svg>
+            Alur Penolakan / Revisi
+          </span>
+          <span class="legend-item">
+            <svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="#fff" stroke="#2d9964" stroke-width="2"/><circle cx="10" cy="10" r="4.5" fill="#2d9964"/></svg>
+            Selesai (Bersih Anti-Overlay)
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Interactive Diagram & Details Inspector -->
+    <section class="diagram-layout" id="diagram-layout">
+      <div class="canvas-shell">
+        <div class="canvas-hint">
+          <span><strong>Petunjuk Interaktif:</strong> Arahkan kursor ke aktivitas/decision untuk menyorot alur masuk &amp; keluar; klik card pada diagram untuk membuka popup detail aturan Fast Track, pembeda Kredit vs Non-Kredit, serta item terbuka MoM.</span>
+          <span id="active-phase-badge" class="phase-badge-pill">Mode: Semua Tahap (4 Fase · 7 Swimlane Fast Track)</span>
+        </div>
+        <div class="canvas-scroll" id="canvas-scroll">
+          <div class="svg-stage" id="svg-stage">
+            <div class="swimlane-header-sticky" id="swimlane-header-sticky">
+              <svg id="swimlane-header-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+            </div>
+            <svg id="activity-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="inspector-modal" id="inspector-modal" role="dialog" aria-modal="true" aria-labelledby="insp-title" hidden>
+        <aside class="inspector" id="inspector" aria-label="Detail Aktivitas Terpilih">
+          <div class="inspector-head">
+            <div class="inspector-head-row">
+              <div class="inspector-head-main">
+                <div class="inspector-kicker">
+                  <span id="insp-code">RINGKASAN ALUR</span>
+                  <span id="insp-lane-badge">7 SWIMLANE FAST TRACK</span>
+                </div>
+                <h2 id="insp-title">Ringkasan Alur Jalur Fast Track Masa Giling</h2>
+              </div>
+              <button type="button" class="inspector-close" id="close-inspector" title="Tutup Popup (Esc)" aria-label="Tutup popup detail">✕</button>
+            </div>
+          </div>
+          <div class="inspector-body" id="insp-body">
+            <div class="insp-block">
+              <div class="insp-block-label">Tujuan Jalur Fast Track</div>
+              <p style="margin:0;">
+                Jalur percepatan operasional pada masa giling (MoM 17 November 2026) ketika tebu mendadak atau truk sudah memasuki pabrik sehingga belum sempat melewati antrean survei Operator GPS reguler:
+                <br/>• <strong>Pembukaan Terkontrol:</strong> Jalur Fast Track dibuka oleh <strong>Tanaman HO</strong> saat PG memasuki bulan giling.
+                <br/>• <strong>Pelaksana PG (§2.10):</strong> <strong>CS Tanaman / Juru Tulis PG</strong> menginput pendaftaran, poligon/GPX per ID Lahan, alasan mendesak, rencana giling, dan memperbarui master <code>PRODIS</code>.
+                <br/>• <strong>Otorisasi &amp; Kontrak Final:</strong> Berjalan melalui Approval <strong>Asman PG</strong> (&amp; Cross-Unit bila lintas PG), Validasi <strong>Manager Tanaman Unit</strong> + <strong>Manager QA / QC PG</strong>, <strong>Otorisasi Final Manager QA</strong>, hingga <strong>Assign Final Kontrak</strong> bersama Manager Tanaman &amp; QC.
+                <br/>• <strong>Eksekusi &amp; Pembersihan:</strong> Sistem meng-generate <strong>Kode Lahan ke PRODIS</strong>, Juru Tulis mencetak <strong>SPTA melalui Mobile Apps</strong>, lalu pasca masa giling tim Mapper/GPS memetakan ulang presisi untuk tahun berikutnya &amp; membersihkan data Fast Track agar bebas overlay.
+              </p>
+            </div>
+            <div class="insp-block">
+              <div class="insp-block-label">4 Aturan Integritas &amp; Catatan Terbuka MoM</div>
+              <ul class="insp-list">
+                <li><strong>0% Overlap &amp; Komoditas Tebu:</strong> Poligon tetap wajib lulus cek <code>0% overlap (0 m²)</code> pada PostGIS, komoditas wajib <code>Tebu</code>, penanganan titik GPX duplikat, serta barrier luasan minimum (arahan Pak Martin).</li>
+                <li><strong>Bukti Lahan Kredit vs Non-Kredit:</strong> Bukti penguasaan lahan bersifat opsional pada jalur umum agar cepat giling, namun <strong>wajib</strong> bila berstatus <code>Kredit</code>.</li>
+                <li><strong>Cross-Unit &amp; Pemasok:</strong> Mendukung 2 sudut pandang (Petani Murni &amp; Pemasok / tebu luar daerah) dan memicu persetujuan Cross-Unit jika poligon menyentuh PG lain.</li>
+                <li><strong>Open Items MoM untuk Pengamanan:</strong> (a) Penanganan kendala drawing/geotag jarak jauh saat mendadak (disinkronkan dengan mapping pasca-giling), (b) Parkir status <code>DO</code> yang administrasinya belum selesai, dan (c) Pembukaan gate khusus per PG oleh Tanaman HO.</li>
+              </ul>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const SVG_NS = 'http://www.w3.org/2000/svg';
+
+      // 7 Vertical UML Swimlanes (Notion Clean Accent Tints)
+      const LANES = [
+        { id: 'TANAMAN_HO',   title: 'Tanaman HO\n(Buka Akses Fast Track)',           x: 52,   w: 214, tint: '#ffffff', headerBg: '#5f5e59' },
+        { id: 'CS_JT_PG',     title: 'CS Tan / Juru Tulis PG\n(Input GPX, PRODIS & SPTA)', x: 266, w: 226, tint: '#fbfbfa', headerBg: '#2d9964' },
+        { id: 'SISTEM',       title: 'Sistem e-Farming V2 & PRODIS\n(Validasi, Kode & Bersih FT)', x: 492, w: 242, tint: '#ffffff', headerBg: '#2383e2' },
+        { id: 'ASMAN_PG',     title: 'Asman PG\n(Approval Unit & Cross-Unit)',        x: 734,  w: 216, tint: '#fbfbfa', headerBg: '#cb912f' },
+        { id: 'MGR_TANAMAN',  title: 'Manager Tanaman Unit\n(Validasi & Assign Kontrak)', x: 950, w: 222, tint: '#ffffff', headerBg: '#9065b0' },
+        { id: 'MGR_QA',       title: 'Manager QA / QC PG\n(Otorisasi Final & Kontrak QC)', x: 1172, w: 222, tint: '#fbfbfa', headerBg: '#9065b0' },
+        { id: 'PASCA_GILING', title: 'Mapper / Op. GPS PG\n(Mapping Pasca-Giling)',    x: 1394, w: 218, tint: '#ffffff', headerBg: '#2d9964' }
+      ];
+
+      const laneMap = Object.fromEntries(LANES.map(l => [l.id, l]));
+      const laneCx = (id) => laneMap[id].x + laneMap[id].w / 2;
+
+      const TOTAL_W = 1612;
+      const HEADER_H = 66;
+
+      // 4 Horizontal Phase Backdrop Bands
+      const PHASES = [
+        { id: 'P1', label: 'FASE 1 · BUKA AKSES HO, INISIASI & INPUT GPX',   y1: 66,   y2: 724,  bg: 'rgba(55, 53, 47, 0.014)', strip: '#eef5f0' },
+        { id: 'P2', label: 'FASE 2 · APPROVAL ASMAN PG & UJI 0% OVERLAP',    y1: 724,  y2: 1126, bg: 'rgba(203, 145, 47, 0.018)', strip: '#fcf8ed' },
+        { id: 'P3', label: 'FASE 3 · VALIDASI, OTORISASI QA & ASSIGN KONTRAK', y1: 1126, y2: 1642, bg: 'rgba(144, 101, 176, 0.018)', strip: '#f6f3fa' },
+        { id: 'P4', label: 'FASE 4 · KODE PRODIS, SPTA MOBILE & PASCA-GILING', y1: 1642, y2: 2264, bg: 'rgba(35, 131, 226, 0.018)', strip: '#eef5fa' }
+      ];
+
+      const TOTAL_H = 2264;
+
+      // Activity Diagram Nodes
+      const NODES = [
+        // --- FASE 1: PEMBUKAAN FAST TRACK, INPUT PG & VALIDASI AWAL ---
+        {
+          id: 'START', type: 'start', lane: 'TANAMAN_HO', cy: 114, phase: 'P1',
+          code: '0.0', title: 'Mulai Jalur Fast Track',
+          summary: 'Kebutuhan percepatan penerimaan tebu masa giling ketika tebu mendadak atau truk sudah berada di area PG sebelum proses pendaftaran reguler selesai.',
+          actor: 'Tanaman HO / Unit PG',
+          outputs: ['Pemicu pengajuan pembukaan akses Fast Track pada PG yang mulai giling.'],
+          ref: 'MoM Jalur Fast Track 17 Nov 2026 §1'
+        },
+        {
+          id: 'FT1_HO', type: 'action', lane: 'TANAMAN_HO', cy: 220, w: 196, h: 88, phase: 'P1', variant: 'actor',
+          code: '1.1', title: 'Buka Jalur Fast Track PG',
+          sub: 'Aktifkan saat PG start giling',
+          summary: 'Tanaman HO (Kantor Pusat) membuka akses menu Jalur Fast Track khusus bagi PG yang telah memasuki bulan/masa giling sesuai ketentuan dan periode yang ditetapkan.',
+          actor: 'Tanaman HO (Kantor Pusat)',
+          rules: [
+            'Jalur Fast Track tidak terbuka bebas sepanjang tahun; hanya dibuka saat PG sudah masuk start giling.',
+            'Pembukaan gate periode & kontrol kuota/unit menjadi penanda awal operasional Fast Track PG (Open Item #3 MoM).'
+          ],
+          outputs: ['Flag akses Fast Track aktif pada unit PG terkait.'],
+          ref: 'MoM 17 Nov 2026 (Alur Step 1 & Open Item #3)'
+        },
+        {
+          id: 'FT1_INPUT', type: 'action', lane: 'CS_JT_PG', cy: 220, w: 204, h: 88, phase: 'P1', variant: 'actor',
+          code: '1.2', title: 'Input Ajuan & Update PRODIS',
+          sub: 'Petani/pemasok, alasan & tgl giling',
+          summary: 'CS Tanaman / Juru Tulis PG (perubahan pelaksana dari Operator GPS pada MoM §2.10 karena kondisi darurat / truk sudah tiba di pabrik) mencatat ajuan Fast Track beserta pembaruan master field PRODIS.',
+          actor: 'CS Tanaman / Juru Tulis PG',
+          inputs: [
+            'Kategori Pihak: Petani Murni atau Pemasok (mendukung identifikasi tebu luar daerah).',
+            'Komoditas (Tebu), status pembiayaan (Kredit vs Non-Kredit), dan perkiraan luasan lahan.',
+            'Alasan Mendesak (Urgent Reason) & Rencana Tanggal Giling.',
+            'Update langsung data master field ke sistem PRODIS.'
+          ],
+          ref: 'MoM 17 Nov 2026 §2.10, DRAFT MoM (Kedawung), progress-mom'
+        },
+        {
+          id: 'FT1_GPX', type: 'action', lane: 'CS_JT_PG', cy: 368, w: 204, h: 88, phase: 'P1', variant: 'actor',
+          code: '1.3', title: 'Input Poligon / GPX Lahan',
+          sub: 'Per ID Lahan · Cek duplikasi titik',
+          summary: 'CS Tanaman / Juru Tulis PG mengunggah file GPX atau merekam poligon lahan per ID Lahan sebagai dasar klaim lokasi sementara selama masa giling.',
+          actor: 'CS Tanaman / Juru Tulis PG',
+          inputs: [
+            'Upload/digitasi file GPX (1 berkas GPX per ID Lahan).',
+            'Pembersihan/penanganan duplikasi titik koordinat GPX agar geometri dapat diproses.',
+            'Catatan Open Item #1 MoM: Pengajuan mendadak/jarak jauh ditindaklanjuti dengan mapping ulang presisi pasca-giling.'
+          ],
+          ref: 'progress-mom (GPX per ID Lahan), MoM §2.10 & Open Item #1'
+        },
+        {
+          id: 'D1', type: 'decision', lane: 'SISTEM', cy: 516, w: 206, h: 94, phase: 'P1',
+          code: 'V1', title: 'Komoditas Tebu &\nLuasan Lolos?',
+          summary: 'Sistem memvalidasi syarat dasar entri: komoditas wajib = Tebu, integritas koordinat GPX (bebas titik duplikat rusak), alasan mendesak terisi, dan memenuhi barrier luasan minimum.',
+          actor: 'Sistem e-Farming V2',
+          rules: [
+            'Komoditas HARUS Tebu (non-tebu langsung ditolak).',
+            'Diterapkan barrier luasan minimum (arahan Pak Martin) agar petak yang tidak ekonomis/tidak sesuai batas tidak lolos menjadi sampah data.',
+            'Titik GPX duplikat ditangani atau diminta perbaikan berkas.'
+          ],
+          ref: 'MoM Slide 1 Integrity Rules, DRAFT MoM (Pak Martin)'
+        },
+        {
+          id: 'FT1_REJ', type: 'action', lane: 'CS_JT_PG', cy: 516, w: 200, h: 86, phase: 'P1', variant: 'reject',
+          code: '1.3R', title: 'Perbaiki GPX / Syarat Awal',
+          sub: 'Titik ganda, non-tebu / < min luas',
+          summary: 'Sistem mengembalikan pengajuan ke CS Tanaman / Juru Tulis PG apabila komoditas bukan tebu, di bawah batas minimum luasan, atau file GPX bermasalah.',
+          actor: 'CS Tanaman / Juru Tulis PG',
+          outputs: ['Petugas memperbaiki berkas GPX atau melengkapi data input sebelum mengirim ulang.'],
+          ref: 'Validasi Awal Fast Track'
+        },
+        {
+          id: 'FT1_INFO', type: 'action', lane: 'SISTEM', cy: 660, w: 214, h: 88, phase: 'P1', variant: 'system',
+          code: 'S1.4', title: 'Kunci Ajuan & Catat Alasan',
+          sub: 'Siap approval Asman PG / Cross Unit',
+          summary: 'Sistem menyimpan draft Fast Track beserta timestamp, alasan mendesak, rencana giling, dan meneruskan antrean ke Asman PG sesuai wilayah unit.',
+          actor: 'Sistem e-Farming V2',
+          outputs: ['Status antrean pengajuan masuk ke daftar persetujuan Asman PG.'],
+          ref: 'MoM 17 Nov 2026 & progress-mom'
+        },
+
+        // --- FASE 2: APPROVAL ASMAN PG & UJI 0% OVERLAP ---
+        {
+          id: 'FT2_ASM', type: 'action', lane: 'ASMAN_PG', cy: 800, w: 198, h: 88, phase: 'P2', variant: 'overbook',
+          code: '2.1', title: 'Approval Asman PG Unit',
+          sub: 'Kredit (wajib) vs Non-Kredit & Cross',
+          summary: 'Asman PG melakukan approval di level unit PG: mengevaluasi alasan mendesak, status kepemilikan/pemasok, syarat bukti lahan (Kredit vs Non-Kredit), serta eskalasi Cross-Unit jika menyentuh PG lain.',
+          actor: 'Asman PG (Unit Terkait)',
+          inputs: [
+            'Kategori Non-Kredit: Bukti penguasaan lahan bersifat opsional untuk percepatan.',
+            'Kategori Kredit: Bukti penguasaan lahan WAJIB terlampir dan diperiksa.',
+            'Persetujuan Cross-Unit diperlukan bila bidang lahan berada/berbatasan dengan wilayah PG lain.'
+          ],
+          ref: 'MoM Step 2 & 3, progress-mom (Cross Unit)'
+        },
+        {
+          id: 'FT2_SYS', type: 'action', lane: 'SISTEM', cy: 936, w: 214, h: 88, phase: 'P2', variant: 'system',
+          code: 'S2.1', title: 'Uji PostGIS 0% Overlap',
+          sub: 'Cek irisan 0 m² vs petak aktif',
+          summary: 'Sistem menjalankan pengecekan spasial PostGIS untuk memastikan poligon Fast Track memiliki 0% overlap (toleransi 0 m²) terhadap seluruh petak kontrak reguler maupun petak Fast Track aktif lainnya.',
+          actor: 'Sistem e-Farming V2 (PostGIS Engine)',
+          rules: [
+            'Kebijakan Mutlak Fast Track: Toleransi overlap = 0% (0 m²).',
+            'Mencegah klaim ganda atau tebu dengan asal lahan identik didaftarkan dua kali saat masa giling.'
+          ],
+          ref: 'MoM 17 Nov 2026 (Integritas Spasial: 0% Overlap)'
+        },
+        {
+          id: 'D2', type: 'decision', lane: 'SISTEM', cy: 1062, w: 206, h: 92, phase: 'P2',
+          code: 'V2', title: 'Overlap = 0%\n& Bukti Sesuai?',
+          summary: 'Gerbang keputusan otomatis PostGIS & kelengkapan bukti: apakah irisan spasial benar-benar 0% dan syarat dokumen Kredit telah terpenuhi.',
+          actor: 'Sistem e-Farming V2',
+          rules: [
+            'Overlap > 0% memblokir penerusan ke level Manager PG.',
+            'Pengajuan Kredit tanpa bukti penguasaan lahan tidak dapat diluluskan.'
+          ],
+          ref: 'MoM Step 3 (0% Overlap & Bukti Kredit)'
+        },
+        {
+          id: 'FT2_REJ', type: 'action', lane: 'CS_JT_PG', cy: 1062, w: 202, h: 86, phase: 'P2', variant: 'reject',
+          code: '2.2R', title: 'Koreksi Poligon Overlap',
+          sub: 'Sesuaikan GPX / klaim wilayah PG',
+          summary: 'Jika terdeteksi overlap > 0% terhadap petak lain, pengajuan dikembalikan ke CS Tanaman / Juru Tulis PG untuk mengoreksi file GPX atau memverifikasi ulang batas fisik lahan.',
+          actor: 'CS Tanaman / Juru Tulis PG',
+          outputs: ['Berkas kembali ke langkah Input Poligon/GPX hingga lolos 0% overlap.'],
+          ref: 'Aturan Anti-Overlap Fast Track'
+        },
+
+        // --- FASE 3: VALIDASI MANAGER, OTORISASI FINAL & ASSIGN KONTRAK ---
+        {
+          id: 'FT3_MT', type: 'action', lane: 'MGR_TANAMAN', cy: 1208, w: 202, h: 88, phase: 'P3', variant: 'approve',
+          code: '3.1', title: 'Validasi Manager Tanaman',
+          sub: 'Komoditas, bukti kredit & teknis',
+          summary: 'Manager Tanaman Unit memvalidasi pengajuan Fast Track dari sisi kelayakan tanaman, petani/pemasok, pemenuhan dokumen Kredit, serta catatan DO pending administrasi bila ada.',
+          actor: 'Manager Tanaman Unit',
+          rules: [
+            'Memastikan komoditas = Tebu dan kebun/pemasok layak giling di PG terkait.',
+            'Memantau status DO yang belum terselesaikan secara administratif (Open Item #2 MoM).'
+          ],
+          ref: 'MoM Step 3 & Open Item #2'
+        },
+        {
+          id: 'FT3_QA_VAL', type: 'action', lane: 'MGR_QA', cy: 1208, w: 202, h: 88, phase: 'P3', variant: 'approve',
+          code: '3.2', title: 'Validasi & Otorisasi QA',
+          sub: '0% overlap & otorisasi final QA PG',
+          summary: 'Manager QA Pabrik Gula (jabatan yang sama dengan Manager QC Unit pada struktur organisasi terbaru) memvalidasi ulang kepatuhan 0% overlap poligon serta memberikan Otorisasi Final Manager QA.',
+          actor: 'Manager QA / QC Pabrik Gula',
+          rules: [
+            'Struktur Organisasi: Manager QC Unit adalah peran yang sama dengan Manager QA Pabrik Gula.',
+            'Otorisasi Final oleh Manager QA (MoM Langkah 4) wajib lulus sebelum kontrak final Fast Track diterbitkan.'
+          ],
+          ref: 'MoM Step 3 & 4, Penyelarasan Struktur Organisasi'
+        },
+        {
+          id: 'D3', type: 'decision', lane: 'MGR_QA', cy: 1356, w: 200, h: 92, phase: 'P3',
+          code: 'V3', title: 'Otorisasi QA\nDisetujui?',
+          summary: 'Gerbang keputusan Otorisasi Final Manager QA: menyetujui berkas untuk penetapan kontrak akhir atau mengembalikan untuk revisi unit PG.',
+          actor: 'Manager QA / QC Pabrik Gula',
+          rules: [
+            'Penolakan mengembalikan alur ke Asman PG / CS Tanaman untuk klarifikasi atau perbaikan bukti/poligon.',
+            'Persetujuan mengaktifkan tahap Assign Final Kontrak.'
+          ],
+          ref: 'MoM Step 4'
+        },
+        {
+          id: 'FT3_ASSIGN_MT', type: 'action', lane: 'MGR_TANAMAN', cy: 1502, w: 202, h: 88, phase: 'P3', variant: 'approve',
+          code: '3.3', title: 'Assign Final Kontrak PG',
+          sub: 'Penetapan kontrak oleh Mgr Tanaman',
+          summary: 'Setelah mendapat Otorisasi Final QA, Manager Tanaman menetapkan/assign kontrak final Fast Track atas lahan/pemasok tersebut bersama Manager QA/QC PG.',
+          actor: 'Manager Tanaman Unit',
+          rules: [
+            'Pembatalan kontrak pengajuan lahan apabila di kemudian hari ditemukan pelanggaran berada di wewenang bersama Manager Tanaman Unit & Manager QA/QC PG.'
+          ],
+          ref: 'MoM Step 5 & Arahan Pembatalan Kontrak'
+        },
+        {
+          id: 'FT3_ASSIGN_QC', type: 'action', lane: 'MGR_QA', cy: 1502, w: 202, h: 88, phase: 'P3', variant: 'approve',
+          code: '3.4', title: 'Sah Kontrak QC (Mgr QA)',
+          sub: 'Bersama Mgr Tanaman (hak batal)',
+          summary: 'Manager QA / QC Pabrik Gula menyelesaikan pengesahan final kontrak Fast Track (MoM Langkah 5: Assign Final Kontrak oleh Manager Tanaman & QC) sehingga sistem dapat menghasilkan Kode Lahan ke PRODIS.',
+          actor: 'Manager QA / QC Pabrik Gula',
+          outputs: ['Status kontrak Fast Track menjadi SAH / AKTIF dan siap memicu generate Kode Lahan.'],
+          ref: 'MoM Step 5'
+        },
+
+        // --- FASE 4: GENERATE KODE LAHAN PRODIS, SPTA MOBILE & PASCA-GILING ---
+        {
+          id: 'FT4_KODE', type: 'action', lane: 'SISTEM', cy: 1716, w: 214, h: 88, phase: 'P4', variant: 'system',
+          code: 'S4.1', title: 'Generate Kode Lahan -> PRODIS',
+          sub: 'Terbit kode resmi · Catat pending DO',
+          summary: 'Sistem otomatis menghasilkan Kode Lahan (usulan Hendrik pada DRAFT MoM) dan mengirimkannya secara real-time ke sistem PRODIS untuk proses tebang/timbang giling.',
+          actor: 'Sistem e-Farming V2 & Integrasi PRODIS',
+          outputs: [
+            'Kode Lahan resmi terbit dan tersinkron ke PRODIS PG.',
+            'Apabila status DO masih pending administrasi, penanda/parkir status tercatat hingga administrasi DO tuntas (Open Item #2 MoM).'
+          ],
+          ref: 'MoM Step 6, DRAFT MoM (Hendrik) & Open Item #2'
+        },
+        {
+          id: 'FT4_SPTA', type: 'action', lane: 'CS_JT_PG', cy: 1852, w: 204, h: 88, phase: 'P4', variant: 'actor',
+          code: '4.2', title: 'Terbit & Cetak SPTA Mobile',
+          sub: 'Juru Tulis cetak SPTA di lapangan',
+          summary: 'CS Tanaman / Juru Tulis PG menerbitkan dan mencetak Surat Perintah Tebang Angkut (SPTA) langsung dari Mobile Apps di lapangan/PG untuk mengurai antrean pengiriman tebu.',
+          actor: 'CS Tanaman / Juru Tulis PG',
+          outputs: ['SPTA fisik/digital terbit via Mobile Apps berbasis Kode Lahan yang telah aktif di PRODIS.'],
+          ref: 'MoM Step 6 & DRAFT MoM (Kadiv IT)'
+        },
+        {
+          id: 'FT4_MAP', type: 'action', lane: 'PASCA_GILING', cy: 1988, w: 198, h: 88, phase: 'P4', variant: 'actor',
+          code: '4.3', title: 'Mapping Ulang Pasca-Giling',
+          sub: 'Ukur presisi untuk musim tahun depan',
+          summary: 'Setelah masa giling PG berakhir, Mapper & Operator GPS melakukan pemetaan ulang poligon secara presisi untuk kesiapan basis data spasial tahun giling berikutnya.',
+          actor: 'Mapper & Operator GPS PG (Pasca-Giling)',
+          rules: [
+            'Menjawab kebutuhan verifikasi batas nyata pasca-giling atas entri darurat selama giling (MoM Step 7 & Open Item #1).',
+            'Hasil pengukuran presisi menjadi poligon acuan resmi apabila petani/kebun berlanjut pada musim tanam berikutnya.'
+          ],
+          ref: 'MoM Step 7 & Open Item #1'
+        },
+        {
+          id: 'FT4_CLEAN', type: 'action', lane: 'SISTEM', cy: 2116, w: 214, h: 88, phase: 'P4', variant: 'info',
+          code: 'S4.4', title: 'Hapus / Tutup Data Fast Track',
+          sub: 'Cegah penumpukan & overlay thn depan',
+          summary: 'Setelah kontrak & masa giling selesai serta pemetaan tahun berikutnya siap, sistem menutup/menghapus data sementara jalur Fast Track agar tidak menumpuk atau memicu overlay tahun depan.',
+          actor: 'Sistem e-Farming V2 & PG',
+          rules: [
+            'Arahan Pak Martin & MoM Step 7: Data Fast Track bersifat sementara selama masa giling dan dibersihkan setelah proses kontrak/giling tuntas untuk mencegah overlay masa depan.',
+            'Riwayat log audit dan kode transaksi PRODIS tetap aman sebagai jejak pelaporan giling.'
+          ],
+          ref: 'MoM Step 7, DRAFT MoM (Pak Martin)'
+        },
+        {
+          id: 'END', type: 'end', lane: 'SISTEM', cy: 2212, phase: 'P4', variant: 'ok',
+          code: 'END', title: 'FAST TRACK SELESAI (DATA BERSIH)',
+          summary: 'Siklus Jalur Fast Track Masa Giling selesai: tebu tergiling via SPTA Mobile Apps PRODIS, pemetaan tahun depan disiapkan pasca-giling, dan data sementara Fast Track bersih tanpa overlay.',
+          actor: 'Sistem e-Farming V2',
+          outputs: ['SPTA giling tuntas · Poligon musim berikutnya presisi · Bebas tumpukan data overlay.'],
+          ref: 'MoM 17 Nov 2026'
+        }
+      ];
+
+      const nodeMap = Object.fromEntries(NODES.map(n => [n.id, n]));
+
+      function getDims(n) {
+        if (n.type === 'start' || n.type === 'end') return { w: 36, h: 36 };
+        return { w: n.w, h: n.h };
+      }
+
+      function port(id, side) {
+        const n = nodeMap[id];
+        const cx = laneCx(n.lane);
+        const cy = n.cy;
+        const { w, h } = getDims(n);
+        if (side === 'top') return [cx, cy - h / 2];
+        if (side === 'bottom') return [cx, cy + h / 2];
+        if (side === 'left') return [cx - w / 2, cy];
+        if (side === 'right') return [cx + w / 2, cy];
+        return [cx, cy];
+      }
+
+      // Edges with exact orthogonal routing (7 swimlanes, zero collisions)
+      const EDGES = [
+        // Fase 1
+        { from: 'START', to: 'FT1_HO', pts: () => [port('START', 'bottom'), port('FT1_HO', 'top')] },
+        { from: 'FT1_HO', to: 'FT1_INPUT', pts: () => [port('FT1_HO', 'right'), port('FT1_INPUT', 'left')] },
+        { from: 'FT1_INPUT', to: 'FT1_GPX', pts: () => [port('FT1_INPUT', 'bottom'), port('FT1_GPX', 'top')] },
+        {
+          from: 'FT1_GPX', to: 'D1', label: '[Cek GPX & Syarat Awal]', labelPos: [613, 412],
+          pts: () => {
+            const [x1, y1] = port('FT1_GPX', 'right');
+            const [x2, y2] = port('D1', 'top');
+            return [[x1, y1], [x2, y1], [x2, y2]];
+          }
+        },
+        { from: 'D1', to: 'FT1_REJ', kind: 'reject', pts: () => [port('D1', 'left'), port('FT1_REJ', 'right')] },
+        {
+          from: 'FT1_REJ', to: 'FT1_GPX', kind: 'reject', label: '[Tolak · Revisi GPX / Luasan]', labelPos: [379, 444],
+          pts: () => [port('FT1_REJ', 'top'), port('FT1_GPX', 'bottom')]
+        },
+        {
+          from: 'D1', to: 'FT1_INFO', label: '[Komoditas Tebu & Syarat Lolos]', labelPos: [613, 588],
+          pts: () => [port('D1', 'bottom'), port('FT1_INFO', 'top')]
+        },
+
+        // Fase 2
+        {
+          from: 'FT1_INFO', to: 'FT2_ASM', label: '[Masuk Antrean Asman PG]', labelPos: [842, 704],
+          pts: () => {
+            const [x1, y1] = port('FT1_INFO', 'right');
+            const [x2, y2] = port('FT2_ASM', 'top');
+            return [[x1, y1], [x2, y1], [x2, y2]];
+          }
+        },
+        {
+          from: 'FT2_ASM', to: 'FT2_SYS', label: '[Disetujui Asman PG]', labelPos: [613, 842],
+          pts: () => {
+            const [x1, y1] = port('FT2_ASM', 'left');
+            const [x2, y2] = port('FT2_SYS', 'top');
+            return [[x1, y1], [x2, y1], [x2, y2]];
+          }
+        },
+        { from: 'FT2_SYS', to: 'D2', pts: () => [port('FT2_SYS', 'bottom'), port('D2', 'top')] },
+        { from: 'D2', to: 'FT2_REJ', kind: 'reject', pts: () => [port('D2', 'left'), port('FT2_REJ', 'right')] },
+        {
+          from: 'FT2_REJ', to: 'FT1_GPX', kind: 'reject', label: '[Overlap > 0% · Revisi GPX]', labelPos: [204, 760],
+          pts: () => {
+            const [x1, y1] = port('FT2_REJ', 'left');
+            const [x2, y2] = port('FT1_GPX', 'left');
+            return [[x1, y1], [204, y1], [204, y2], [x2, y2]];
+          }
+        },
+
+        // Fase 3
+        {
+          from: 'D2', to: 'FT3_MT', label: '[0% Overlap Sah]', labelPos: [965, 1062],
+          pts: () => {
+            const [x1, y1] = port('D2', 'right');
+            const [x2, y2] = port('FT3_MT', 'top');
+            return [[x1, y1], [x2, y1], [x2, y2]];
+          }
+        },
+        { from: 'FT3_MT', to: 'FT3_QA_VAL', pts: () => [port('FT3_MT', 'right'), port('FT3_QA_VAL', 'left')] },
+        { from: 'FT3_QA_VAL', to: 'D3', pts: () => [port('FT3_QA_VAL', 'bottom'), port('D3', 'top')] },
+        {
+          from: 'D3', to: 'FT2_ASM', kind: 'reject', label: '[Ditolak QA · Revisi Unit PG]', labelPos: [842, 1230],
+          pts: () => {
+            const [x1, y1] = port('D3', 'left');
+            const [x2, y2] = port('FT2_ASM', 'bottom');
+            return [[x1, y1], [x2, y1], [x2, y2]];
+          }
+        },
+        {
+          from: 'D3', to: 'FT3_ASSIGN_MT', label: '[Otorisasi Final QA Sah]', labelPos: [1172, 1428],
+          pts: () => {
+            const [x1, y1] = port('D3', 'bottom');
+            const [x2, y2] = port('FT3_ASSIGN_MT', 'top');
+            return [[x1, y1], [x1, 1428], [x2, 1428], [x2, y2]];
+          }
+        },
+        { from: 'FT3_ASSIGN_MT', to: 'FT3_ASSIGN_QC', pts: () => [port('FT3_ASSIGN_MT', 'right'), port('FT3_ASSIGN_QC', 'left')] },
+
+        // Fase 4
+        {
+          from: 'FT3_ASSIGN_QC', to: 'FT4_KODE', label: '[Assign Kontrak Final Sah]', labelPos: [948, 1612],
+          pts: () => {
+            const [x1, y1] = port('FT3_ASSIGN_QC', 'bottom');
+            const [x2, y2] = port('FT4_KODE', 'top');
+            return [[x1, y1], [x1, 1612], [x2, 1612], [x2, y2]];
+          }
+        },
+        {
+          from: 'FT4_KODE', to: 'FT4_SPTA', label: '[Kode Lahan Aktif PRODIS]', labelPos: [379, 1762],
+          pts: () => {
+            const [x1, y1] = port('FT4_KODE', 'left');
+            const [x2, y2] = port('FT4_SPTA', 'top');
+            return [[x1, y1], [x2, y1], [x2, y2]];
+          }
+        },
+        {
+          from: 'FT4_SPTA', to: 'FT4_MAP', label: '[SPTA Cetak · Lanjut Pasca-Giling]', labelPos: [1061, 1852],
+          pts: () => {
+            const [x1, y1] = port('FT4_SPTA', 'right');
+            const [x2, y2] = port('FT4_MAP', 'top');
+            return [[x1, y1], [x2, y1], [x2, y2]];
+          }
+        },
+        {
+          from: 'FT4_MAP', to: 'FT4_CLEAN', label: '[Peta Musim Baru Siap · Bersihkan FT]', labelPos: [1112, 2116],
+          pts: () => {
+            const [x1, y1] = port('FT4_MAP', 'bottom');
+            const [x2, y2] = port('FT4_CLEAN', 'right');
+            return [[x1, y1], [x1, y2], [x2, y2]];
+          }
+        },
+        { from: 'FT4_CLEAN', to: 'END', pts: () => [port('FT4_CLEAN', 'bottom'), port('END', 'top')] }
+      ];
+
+      function buildRoundedPath(points, radius = 10) {
+        if (points.length < 2) return '';
+        let d = `M ${points[0][0]} ${points[0][1]}`;
+        for (let i = 1; i < points.length - 1; i++) {
+          const prev = points[i - 1];
+          const curr = points[i];
+          const next = points[i + 1];
+
+          const dx1 = curr[0] - prev[0];
+          const dy1 = curr[1] - prev[1];
+          const len1 = Math.hypot(dx1, dy1);
+
+          const dx2 = next[0] - curr[0];
+          const dy2 = next[1] - curr[1];
+          const len2 = Math.hypot(dx2, dy2);
+
+          if (len1 === 0 || len2 === 0) {
+            d += ` L ${curr[0]} ${curr[1]}`;
+            continue;
+          }
+
+          const r = Math.min(radius, len1 / 2, len2 / 2);
+          const p1x = curr[0] - (dx1 / len1) * r;
+          const p1y = curr[1] - (dy1 / len1) * r;
+          const p2x = curr[0] + (dx2 / len2) * r;
+          const p2y = curr[1] + (dy2 / len2) * r;
+
+          d += ` L ${p1x.toFixed(1)} ${p1y.toFixed(1)} Q ${curr[0]} ${curr[1]} ${p2x.toFixed(1)} ${p2y.toFixed(1)}`;
+        }
+        const last = points[points.length - 1];
+        d += ` L ${last[0]} ${last[1]}`;
+        return d;
+      }
+
+      function el(tag, attrs = {}, parent = null) {
+        const node = document.createElementNS(SVG_NS, tag);
+        for (const [k, v] of Object.entries(attrs)) {
+          node.setAttribute(k, String(v));
+        }
+        if (parent) parent.appendChild(node);
+        return node;
+      }
+
+      function renderDiagram() {
+        const headerSvg = document.getElementById('swimlane-header-svg');
+        headerSvg.setAttribute('viewBox', `0 0 ${TOTAL_W} ${HEADER_H}`);
+        headerSvg.setAttribute('width', TOTAL_W);
+        headerSvg.setAttribute('height', HEADER_H);
+        headerSvg.innerHTML = '';
+
+        el('rect', { x: 0, y: 0, width: 52, height: HEADER_H, fill: '#f7f7f5' }, headerSvg);
+        el('text', {
+          x: 26, y: 38, 'text-anchor': 'middle', fill: '#5f5e59',
+          'font-size': '10.6', 'font-weight': '700', 'letter-spacing': '0.07em'
+        }, headerSvg).textContent = 'FASE';
+
+        LANES.forEach((lane, idx) => {
+          el('rect', {
+            x: lane.x, y: 0, width: lane.w, height: HEADER_H,
+            fill: idx % 2 === 0 ? '#f7f7f5' : '#fafaf8'
+          }, headerSvg);
+          el('rect', {
+            x: lane.x, y: 0, width: lane.w, height: 3.5,
+            fill: lane.headerBg
+          }, headerSvg);
+          el('line', {
+            x1: lane.x, y1: 0, x2: lane.x, y2: HEADER_H,
+            stroke: '#e3e2e0', 'stroke-width': 1
+          }, headerSvg);
+
+          const lines = lane.title.split('\n');
+          const textEl = el('text', {
+            x: lane.x + lane.w / 2, y: lines.length > 1 ? 27 : 38,
+            'text-anchor': 'middle', fill: '#37352f',
+            'font-size': '12.6', 'font-weight': '700'
+          }, headerSvg);
+          lines.forEach((line, i) => {
+            const t = el('tspan', {
+              x: lane.x + lane.w / 2,
+              dy: i === 0 ? '0' : '17',
+              fill: i === 0 ? '#37352f' : '#5f5e59',
+              'font-size': i === 0 ? '12.6' : '10.9',
+              'font-weight': i === 0 ? '700' : '500'
+            }, textEl);
+            t.textContent = line;
+          });
+        });
+
+        el('line', {
+          x1: 0, y1: HEADER_H - 0.5, x2: TOTAL_W, y2: HEADER_H - 0.5,
+          stroke: '#d3d1cb', 'stroke-width': 1
+        }, headerSvg);
+
+        const svg = document.getElementById('activity-svg');
+        svg.setAttribute('viewBox', `0 ${HEADER_H} ${TOTAL_W} ${TOTAL_H - HEADER_H}`);
+        svg.setAttribute('width', TOTAL_W);
+        svg.setAttribute('height', TOTAL_H - HEADER_H);
+        svg.innerHTML = '';
+
+        // Defs: Arrowheads
+        const defs = el('defs', {}, svg);
+        const mkMain = el('marker', {
+          id: 'arrow-main', viewBox: '0 0 10 10', refX: '8.5', refY: '5',
+          markerWidth: '6.8', markerHeight: '6.8', orient: 'auto-start-reverse'
+        }, defs);
+        el('path', { d: 'M 0 1.2 L 9 5 L 0 8.8 z', fill: '#55534e' }, mkMain);
+
+        const mkReject = el('marker', {
+          id: 'arrow-reject', viewBox: '0 0 10 10', refX: '8.5', refY: '5',
+          markerWidth: '6.8', markerHeight: '6.8', orient: 'auto-start-reverse'
+        }, defs);
+        el('path', { d: 'M 0 1.2 L 9 5 L 0 8.8 z', fill: '#d44c47' }, mkReject);
+
+        // Layer 1: Swimlane Columns
+        const laneLayer = el('g', { id: 'layer-lanes' }, svg);
+        el('rect', { x: 0, y: HEADER_H, width: 52, height: TOTAL_H - HEADER_H, fill: '#f7f7f5' }, laneLayer);
+
+        LANES.forEach((lane, idx) => {
+          el('rect', {
+            x: lane.x, y: HEADER_H, width: lane.w, height: TOTAL_H - HEADER_H,
+            fill: lane.tint
+          }, laneLayer);
+
+          if (idx > 0) {
+            el('line', {
+              x1: lane.x, y1: HEADER_H, x2: lane.x, y2: TOTAL_H,
+              stroke: '#e3e2e0', 'stroke-width': 1,
+              'stroke-dasharray': '4 4'
+            }, laneLayer);
+          }
+        });
+
+        // Layer 2: Horizontal Phase Bands & Left Vertical Phase Strips
+        const phaseLayer = el('g', { id: 'layer-phases' }, svg);
+        PHASES.forEach((p) => {
+          const ph = p.y2 - p.y1;
+          el('rect', {
+            x: 52, y: p.y1, width: TOTAL_W - 52, height: ph,
+            fill: p.bg, 'data-phase-band': p.id
+          }, phaseLayer);
+          el('line', {
+            x1: 0, y1: p.y1, x2: TOTAL_W, y2: p.y1,
+            stroke: '#dcdad5', 'stroke-width': 1
+          }, phaseLayer);
+
+          el('rect', {
+            x: 5, y: p.y1 + 6, width: 42, height: ph - 12, rx: 6,
+            fill: p.strip, stroke: '#d3d1cb', 'stroke-width': 1,
+            'data-phase-band': p.id
+          }, phaseLayer);
+
+          const midY = p.y1 + ph / 2;
+          const pt = el('text', {
+            x: 26, y: midY,
+            transform: `rotate(-90 26 ${midY})`,
+            'text-anchor': 'middle', 'dominant-baseline': 'central',
+            fill: '#37352f', 'font-size': '10.6', 'font-weight': '700',
+            'letter-spacing': '0.08em'
+          }, phaseLayer);
+          pt.textContent = p.label;
+        });
+
+        // Layer 3: Edges & Guard Labels
+        const edgeLayer = el('g', { id: 'layer-edges' }, svg);
+        EDGES.forEach((edge, idx) => {
+          const pts = edge.pts();
+          const isReject = edge.kind === 'reject';
+          const g = el('g', {
+            class: 'uml-edge',
+            'data-from': edge.from,
+            'data-to': edge.to,
+            'data-edge-idx': idx
+          }, edgeLayer);
+
+          const pathAttrs = {
+            d: buildRoundedPath(pts, 9),
+            fill: 'none',
+            stroke: isReject ? '#d44c47' : '#55534e',
+            'stroke-width': isReject ? '1.7' : '1.85',
+            'marker-end': isReject ? 'url(#arrow-reject)' : 'url(#arrow-main)'
+          };
+          if (isReject) pathAttrs['stroke-dasharray'] = '5 4';
+          el('path', pathAttrs, g);
+
+          if (edge.label && edge.labelPos) {
+            const [lx, ly] = edge.labelPos;
+            const estW = Math.max(54, edge.label.length * 6.3 + 16);
+            el('rect', {
+              x: lx - estW / 2, y: ly - 10.5, width: estW, height: 21, rx: 5,
+              fill: isReject ? '#fdf3f1' : '#ffffff',
+              stroke: isReject ? '#f2c2ba' : '#e0e0dd',
+              'stroke-width': '1'
+            }, g);
+            const lbl = el('text', {
+              x: lx, y: ly + 0.5,
+              'text-anchor': 'middle', 'dominant-baseline': 'central',
+              fill: isReject ? '#5d1715' : '#37352f',
+              'font-size': '10.3', 'font-weight': '600'
+            }, g);
+            lbl.textContent = edge.label;
+          }
+        });
+
+        // Layer 4: Activity & Decision Nodes
+        const nodeLayer = el('g', { id: 'layer-nodes' }, svg);
+        NODES.forEach((n) => {
+          const cx = laneCx(n.lane);
+          const cy = n.cy;
+          const nodeLabel = `${n.code ? n.code + ': ' : ''}${String(n.title || n.type).replace(/\n/g, ' ')}`;
+          const g = el('g', {
+            class: 'uml-node',
+            'data-id': n.id,
+            'data-phase': n.phase,
+            tabindex: '0',
+            role: 'button',
+            'aria-label': nodeLabel
+          }, nodeLayer);
+
+          if (n.type === 'start') {
+            el('circle', {
+              class: 'node-body', cx, cy, r: 14,
+              fill: '#37352f', stroke: '#d3d1cb', 'stroke-width': 2
+            }, g);
+            const t = el('text', {
+              x: cx + 24, y: cy, 'dominant-baseline': 'central',
+              fill: '#37352f', 'font-size': '11.2', 'font-weight': '700'
+            }, g);
+            t.textContent = 'MULAI';
+          } else if (n.type === 'end') {
+            el('circle', {
+              class: 'node-body', cx, cy, r: 16.5,
+              fill: '#ffffff', stroke: '#2d9964', 'stroke-width': 2.2
+            }, g);
+            el('circle', { cx, cy, r: 9.5, fill: '#2d9964' }, g);
+
+            const t = el('text', {
+              x: cx, y: cy + 31, 'text-anchor': 'middle',
+              fill: '#1c3829', 'font-size': '10.8', 'font-weight': '700'
+            }, g);
+            t.textContent = n.title;
+          } else if (n.type === 'decision') {
+            const hw = n.w / 2;
+            const hh = n.h / 2;
+            el('polygon', {
+              class: 'node-body',
+              points: `${cx},${cy - hh} ${cx + hw},${cy} ${cx},${cy + hh} ${cx - hw},${cy}`,
+              fill: '#fcf8ed', stroke: '#d9a441', 'stroke-width': '1.6'
+            }, g);
+
+            el('rect', {
+              x: cx - 15, y: cy - hh - 9, width: 30, height: 17, rx: 4,
+              fill: '#fdecc8', stroke: '#e6cf98', 'stroke-width': '1'
+            }, g);
+            el('text', {
+              x: cx, y: cy - hh - 0.5, 'text-anchor': 'middle', 'dominant-baseline': 'central',
+              fill: '#3b2816', 'font-size': '9.6', 'font-weight': '700', 'font-family': 'var(--font-mono)'
+            }, g).textContent = n.code;
+
+            const lines = n.title.split('\n');
+            const dt = el('text', {
+              x: cx, y: lines.length > 1 ? cy - 5 : cy + 1,
+              'text-anchor': 'middle', 'dominant-baseline': 'central',
+              fill: '#3b2816', 'font-size': '11.3', 'font-weight': '700'
+            }, g);
+            lines.forEach((line, idx) => {
+              el('tspan', { x: cx, dy: idx === 0 ? '0' : '15' }, dt).textContent = line;
+            });
+          } else {
+            const x = cx - n.w / 2;
+            const y = cy - n.h / 2;
+            let fill = '#ffffff', stroke = '#bfd7c6', accent = '#2d9964', badgeBg = '#dbeddb', badgeFg = '#1c3829';
+            if (n.variant === 'system') {
+              fill = '#f4f8fc'; stroke = '#bcd4e6'; accent = '#2383e2'; badgeBg = '#d3e5ef'; badgeFg = '#183347';
+            } else if (n.variant === 'overbook') {
+              fill = '#fcf8ed'; stroke = '#e6cf98'; accent = '#cb912f'; badgeBg = '#fdecc8'; badgeFg = '#402c1b';
+            } else if (n.variant === 'approve') {
+              fill = '#f9f6fc'; stroke = '#d5c1e3'; accent = '#9065b0'; badgeBg = '#e8deee'; badgeFg = '#3b204d';
+            } else if (n.variant === 'reject') {
+              fill = '#fdf4f2'; stroke = '#efc2ba'; accent = '#d44c47'; badgeBg = '#ffe2dd'; badgeFg = '#5d1715';
+            } else if (n.variant === 'info') {
+              fill = '#f7f7f5'; stroke = '#d8d7d2'; accent = '#666560'; badgeBg = '#e9e9e7'; badgeFg = '#37352f';
+            }
+
+            el('rect', {
+              class: 'node-body', x, y, width: n.w, height: n.h, rx: 6,
+              fill, stroke, 'stroke-width': '1.4'
+            }, g);
+
+            el('path', {
+              d: `M ${x + 6} ${y} H ${x + n.w - 6} Q ${x + n.w} ${y} ${x + n.w} ${y + 3.5} V ${y + 4} H ${x} V ${y + 3.5} Q ${x} ${y} ${x + 6} ${y} Z`,
+              fill: accent
+            }, g);
+
+            const badgeW = Math.max(30, n.code.length * 7 + 12);
+            el('rect', {
+              x: x + 11, y: y + 10, width: badgeW, height: 17, rx: 4,
+              fill: badgeBg
+            }, g);
+            el('text', {
+              x: x + 11 + badgeW / 2, y: y + 18.8,
+              'text-anchor': 'middle', 'dominant-baseline': 'central',
+              fill: badgeFg, 'font-size': '9.8', 'font-weight': '700', 'font-family': 'var(--font-mono)'
+            }, g).textContent = n.code;
+
+            function wrapWords(str, maxChars) {
+              const out = [];
+              let cur = '';
+              str.split(' ').forEach((word) => {
+                if ((cur + ' ' + word).trim().length <= maxChars) {
+                  cur = (cur + ' ' + word).trim();
+                } else {
+                  if (cur) out.push(cur);
+                  cur = word;
+                }
+              });
+              if (cur) out.push(cur);
+              return out;
+            }
+
+            const titleLines = wrapWords(n.title, Math.floor((n.w - 22) / 6.3));
+            const titleEl = el('text', {
+              x: x + 11, y: y + 36,
+              fill: '#37352f', 'font-size': '11.6', 'font-weight': '700'
+            }, g);
+            titleLines.slice(0, 2).forEach((tl, idx) => {
+              el('tspan', { x: x + 11, dy: idx === 0 ? '0' : '14' }, titleEl).textContent = tl;
+            });
+
+            if (n.sub) {
+              const subLines = wrapWords(n.sub, Math.floor((n.w - 22) / 5.7));
+              const subStartY = titleLines.length > 1 ? y + 61 : y + 51;
+              const subEl = el('text', {
+                x: x + 11, y: subStartY,
+                fill: '#5f5e59', 'font-size': '10.4', 'font-weight': '500'
+              }, g);
+              subLines.slice(0, 2).forEach((sl, idx) => {
+                el('tspan', { x: x + 11, dy: idx === 0 ? '0' : '12.5' }, subEl).textContent = sl;
+              });
+            }
+          }
+        });
+      }
+
+      // Inspector Popup Modal & Interaction Logic
+      let selectedId = null;
+      let lastFocusedEl = null;
+      const inspectorModal = document.getElementById('inspector-modal');
+      const closeInspectorBtn = document.getElementById('close-inspector');
+      const toggleInspectorBtn = document.getElementById('toggle-inspector');
+      const overviewBodyHtml = document.getElementById('insp-body').innerHTML;
+
+      function openInspectorModal() {
+        if (inspectorModal.hidden) {
+          lastFocusedEl = document.activeElement;
+        }
+        inspectorModal.hidden = false;
+        toggleInspectorBtn.classList.add('is-active');
+        if (closeInspectorBtn && typeof closeInspectorBtn.focus === 'function') {
+          closeInspectorBtn.focus({ preventScroll: true });
+        }
+      }
+
+      function closeInspectorModal() {
+        inspectorModal.hidden = true;
+        toggleInspectorBtn.classList.remove('is-active');
+        document.querySelectorAll('.uml-node.is-selected').forEach(el => {
+          el.classList.remove('is-selected');
+        });
+        if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+          lastFocusedEl.focus({ preventScroll: true });
+        }
+        lastFocusedEl = null;
+      }
+
+      function showOverviewModal() {
+        selectedId = null;
+        document.querySelectorAll('.uml-node.is-selected').forEach(el => {
+          el.classList.remove('is-selected');
+        });
+        document.getElementById('insp-code').textContent = 'RINGKASAN ALUR';
+        document.getElementById('insp-lane-badge').textContent = '7 SWIMLANE FAST TRACK';
+        document.getElementById('insp-title').textContent = 'Ringkasan Alur Jalur Fast Track Masa Giling';
+        const body = document.getElementById('insp-body');
+        body.innerHTML = overviewBodyHtml;
+        body.scrollTop = 0;
+        openInspectorModal();
+      }
+
+      function selectNode(id) {
+        selectedId = id;
+        const n = nodeMap[id];
+        if (!n) return;
+
+        document.querySelectorAll('.uml-node').forEach(el => {
+          el.classList.toggle('is-selected', el.dataset.id === id);
+        });
+
+        const lane = laneMap[n.lane];
+        document.getElementById('insp-code').textContent = `LANGKAH ${n.code} · ${n.phase}`;
+        document.getElementById('insp-lane-badge').textContent = lane.title.replace('\n', ' ');
+        document.getElementById('insp-title').textContent = n.title.replace('\n', ' ');
+
+        const incoming = EDGES.filter(e => e.to === id);
+        const outgoing = EDGES.filter(e => e.from === id);
+
+        const body = document.getElementById('insp-body');
+        let html = `
+          <div class="insp-block">
+            <div class="insp-block-label">Deskripsi Proses</div>
+            <p style="margin:0;">${n.summary}</p>
+          </div>
+          <div class="insp-block">
+            <div class="insp-block-label">Aktor / Penanggung Jawab</div>
+            <p style="margin:0; font-weight:600; color:var(--ink);">${n.actor}</p>
+          </div>
+        `;
+
+        if (n.inputs && n.inputs.length) {
+          html += `
+            <div class="insp-block">
+              <div class="insp-block-label">Data &amp; Input Form</div>
+              <ul class="insp-list">${n.inputs.map(i => `<li>${i}</li>`).join('')}</ul>
+            </div>
+          `;
+        }
+        if (n.rules && n.rules.length) {
+          html += `
+            <div class="insp-block" style="background:var(--n-amber-bg); border-color:#ead098;">
+              <div class="insp-block-label" style="color:var(--n-amber-fg);">Aturan Validasi &amp; Keputusan</div>
+              <ul class="insp-list">${n.rules.map(r => `<li>${r}</li>`).join('')}</ul>
+            </div>
+          `;
+        }
+        if (n.outputs && n.outputs.length) {
+          html += `
+            <div class="insp-block" style="background:var(--n-green-bg); border-color:#bad8c2;">
+              <div class="insp-block-label" style="color:var(--n-green-fg);">Output &amp; Status Sistem</div>
+              <ul class="insp-list">${n.outputs.map(o => `<li>${o}</li>`).join('')}</ul>
+            </div>
+          `;
+        }
+
+        html += `
+          <div class="insp-block">
+            <div class="insp-block-label">Navigasi Alur Terhubung</div>
+            <div class="nav-neighbors">
+              ${incoming.map(e => {
+                const src = nodeMap[e.from];
+                return `<button type="button" class="neighbor-btn" data-jump="${src.id}">
+                  <span>← ${src.title.replace('\n', ' ')} ${e.label ? `<em style="color:var(--ink-muted);">${e.label}</em>` : ''}</span>
+                  <span class="dir">MASUK</span>
+                </button>`;
+              }).join('')}
+              ${outgoing.map(e => {
+                const dst = nodeMap[e.to];
+                return `<button type="button" class="neighbor-btn" data-jump="${dst.id}">
+                  <span>→ ${dst.title.replace('\n', ' ')} ${e.label ? `<em style="color:var(--ink-muted);">${e.label}</em>` : ''}</span>
+                  <span class="dir">LANJUT</span>
+                </button>`;
+              }).join('')}
+            </div>
+          </div>
+          <div style="font-size:11px; color:var(--ink-muted); font-family:var(--font-mono);">
+            Ref Dokumen/MoM: ${n.ref || '-'}
+          </div>
+        `;
+        body.innerHTML = html;
+
+        body.querySelectorAll('[data-jump]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const targetId = btn.dataset.jump;
+            selectNode(targetId);
+            scrollToNode(targetId);
+          });
+        });
+
+        body.scrollTop = 0;
+        openInspectorModal();
+      }
+
+      function bindInteractions() {
+        const nodes = document.querySelectorAll('.uml-node');
+        const edges = document.querySelectorAll('.uml-edge');
+
+        nodes.forEach((nodeEl) => {
+          const id = nodeEl.dataset.id;
+
+          nodeEl.addEventListener('mouseenter', () => {
+            const connectedNodes = new Set([id]);
+            edges.forEach(edgeEl => {
+              const hit = edgeEl.dataset.from === id || edgeEl.dataset.to === id;
+              edgeEl.classList.toggle('is-dimmed', !hit);
+              if (hit) {
+                connectedNodes.add(edgeEl.dataset.from);
+                connectedNodes.add(edgeEl.dataset.to);
+              }
+            });
+            nodes.forEach(other => {
+              other.classList.toggle('is-dimmed', !connectedNodes.has(other.dataset.id));
+            });
+          });
+
+          nodeEl.addEventListener('mouseleave', () => {
+            edges.forEach(e => e.classList.remove('is-dimmed'));
+            nodes.forEach(o => o.classList.remove('is-dimmed'));
+          });
+
+          nodeEl.addEventListener('click', () => {
+            selectNode(id);
+          });
+
+          nodeEl.addEventListener('keydown', (evt) => {
+            if (evt.key === 'Enter' || evt.key === ' ') {
+              evt.preventDefault();
+              selectNode(id);
+            }
+          });
+        });
+      }
+
+      // Zoom & Pan Helpers
+      let zoom = 1.0;
+      const canvasScroll = document.getElementById('canvas-scroll');
+      const stickyHeader = document.getElementById('swimlane-header-sticky');
+      const topbarEl = document.querySelector('.topbar');
+      const zoomLabel = document.getElementById('zoom-label');
+
+      function syncStickyHeader() {
+        if (!stickyHeader || !canvasScroll) return;
+        const scrollRect = canvasScroll.getBoundingClientRect();
+        const topbarBottom = topbarEl ? topbarEl.getBoundingClientRect().bottom : 0;
+        const headerPx = HEADER_H * zoom;
+        const outerOffset = Math.max(0, Math.min(scrollRect.height - headerPx, topbarBottom - scrollRect.top));
+        stickyHeader.style.top = `${Math.round(outerOffset)}px`;
+        stickyHeader.classList.toggle('is-stuck', canvasScroll.scrollTop > 2 || outerOffset > 0);
+      }
+
+      function applyZoom(newZoom) {
+        zoom = Math.max(0.45, Math.min(1.6, Number(newZoom.toFixed(2))));
+        const headerSvg = document.getElementById('swimlane-header-svg');
+        const svg = document.getElementById('activity-svg');
+        const scaledW = Math.round(TOTAL_W * zoom);
+        headerSvg.style.width = `${scaledW}px`;
+        headerSvg.style.height = `${Math.round(HEADER_H * zoom)}px`;
+        svg.style.width = `${scaledW}px`;
+        svg.style.height = `${Math.round((TOTAL_H - HEADER_H) * zoom)}px`;
+        zoomLabel.textContent = `${Math.round(zoom * 100)}%`;
+        syncStickyHeader();
+      }
+
+      function fitWidth() {
+        const avail = canvasScroll.clientWidth - 28;
+        if (avail > 200) {
+          applyZoom(avail / TOTAL_W);
+        }
+      }
+
+      function scrollToNode(id) {
+        const n = nodeMap[id];
+        if (!n) return;
+        const cx = laneCx(n.lane) * zoom;
+        const cy = (n.cy - HEADER_H) * zoom;
+        const headerPx = HEADER_H * zoom;
+        canvasScroll.scrollTo({
+          left: Math.max(0, cx - canvasScroll.clientWidth / 2),
+          top: Math.max(0, cy - (canvasScroll.clientHeight - headerPx) / 2),
+          behavior: 'smooth'
+        });
+      }
+
+      function focusPhase(phaseId) {
+        document.querySelectorAll('[data-phase]').forEach(btn => {
+          if (btn.tagName === 'BUTTON') {
+            btn.classList.toggle('is-active', btn.dataset.phase === phaseId);
+          }
+        });
+
+        const badge = document.getElementById('active-phase-badge');
+        if (phaseId === 'ALL') {
+          badge.textContent = 'Mode: Semua Tahap (4 Fase · 7 Swimlane Fast Track)';
+          document.querySelectorAll('.uml-node, .uml-edge').forEach(el => el.style.filter = '');
+          canvasScroll.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+
+        const phase = PHASES.find(p => p.id === phaseId);
+        if (!phase) return;
+        badge.textContent = `Fokus: ${phase.label}`;
+
+        canvasScroll.scrollTo({
+          top: Math.max(0, (phase.y1 - HEADER_H) * zoom),
+          behavior: 'smooth'
+        });
+      }
+
+      // Wire Controls
+      document.getElementById('zoom-in').addEventListener('click', () => applyZoom(zoom + 0.1));
+      document.getElementById('zoom-out').addEventListener('click', () => applyZoom(zoom - 0.1));
+      document.getElementById('zoom-fit').addEventListener('click', fitWidth);
+
+      canvasScroll.addEventListener('scroll', syncStickyHeader, { passive: true });
+      window.addEventListener('scroll', syncStickyHeader, { passive: true });
+      window.addEventListener('resize', syncStickyHeader, { passive: true });
+
+      document.querySelectorAll('.phase-pills [data-phase]').forEach(btn => {
+        btn.addEventListener('click', () => focusPhase(btn.dataset.phase));
+      });
+
+      toggleInspectorBtn.addEventListener('click', () => {
+        if (!inspectorModal.hidden && selectedId === null) {
+          closeInspectorModal();
+        } else {
+          showOverviewModal();
+        }
+      });
+
+      closeInspectorBtn.addEventListener('click', closeInspectorModal);
+
+      inspectorModal.addEventListener('click', (e) => {
+        if (e.target === inspectorModal) closeInspectorModal();
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !inspectorModal.hidden) closeInspectorModal();
+      });
+
+      document.getElementById('btn-print').addEventListener('click', () => window.print());
+
+      // Initialize
+      renderDiagram();
+      bindInteractions();
+      fitWidth();
+      const urlPhase = new URLSearchParams(window.location.search).get('phase');
+      if (urlPhase && PHASES.some(p => p.id === urlPhase)) {
+        focusPhase(urlPhase);
+      }
+    })();
+  </script>
+</body>
+</html>

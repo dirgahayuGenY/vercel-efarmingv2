@@ -736,7 +736,8 @@
         <a class="nav-pill" href="activity-diagram-alur-pendaftaran-petani.html">1. Petani</a>
         <a class="nav-pill is-current" href="activity-diagram-alur-pendaftaran-lahan.html">2. Lahan &amp; Luar SK</a>
         <a class="nav-pill" href="activity-diagram-alur-tebu-overbooking.html">3. TS &amp; Overbooking</a>
-        <a class="nav-pill" href="struktur-organisasi-hierarki-sistem.html">4. Struktur Organisasi</a>
+        <a class="nav-pill" href="activity-diagram-alur-fast-track.html">4. Fast Track</a>
+        <a class="nav-pill" href="struktur-organisasi-hierarki-sistem.html">5. Struktur Organisasi</a>
       </div>
     </nav>
     <div class="topbar-inner">
@@ -752,7 +753,7 @@
           <h1>Activity Diagram — Alur Pendaftaran Lahan &amp; Penanganan Luar SK Areal (e-Farming V2)</h1>
           <div class="brand-sub">
             <span class="tag tag-emerald">Fase 1 · FR-059 s/d FR-073 · AC-22 s/d AC-36</span>
-            <span class="tag tag-sky">Dual ID (Polygon &amp; Petak) · Overlap 0 m² · Satelit &le;30%</span>
+            <span class="tag tag-sky">Dual ID (Polygon &amp; Petak) · Overlap 0 m²</span>
             <span class="tag tag-violet">Luar SK Pencatat · SK Missing/Conflict · Permintaan Areal (1 Cluster / Lintas CH)</span>
           </div>
         </div>
@@ -763,7 +764,7 @@
           <button type="button" class="btn is-active" data-phase="ALL">Semua Tahap</button>
           <button type="button" class="btn" data-phase="P1">1. SK Areal &amp; Inisiasi</button>
           <button type="button" class="btn" data-phase="P2">2. QC &amp; Survei GPX</button>
-          <button type="button" class="btn" data-phase="P3">3. Mapper, SK Hold &amp; Satelit</button>
+          <button type="button" class="btn" data-phase="P3">3. Mapper &amp; SK Hold</button>
           <button type="button" class="btn" data-phase="P4">4. Dual ID &amp; Kontrak</button>
           <button type="button" class="btn" data-phase="P5">5. Permintaan Areal (Luar SK)</button>
         </div>
@@ -798,8 +799,8 @@
             Desa belum terpetakan di SK Areal `PUBLISHED` atau porsi luas kembar (<code>TIE</code>) <strong>mengizinkan draft &amp; survei GPX</strong>, namun <strong>menahan kelulusan Evaluasi Mapper</strong> hingga Admin SK merevisi pemetaan sah untuk tanggal acuan atau klarifikasi sengketa (`I3-08`).
           </div>
           <div class="rule-card">
-            <strong>3. Dual ID, Overlap 0 m² &amp; Satelit &gt;30%</strong>
-            Toleransi overlap <strong>0 m²</strong>; Mapper bisa edit/trim di Web GIS (wajib hitung ulang semua cek) atau kembalikan survei ulang (`FR-064/065`). Satelit &gt;30% ditahan sampai dispensasi <strong>Manajer Tanaman</strong> (+info CH &amp; RH). Lolos terbit <code>ID Polygon</code>, lalu Kontrak 1 Tahap <strong>Asman</strong> terbit <code>ID Petak</code>.
+            <strong>3. Dual ID &amp; Overlap 0 m²</strong>
+            Toleransi overlap <strong>0 m²</strong>; Mapper bisa edit/trim di Web GIS (wajib hitung ulang semua cek) atau kembalikan survei ulang (`FR-064/065`). Lolos terbit <code>ID Polygon</code>, lalu Kontrak 1 Tahap <strong>Asman</strong> terbit <code>ID Petak</code>.
           </div>
           <div class="rule-card">
             <strong>4. Permintaan Areal (Alih Kelola Di Luar SK)</strong>
@@ -887,7 +888,7 @@
                 Diagram ini mengonsolidasikan desain pada <code>Alur-Pendaftaran-Lahan.md</code>, <code>sk_areal_db.md</code>, <code>FSD-e-Farming-Fase-1.md</code>, dan <code>SRS-e-Farming-Fase-1.md</code> (<code>FR-059</code>–<code>FR-073</code>):
                 <br/>• <strong>Fase 1 (Inisiasi &amp; Cek SK Areal):</strong> Memakai profil petani <code>VERIFIED</code> (Baru atau Lanjut Tahun / Recall), mengecek <code>SK Areal</code> pada tanggal daftar pertama (dengan aturan luas irisan terbesar untuk lintas batas). Pencatatan di luar SK PG petugas otomatis dialihkan prosesnya ke PG asal SK; sedangkan <code>MISSING/CONFLICT/TIE</code> ditandai untuk gerbang Mapper tanpa menahan survei.
                 <br/>• <strong>Fase 2 (Penugasan QC &amp; Survei GPX):</strong> Asman/CS QC PG naungan SK menugaskan <strong>Operator GPS</strong> &amp; <strong>Asmud</strong> untuk tracking GPX + minimal 2 foto berlabel GPS (offline sync) serta atribut agronomi.
-                <br/>• <strong>Fase 3 (Mapper, Gate Luar SK &amp; Satelit):</strong> Mapper PG naungan mengecek overlap <strong>0 m²</strong> (bisa edit/trim di Web GIS + hitung ulang, atau survei ulang), menyelesaikan gerbang <code>SK MISSING/CONFLICT/TIE</code> lewat Admin SK Pusat, serta memeriksa tutupan satelit (<strong>&gt;30%</strong> butuh dispensasi Manajer Tanaman + info CH &amp; RH).
+                <br/>• <strong>Fase 3 (Mapper &amp; Gate Luar SK):</strong> Mapper PG naungan mengecek overlap <strong>0 m²</strong> (bisa edit/trim di Web GIS + hitung ulang, atau survei ulang) serta menyelesaikan gerbang <code>SK MISSING/CONFLICT/TIE</code> lewat Admin SK Pusat.
                 <br/>• <strong>Fase 4 (Dual ID &amp; Kontrak 1 Tahap):</strong> Kelulusan Mapper menerbitkan <code>ID Polygon</code>, lalu <strong>Asman Tanaman</strong> memvalidasi kontrak lahan satu tahap sekaligus menerbitkan <code>ID Petak</code> (status <code>SELESAI / AKTIF</code>, sinkron PRODIS/SAP, dan menaikkan status petani menjadi <code>SELESAI</code>).
                 <br/>• <strong>Fase 5 (Permintaan Areal Luar SK — Lintas PG / Cluster):</strong> Setelah petak <code>SELESAI</code> di PG asal, Asmud/PG luar dapat mengajukan hak kelola 1 tahun giling melewati 4 jenjang pemilik wilayah (<strong>Asmud &rarr; Asman &rarr; Mgr Tanaman/QA &rarr; CH Pemilik Wilayah</strong>) plus <strong>CH Pemohon</strong> jika lintas cluster/region.
               </p>
@@ -917,7 +918,7 @@
         { id: 'SISTEM',      title: 'Sistem e-Farming V2\n(PostGIS, SK Engine & Dual ID)', x: 696, w: 238, tint: '#fbfbfa', headerBg: '#2383e2' },
         { id: 'MAPPER',      title: 'Mapper (QC Unit)\n(Evaluasi, Overlap & Web Edit)', x: 934, w: 218, tint: '#ffffff', headerBg: '#2383e2' },
         { id: 'ASMAN',       title: 'Asman Tanaman\n(Kontrak 1 Tahap & Wilayah)',  x: 1152, w: 218, tint: '#fbfbfa', headerBg: '#cb912f' },
-        { id: 'MGR_TANAMAN', title: 'Manajer Tanaman / QA\n(Satelit & Approval Areal)', x: 1370, w: 214, tint: '#ffffff', headerBg: '#9065b0' },
+        { id: 'MGR_TANAMAN', title: 'Manajer Tanaman / QA\n(Approval Areal Luar SK)', x: 1370, w: 214, tint: '#ffffff', headerBg: '#9065b0' },
         { id: 'CH_SK',       title: 'CH & Admin SK Pusat\n(Master SK, CH Areal & RH Info)', x: 1584, w: 228, tint: '#fbfbfa', headerBg: '#9065b0' }
       ];
 
@@ -931,7 +932,7 @@
       const PHASES = [
         { id: 'P1', label: 'FASE 1 · INISIASI & CEK SK AREAL',               y1: 66,   y2: 710,  bg: 'rgba(55, 53, 47, 0.014)', strip: '#eef5f0' },
         { id: 'P2', label: 'FASE 2 · PENUGASAN QC & SURVEI GPX',            y1: 710,  y2: 1068, bg: 'rgba(45, 153, 100, 0.016)', strip: '#edf5ef' },
-        { id: 'P3', label: 'FASE 3 · MAPPER, GATE SK & SATELIT',            y1: 1068, y2: 2016, bg: 'rgba(35, 131, 226, 0.018)', strip: '#eef5fa' },
+        { id: 'P3', label: 'FASE 3 · MAPPER, OVERLAP & GATE SK',            y1: 1068, y2: 2016, bg: 'rgba(35, 131, 226, 0.018)', strip: '#eef5fa' },
         { id: 'P4', label: 'FASE 4 · DUAL ID & KONTRAK 1 TAHAP',            y1: 2016, y2: 2472, bg: 'rgba(203, 145, 47, 0.020)', strip: '#fcf8ed' },
         { id: 'P5', label: 'FASE 5 · PERMINTAAN AREAL LUAR SK (LINTAS PG)', y1: 2472, y2: 3110, bg: 'rgba(144, 101, 176, 0.022)', strip: '#f6f3fa' }
       ];
@@ -1061,7 +1062,7 @@
             'Minimal 2 foto geotagged (Android berlabel GPS) di titik berbeda pada petak.'
           ],
           rules: [
-            'Pemeriksaan satelit TIDAK memblokir pelaksanaan survei GPS/Asmud (SAT-AC-01).',
+            'Batas fisik poligon tetap diukur penuh di lapangan sesuai hasil tracking GPX dan foto GPS.',
             'Mode Lanjut Tahun dengan batas fisik identik: Asmud cukup mengonfirmasi kondisi tanpa ukur ulang kecuali batas berubah atau diminta Mapper (FR-063).'
           ],
           ref: 'Hasil-Survei-Lahan-GPX-dan-Foto-GPS.md, FR-050–052'
@@ -1090,7 +1091,7 @@
           ref: 'pendaftaran_lahan_db.md L31, Alur-Pendaftaran-Lahan.md §3'
         },
 
-        // --- FASE 3: EVALUASI MAPPER, OVERLAP 0 M2, GERBANG LUAR SK & SATELIT ---
+        // --- FASE 3: EVALUASI MAPPER, OVERLAP 0 M2 & GERBANG LUAR SK ---
         {
           id: 'M1', type: 'action', lane: 'MAPPER', cy: 1142, w: 192, h: 84, phase: 'P3', variant: 'actor',
           code: '3.1', title: 'Evaluasi Geometri & Foto GPS',
@@ -1098,8 +1099,8 @@
           summary: 'Mapper QC Unit pada PG naungan membuka antrean VERIFIKASI_MAPPER, mencocokkan poligon GPX terhadap citra dan letak marker 2 foto GPS di peta, serta meninjau recall polygon history bila Lanjut Tahun.',
           actor: 'Mapper (QC Unit PG Naungan)',
           inputs: [
-            'Polygon GPX / hasil recall history, marker lokasi titik foto GPS, & citra dasar.',
-            'Recall polygon history tidak otomatis meluluskan; pemeriksaan overlap & satelit tetap wajib diisi ulang.'
+            'Polygon GPX / hasil recall history, marker lokasi titik foto GPS, & peta dasar.',
+            'Recall polygon history tidak otomatis meluluskan; pemeriksaan overlap 0 m² tetap wajib dijalankan ulang.'
           ],
           ref: 'pendaftaran_lahan_form-crud.md §Recall, FR-064'
         },
@@ -1111,7 +1112,7 @@
           rules: [
             'Toleransi overlap = 0 m² (I5-05, FR-064). Irisan luas > 0 m² wajib diblokir.',
             'Sentuhan batas garis tepi (zero intersection area) diperbolehkan (AC-27).',
-            'Ajuan baru yang overlap petak lama dilarang keras melanjut meskipun sengketa wilayah atau dispensasi satelit sudah disetujui (REG-AC-04).'
+            'Ajuan baru yang overlap petak lama dilarang keras melanjut meskipun sengketa wilayah sudah diselesaikan (REG-AC-04).'
           ],
           ref: 'FR-064, I5-05, REG-AC-04, AC-27'
         },
@@ -1127,7 +1128,7 @@
         {
           id: 'M2_OVL', type: 'decision', lane: 'MAPPER', cy: 1406, w: 192, h: 86, phase: 'P3',
           code: 'M1', title: 'Edit Web GIS atau\nSurvei Ulang?',
-          summary: 'Saat terjadi overlap atau temuan non-vegetasi berlebih yang perlu dibuang sebelum kontrak aktif, Mapper memutuskan untuk memotong/mengoreksi poligon langsung di Web GIS atau mengembalikan berkas kepada Tim Survei.',
+          summary: 'Saat terjadi overlap > 0 m² atau area jalan/sungai/bangunan yang perlu disesuaikan batasnya sebelum kontrak aktif, Mapper memutuskan untuk memotong/mengoreksi poligon langsung di Web GIS atau mengembalikan berkas kepada Tim Survei.',
           actor: 'Mapper (QC Unit)',
           rules: [
             'Setelah kontrak aktif, Mapper dilarang mengedit langsung; perubahan wajib lewat jalur Addendum Kontrak (FR-065, AC-28).',
@@ -1158,9 +1159,9 @@
         },
         {
           id: 'S_RECALC', type: 'action', lane: 'SISTEM', cy: 1536, w: 204, h: 84, phase: 'P3', variant: 'system',
-          code: 'S3.1', title: 'Hitung Ulang Geo, SK & Satelit',
-          sub: 'Validasi ulang luas, overlap, majority & citra',
-          summary: 'Setiap koreksi poligon oleh Mapper mewajibkan sistem menghitung ulang geometri, luas geodesik, overlap PostGIS, irisan SK Areal (termasuk kemungkinan berpindahnya PG pemenang majority rule!), serta persentase satelit pada geometri baru.',
+          code: 'S3.1', title: 'Hitung Ulang Geo & SK Areal',
+          sub: 'Validasi ulang luas, overlap & majority',
+          summary: 'Setiap koreksi poligon oleh Mapper mewajibkan sistem menghitung ulang geometri, luas geodesik, overlap PostGIS, serta irisan SK Areal (termasuk kemungkinan berpindahnya PG pemenang majority rule!).',
           actor: 'Sistem e-Farming V2',
           rules: [
             'Hasil evaluasi versi geometri lama TIDAK berlaku untuk meluluskan versi baru (FR-065, I6-01).',
@@ -1175,7 +1176,7 @@
           actor: 'Mapper & Sistem SK Engine',
           rules: [
             'MISSING / CONFLICT / TIE mengizinkan survei, namun WAJIB MENAHAN kelulusan di Mapper (I3-08, sk_areal_db.md L120).',
-            'Bila terjadi sengketa klaim wilayah petak belum terdaftar antar-Asmud: Asman memutus (1 unit PG) atau Cluster Head memutus (lintas unit), tanpa melompati syarat overlap & satelit.'
+            'Bila terjadi sengketa klaim wilayah petak belum terdaftar antar-Asmud: Asman memutus (1 unit PG) atau Cluster Head memutus (lintas unit), tanpa melompati syarat overlap 0 m².'
           ],
           ref: 'sk_areal_db.md L114–120, I3-08, Definisi-SK-Areal.md, BL-OQ-01'
         },
@@ -1192,33 +1193,10 @@
           ref: 'sk_areal_flow.md, sk_areal_db.md L52 & L112, AC-24'
         },
         {
-          id: 'S4', type: 'decision', lane: 'SISTEM', cy: 1812, w: 204, h: 90, phase: 'P3',
-          code: 'V3', title: 'Tutupan Non-Vegetasi\nCitra Satelit > 30%?',
-          summary: 'Sistem menganalisis citra satelit terkini (Sentinel/Planet) terhadap geometri versi terbaru untuk menghitung proporsi tutupan bangunan / infrastruktur / badan air / non-vegetasi terhadap luas total ajuan.',
-          actor: 'Sistem e-Farming V2 (Satellite Check)',
-          rules: [
-            'Proporsi > 30% (mis. 30,01%) MEMBLOKIR kelulusan evaluasi & penerusan kontrak.',
-            'Proporsi tepat 30,00% atau di bawahnya TIDAK memblokir dari aturan satelit saja (SAT-AC-02).',
-            'Citra gagal/tertutup awan tidak boleh dianggap lolos otomatis (SAT-AC-07, BL-OQ-02).'
-          ],
-          ref: 'Pemeriksaan-Satelit-Evaluasi-Survei-Fase-1.md, F-F1-014, SAT-AC-02'
-        },
-        {
-          id: 'MT1', type: 'decision', lane: 'MGR_TANAMAN', cy: 1812, w: 192, h: 88, phase: 'P3',
-          code: 'G_SAT', title: 'Manajer Tanaman:\nDispensasi Satelit?',
-          summary: 'Penahanan satelit >30% tidak dapat diabaikan sendiri oleh Mapper. Manajer Tanaman berwenang memeriksa temuan dan memutus persetujuan dispensasi pengecualian satelit dengan tembusan notifikasi ke Cluster Head (CH) & Regional Head (RH).',
-          actor: 'Manajer Tanaman (CH & RH Mengetahui)',
-          rules: [
-            'CH & RH menerima notifikasi informasi saja, bukan tahap approval tambahan (SAT-AC-04).',
-            'Dispensasi satelit TIDAK menghapus temuan di audit & TIDAK membebaskan larangan overlap maupun masalah SK Areal (SAT-AC-02/05).'
-          ],
-          ref: 'F-F1-015, SAT-AC-03, SAT-AC-04'
-        },
-        {
-          id: 'M_PASS', type: 'action', lane: 'MAPPER', cy: 1954, w: 192, h: 78, phase: 'P3', variant: 'actor',
+          id: 'M_PASS', type: 'action', lane: 'MAPPER', cy: 1880, w: 192, h: 84, phase: 'P3', variant: 'actor',
           code: '3.4', title: 'Setujui Evaluasi Spasial',
-          sub: 'Bebas Overlap, SK Sah & Lolos Satelit',
-          summary: 'Mapper menandai seluruh evaluasi spasial, kualitas foto/GPX, SK Areal, dan syarat satelit telah terpenuhi sempurna pada versi geometri terkini, lalu meneruskan berkas ke penerbitan ID Polygon.',
+          sub: 'Bebas Overlap & SK Areal Sah',
+          summary: 'Mapper menandai seluruh evaluasi spasial, kualitas foto/GPX, overlap 0 m², dan SK Areal telah terpenuhi sempurna pada versi geometri terkini, lalu meneruskan berkas ke penerbitan ID Polygon.',
           actor: 'Mapper (QC Unit PG Naungan SK)',
           outputs: ['Tahap berpindah dari VERIFIKASI_MAPPER menuju VERIFIKASI_ASMAN.'],
           ref: 'Alur-Pendaftaran-Lahan.md §3, FR-066'
@@ -1556,7 +1534,7 @@
         },
         { from: 'M_EDIT', to: 'S_RECALC', pts: () => [port('M_EDIT', 'left'), port('S_RECALC', 'right')] },
         {
-          from: 'S_RECALC', to: 'S3', label: '[Cek Ulang Geometri, SK & Satelit]', labelPos: [592, 1492],
+          from: 'S_RECALC', to: 'S3', label: '[Cek Ulang Geometri & SK]', labelPos: [592, 1492],
           pts: () => {
             const [x1, y1] = port('S_RECALC', 'left');
             const [x2, y2] = port('S3', 'left');
@@ -1584,40 +1562,8 @@
           }
         },
         {
-          from: 'G_SK', to: 'S4', label: '[SK Sah · RESOLVED]', labelPos: [815, 1732],
-          pts: () => {
-            const [x1, y1] = port('G_SK', 'left');
-            const [x2, y2] = port('S4', 'top');
-            return [[x1, y1], [x2, y1], [x2, y2]];
-          }
-        },
-        {
-          from: 'S4', to: 'MT1', kind: 'reject', label: '[Tutupan > 30% · Tahan Satelit]', labelPos: [1156, 1812],
-          pts: () => [port('S4', 'right'), port('MT1', 'left')]
-        },
-        {
-          from: 'MT1', to: 'M2_OVL', kind: 'reject', label: '[Tolak Dispensasi]', labelPos: [1320, 1544],
-          pts: () => {
-            const [x1, y1] = port('MT1', 'top');
-            const [x2, y2] = port('M2_OVL', 'right');
-            return [[x1, y1], [x1, 1746], [1320, 1746], [1320, y2], [x2, y2]];
-          }
-        },
-        {
-          from: 'MT1', to: 'M_PASS', label: '[Dispensasi Disetujui + Info CH/RH]', labelPos: [1306, 1954],
-          pts: () => {
-            const [x1, y1] = port('MT1', 'bottom');
-            const [x2, y2] = port('M_PASS', 'right');
-            return [[x1, y1], [x1, y2], [x2, y2]];
-          }
-        },
-        {
-          from: 'S4', to: 'M_PASS', label: '[Tutupan ≤ 30%]', labelPos: [815, 1910],
-          pts: () => {
-            const [x1, y1] = port('S4', 'bottom');
-            const [x2, y2] = port('M_PASS', 'left');
-            return [[x1, y1], [x1, y2], [x2, y2]];
-          }
+          from: 'G_SK', to: 'M_PASS', label: '[SK Sah · RESOLVED]', labelPos: [1043, 1788],
+          pts: () => [port('G_SK', 'bottom'), port('M_PASS', 'top')]
         },
 
         // Fase 4
