@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>e-Farming V2 — Portal Activity Diagram Fase 1 (Notion Workspace)</title>
+  <style>
+    :root {
+      --bg-page: #ffffff;
+      --bg-subtle: #f7f7f5;
+      --bg-hover: #f1f1ef;
+      --ink: #37352f;
+      --ink-muted: #5f5e59;    /* >= 6.0:1 contrast on #ffffff & #f7f7f5 (WCAG AA) */
+      --ink-subtle: #666560;   /* >= 5.3:1 contrast */
+      --border: #e9e9e7;
+      --border-strong: #d3d1cb;
+      --focus-ring: #2383e2;
+
+      /* Notion Semantic Palette (Accessible Dark-on-Light Contrast >= 4.5:1) */
+      --n-gray-bg: #f1f1ef;    --n-gray-fg: #37352f;
+      --n-green-bg: #dbeddb;   --n-green-fg: #183224;
+      --n-blue-bg: #d3e5ef;    --n-blue-fg: #142c3d;
+      --n-purple-bg: #e8deee;  --n-purple-fg: #3b204d;
+      --n-amber-bg: #fdecc8;   --n-amber-fg: #3b2816;
+      --n-brown-bg: #eee0da;   --n-brown-fg: #3e251a;
+
+      --shadow-card: 0 1px 2px rgba(15, 15, 15, 0.05);
+      --shadow-hover: 0 8px 24px rgba(15, 15, 15, 0.08), 0 0 0 1px rgba(55, 53, 47, 0.12);
+      --font-sans: 'Inter', ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+      /* 4px / 8px Spacing Scale */
+      --sp-1: 4px;
+      --sp-2: 8px;
+      --sp-3: 12px;
+      --sp-4: 16px;
+      --sp-5: 20px;
+      --sp-6: 24px;
+      --sp-8: 32px;
+      --sp-10: 40px;
+      --sp-12: 48px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-padding-top: 64px;
+      font-size: 16px;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--bg-page);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    .icon-inline {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    .icon-md {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    /* Notion Sticky Top Navigation Bar */
+    .notion-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      min-height: 52px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--sp-2) var(--sp-6);
+      gap: var(--sp-4);
+      font-size: 14px;
+    }
+
+    .breadcrumbs {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-2);
+      min-width: 0;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .crumb-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--sp-2);
+      min-height: 32px;
+      padding: var(--sp-1) var(--sp-2);
+      border-radius: 6px;
+      color: var(--ink);
+      font-weight: 600;
+      transition: background 0.14s ease;
+    }
+
+    .crumb-link:hover {
+      background: var(--bg-hover);
+    }
+
+    .crumb-sep {
+      color: var(--ink-subtle);
+      user-select: none;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-2);
+      flex-shrink: 0;
+    }
+
+    .nav-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--sp-1);
+      min-height: 32px;
+      padding: var(--sp-1) var(--sp-3);
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .nav-chip:hover {
+      background: var(--bg-hover);
+      color: var(--ink);
+    }
+
+    /* Subtle Notion Cover Banner */
+    .notion-cover {
+      height: 144px;
+      width: 100%;
+      background:
+        linear-gradient(120deg, rgba(219, 237, 219, 0.36) 0%, rgba(211, 229, 239, 0.36) 52%, rgba(232, 222, 238, 0.34) 100%),
+        repeating-linear-gradient(
+          -45deg,
+          rgba(55, 53, 47, 0.018),
+          rgba(55, 53, 47, 0.018) 12px,
+          transparent 12px,
+          transparent 24px
+        ),
+        #fafaf8;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Page Container */
+    .page-container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 var(--sp-8) 64px;
+    }
+
+    .page-header {
+      position: relative;
+      margin-top: -36px;
+      margin-bottom: var(--sp-8);
+    }
+
+    .page-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 14px rgba(15, 15, 15, 0.07);
+      display: grid;
+      place-items: center;
+      margin-bottom: var(--sp-5);
+    }
+
+    .page-title {
+      margin: 0 0 var(--sp-3) 0;
+      font-size: clamp(26px, 3vw, 36px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+
+    .page-subtitle {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--ink-muted);
+      max-width: 65ch;
+    }
+
+    /* Notion Page Properties Table */
+    .props-grid {
+      margin: var(--sp-6) 0 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: var(--sp-4) 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: var(--sp-2) var(--sp-6);
+      font-size: 14px;
+    }
+
+    .prop-row {
+      display: grid;
+      grid-template-columns: 128px 1fr;
+      align-items: center;
+      padding: var(--sp-1) 0;
+      gap: var(--sp-3);
+    }
+
+    .prop-key {
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      gap: var(--sp-2);
+      font-weight: 500;
+    }
+
+    .prop-val {
+      color: var(--ink);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--sp-2);
+      align-items: center;
+      min-width: 0;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--sp-1);
+      padding: 3px 9px;
+      border-radius: 4px;
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+    }
+
+    .pill-gray { background: var(--n-gray-bg); color: var(--n-gray-fg); }
+    .pill-green { background: var(--n-green-bg); color: var(--n-green-fg); }
+    .pill-blue { background: var(--n-blue-bg); color: var(--n-blue-fg); }
+    .pill-purple { background: var(--n-purple-bg); color: var(--n-purple-fg); }
+    .pill-amber { background: var(--n-amber-bg); color: var(--n-amber-fg); }
+    .pill-brown { background: var(--n-brown-bg); color: var(--n-brown-fg); }
+
+    /* Notion Callout Block */
+    .callout {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--sp-4);
+      padding: var(--sp-5) var(--sp-6);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: var(--sp-8);
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--ink);
+    }
+
+    .callout-icon-box {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      background: var(--n-amber-bg);
+      color: var(--n-amber-fg);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .callout-copy {
+      max-width: 68ch;
+      margin: 0;
+    }
+
+    .flow-chain {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--sp-2);
+      margin-top: var(--sp-3);
+    }
+
+    .flow-step {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 32px;
+      padding: var(--sp-1) var(--sp-3);
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+
+    .flow-step:hover {
+      background: var(--bg-hover);
+      border-color: var(--ink-muted);
+    }
+
+    .flow-arrow {
+      color: var(--ink-subtle);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* Database Section Header & View Toolbar */
+    .db-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-4);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: var(--sp-3);
+      margin-bottom: var(--sp-6);
+    }
+
+    .db-title-row {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-3);
+    }
+
+    .db-title-row h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.3;
+    }
+
+    .db-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--sp-3);
+    }
+
+    .tab-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px;
+      gap: var(--sp-1);
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      min-height: 32px;
+      padding: var(--sp-1) var(--sp-3);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .tab-btn:hover {
+      background: var(--bg-hover);
+      color: var(--ink);
+    }
+
+    .tab-btn.is-active {
+      background: #ffffff;
+      color: var(--ink);
+      font-weight: 600;
+      border-color: var(--border);
+      box-shadow: 0 1px 2px rgba(15, 15, 15, 0.08);
+    }
+
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-box input {
+      font-family: inherit;
+      font-size: 13.5px;
+      min-height: 36px;
+      padding: 6px var(--sp-3) 6px 34px;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      background: #ffffff;
+      color: var(--ink);
+      width: 248px;
+      transition: border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .search-box input::placeholder {
+      color: var(--ink-subtle);
+    }
+
+    .search-box input:focus {
+      border-color: var(--focus-ring);
+      box-shadow: 0 0 0 2px rgba(35, 131, 226, 0.16);
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 10px;
+      color: var(--ink-subtle);
+      pointer-events: none;
+    }
+
+    /* Notion Gallery Grid */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--sp-5);
+      margin-bottom: var(--sp-10);
+    }
+
+    .gallery-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: box-shadow 0.16s ease, transform 0.16s ease, border-color 0.16s ease;
+    }
+
+    .gallery-card:hover {
+      box-shadow: var(--shadow-hover);
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .gallery-card.is-hidden {
+      display: none;
+    }
+
+    .card-preview {
+      min-height: 120px;
+      border-bottom: 1px solid var(--border);
+      padding: var(--sp-4) var(--sp-5);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--sp-3);
+    }
+
+    .card-preview.theme-green { background: linear-gradient(135deg, #f3f9f5, #eaf4ee); }
+    .card-preview.theme-purple { background: linear-gradient(135deg, #f7f4fb, #eef5fa); }
+    .card-preview.theme-amber { background: linear-gradient(135deg, #fcf8ed, #faf3eb); }
+
+    .preview-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-2);
+    }
+
+    .card-badge-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--border);
+      padding: 2px var(--sp-2);
+      border-radius: 4px;
+    }
+
+    .mini-diagram {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mini-box {
+      height: 24px;
+      padding: 0 var(--sp-2);
+      border-radius: 4px;
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .mini-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--ink);
+    }
+
+    .card-body {
+      padding: var(--sp-5);
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-3);
+      flex: 1;
+    }
+
+    .card-title-link {
+      font-size: 16.5px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--ink);
+      display: flex;
+      align-items: flex-start;
+      gap: var(--sp-2);
+    }
+
+    .card-title-link svg {
+      margin-top: 3px;
+      color: var(--ink-muted);
+    }
+
+    .card-title-link:hover {
+      text-decoration: underline;
+      text-decoration-color: var(--border-strong);
+      text-underline-offset: 3px;
+    }
+
+    .card-desc {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--ink-muted);
+    }
+
+    .card-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .card-highlights {
+      margin: var(--sp-1) 0 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--ink);
+    }
+
+    .card-highlights li + li {
+      margin-top: 6px;
+    }
+
+    .phase-jumps {
+      padding-top: var(--sp-3);
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-2);
+      margin-top: auto;
+    }
+
+    .phase-jumps-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .phase-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .phase-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      font-size: 12.5px;
+      padding: var(--sp-1) var(--sp-2);
+      border-radius: 4px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-weight: 500;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+
+    .phase-link:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
+    }
+
+    .card-cta {
+      margin-top: var(--sp-2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--sp-2);
+      width: 100%;
+      min-height: 40px;
+      padding: var(--sp-2) var(--sp-4);
+      border-radius: 6px;
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: background 0.14s ease;
+    }
+
+    .card-cta:hover {
+      background: #23221e;
+    }
+
+    /* Notion Database Table View */
+    .table-wrap {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow-x: auto;
+      background: #ffffff;
+      margin-bottom: var(--sp-6);
+    }
+
+    table.notion-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      text-align: left;
+    }
+
+    table.notion-table th {
+      background: var(--bg-subtle);
+      color: var(--ink-muted);
+      font-weight: 600;
+      font-size: 12.5px;
+      padding: var(--sp-3) var(--sp-4);
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    table.notion-table th:last-child,
+    table.notion-table td:last-child {
+      border-right: none;
+    }
+
+    table.notion-table td {
+      padding: var(--sp-4);
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      vertical-align: top;
+      line-height: 1.6;
+      color: var(--ink);
+      overflow-wrap: anywhere;
+    }
+
+    table.notion-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.notion-table tbody tr:hover {
+      background: #fafaf9;
+    }
+
+    .doc-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--sp-3);
+    }
+
+    .doc-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--sp-2);
+      min-height: 36px;
+      padding: 6px var(--sp-3);
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+
+    .doc-link-btn:hover {
+      background: var(--bg-hover);
+      border-color: var(--ink-muted);
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      background: var(--n-gray-bg);
+      color: #b42318;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    @media (max-width: 1024px) {
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+      .page-container {
+        padding: 0 var(--sp-6) var(--sp-12);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .notion-topbar {
+        padding: var(--sp-2) var(--sp-4);
+      }
+      .topbar-actions {
+        display: none;
+      }
+      .page-container {
+        padding: 0 var(--sp-4) var(--sp-10);
+      }
+      .callout {
+        padding: var(--sp-4);
+        flex-direction: column;
+      }
+      .search-box input {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="notion-topbar" aria-label="Navigasi Workspace">
+    <div class="breadcrumbs">
+      <a class="crumb-link" href="index.html">
+        <svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" rx="1"/>
+          <rect x="14" y="3" width="7" height="7" rx="1"/>
+          <rect x="3" y="14" width="7" height="7" rx="1"/>
+          <rect x="14" y="14" width="7" height="7" rx="1"/>
+        </svg>
+        <span>e-Farming V2</span>
+      </a>
+      <span class="crumb-sep" aria-hidden="true">/</span>
+      <span style="padding:4px; color:var(--ink-muted);">Schema &amp; Activity Diagrams</span>
+      <span class="crumb-sep" aria-hidden="true">/</span>
+      <span style="color:var(--ink); font-weight:600;">Portal Alur Bisnis Fase 1</span>
+    </div>
+    <div class="topbar-actions">
+      <a class="nav-chip" href="activity-diagram-alur-pendaftaran-petani.html">1. Petani</a>
+      <a class="nav-chip" href="activity-diagram-alur-pendaftaran-lahan.html">2. Lahan &amp; Luar SK</a>
+      <a class="nav-chip" href="activity-diagram-alur-tebu-overbooking.html">3. TS &amp; Overbooking</a>
+      <a class="nav-chip" href="struktur-organisasi-hierarki-sistem.html">4. Struktur Organisasi</a>
+    </div>
+  </nav>
+
+  <div class="notion-cover" aria-hidden="true"></div>
+
+  <main class="page-container">
+    <header class="page-header">
+      <div class="page-icon" aria-hidden="true">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#37352f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="5" rx="1.2" fill="#dbeddb"/>
+          <rect x="14" y="3" width="7" height="5" rx="1.2" fill="#d3e5ef"/>
+          <polygon points="12,11 16,14.5 12,18 8,14.5" fill="#fdecc8"/>
+          <path d="M6.5 8v2.5h5.5V11M17.5 8v6.5H16M12 18v3"/>
+          <circle cx="12" cy="21.5" r="1.4" fill="#37352f" stroke="none"/>
+        </svg>
+      </div>
+      <h1 class="page-title">Portal Activity Diagram — e-Farming V2</h1>
+      <p class="page-subtitle">
+        Kumpulan diagram aktivitas UML interaktif bergaya Notion untuk memetakan alur pendaftaran pihak/petani, pendaftaran lahan beserta penanganan di luar SK Areal, hingga pengelolaan Tebu Sendiri (TS) kebun benih &amp; overbooking 2 arah.
+      </p>
+
+      <div class="props-grid" aria-label="Properti Dokumen">
+        <div class="prop-row">
+          <div class="prop-key">Perusahaan</div>
+          <div class="prop-val"><span class="pill pill-gray">PT Sinergi Gula Nusantara (SGN)</span></div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-key">Cakupan</div>
+          <div class="prop-val">
+            <span class="pill pill-green">3 Diagram UML + 1 Org Chart</span>
+            <span class="pill pill-blue">13 Fase &amp; 7 Tier Organisasi</span>
+            <span class="pill pill-purple">152 Node · 177 Relasi</span>
+          </div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-key">Baseline SRS</div>
+          <div class="prop-val"><span class="pill pill-amber">FR-054 s/d FR-080 · AC-17 s/d AC-36 · MoM 17 Nov 2026</span></div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-key">Fitur Diagram</div>
+          <div class="prop-val"><span class="pill pill-gray">Sticky Swimlane Header</span><span class="pill pill-gray">Popup Detail Node</span><span class="pill pill-gray">Zoom / PDF</span></div>
+        </div>
+      </div>
+    </header>
+
+    <section class="callout" aria-label="Urutan Alur End-to-End">
+      <div class="callout-icon-box" aria-hidden="true">
+        <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/>
+        </svg>
+      </div>
+      <div style="min-width:0; flex:1;">
+        <p class="callout-copy">
+          <strong>Urutan Eksekusi End-to-End Antar-Diagram:</strong>
+          Pemilik lahan wajib beridentitas <code>VERIFIED</code> terlebih dahulu sebelum mengajukan petak pertama, dan petak wajib berstatus <code>SELESAI</code> di PG asal SK Areal sebelum pengajuan alih kelola lintas wilayah atau transaksi hilir/overbooking.
+        </p>
+        <div class="flow-chain">
+          <a class="flow-step" href="struktur-organisasi-hierarki-sistem.html">0. Struktur Organisasi &amp; RBAC</a>
+          <span class="flow-arrow" aria-hidden="true">&rarr;</span>
+          <a class="flow-step" href="activity-diagram-alur-pendaftaran-petani.html">1. Pendaftaran Petani (Identitas VERIFIED)</a>
+          <span class="flow-arrow" aria-hidden="true">&rarr;</span>
+          <a class="flow-step" href="activity-diagram-alur-pendaftaran-lahan.html">2. Pendaftaran Lahan &amp; SK Areal (Dual ID SELESAI)</a>
+          <span class="flow-arrow" aria-hidden="true">&rarr;</span>
+          <a class="flow-step" href="activity-diagram-alur-pendaftaran-lahan.html?phase=P5">2a. Permintaan Areal Luar SK</a>
+          <span class="flow-arrow" aria-hidden="true">/</span>
+          <a class="flow-step" href="activity-diagram-alur-tebu-overbooking.html">3. Tebu Benih TS &amp; Overbooking 2 Arah</a>
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="Galeri Activity Diagram">
+      <div class="db-header">
+        <div class="db-title-row">
+          <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+          </svg>
+          <h2>Katalog Activity Diagram</h2>
+        </div>
+        <div class="db-toolbar">
+          <div class="tab-bar" role="tablist" aria-label="Filter Kategori Diagram">
+            <button type="button" class="tab-btn is-active" data-filter="ALL">Semua (4)</button>
+            <button type="button" class="tab-btn" data-filter="petani">Pihak &amp; Identitas</button>
+            <button type="button" class="tab-btn" data-filter="lahan">Lahan &amp; Luar SK</button>
+            <button type="button" class="tab-btn" data-filter="overbooking">TS &amp; Overbooking</button>
+            <button type="button" class="tab-btn" data-filter="organisasi">Organisasi &amp; RBAC</button>
+          </div>
+          <div class="search-box">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input type="search" id="diagram-search" placeholder="Cari aktor, kode FR, atau tahap..." aria-label="Cari diagram" />
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-grid" id="gallery-grid">
+        <!-- Card 1: Pendaftaran Petani -->
+        <article class="gallery-card" data-cat="petani" data-search="petani pihak koperasi perusahaan nik kk npwp first_verified_pg_id change_nik_kk pedagang menunggu_petak cs tanaman asman fr-054 fr-058">
+          <a href="activity-diagram-alur-pendaftaran-petani.html" class="card-preview theme-green" tabindex="-1">
+            <div class="preview-top">
+              <span class="card-badge-num">01 · PIHAK &amp; IDENTITAS</span>
+              <span class="pill pill-green">4 Fase · 5 Swimlane</span>
+            </div>
+            <div class="mini-diagram">
+              <span class="mini-dot"></span>
+              <span class="flow-arrow">&rarr;</span>
+              <span class="mini-box">Cek NIK Nasional</span>
+              <span class="flow-arrow">&rarr;</span>
+              <span class="mini-box" style="background:#fdecc8; border-color:#e5c887;">Verifikasi Asman</span>
+              <span class="flow-arrow">&rarr;</span>
+              <span class="mini-box" style="background:#d3e5ef; border-color:#bad3e6;">Peran Independen</span>
+            </div>
+          </a>
+          <div class="card-body">
+            <a href="activity-diagram-alur-pendaftaran-petani.html" class="card-title-link">
+              <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+              </svg>
+              <span>Alur Pendaftaran Petani &amp; Perubahan Identitas</span>
+            </a>
+            <p class="card-desc">
+              Registrasi <em>staff-assisted</em> oleh CS Tanaman, pencegahan duplikasi NIK/NPWP nasional, verifikasi PG Asman, pemisahan peran Pedagang vs Petani, serta revisi <code>CHANGE_NIK_KK</code> oleh Asman PG Verifikasi I.
+            </p>
+            <div class="card-metrics">
+              <span class="pill pill-gray">34 Langkah</span>
+              <span class="pill pill-gray">40 Transisi</span>
+              <span class="pill pill-blue">FR-054..058</span>
+              <span class="pill pill-amber">AC-17..21</span>
+            </div>
+            <ul class="card-highlights">
+              <li>3 jalur terkunci: Individu, Perusahaan, Koperasi + opsi <code>Off-taker</code></li>
+              <li><code>PEDAGANG</code> langsung <code>SELESAI</code>; <code>PETANI</code> &rarr; <code>MENUNGGU_PETAK</code></li>
+              <li>Ubah NIK/KK pasca-<code>VERIFIED</code> eksklusif <code>first_verified_pg_id</code></li>
+            </ul>
+            <div class="phase-jumps">
+              <div class="phase-jumps-label">Lompat Langsung ke Fase</div>
+              <div class="phase-links">
+                <a class="phase-link" href="activity-diagram-alur-pendaftaran-petani.html?phase=P1">1. Cek Nasional</a>
+                <a class="phase-link" href="activity-diagram-alur-pendaftaran-petani.html?phase=P2">2. Verifikasi Asman</a>
+                <a class="phase-link" href="activity-diagram-alur-pendaftaran-petani.html?phase=P3">3. Peran Bisnis</a>
+                <a class="phase-link" href="activity-diagram-alur-pendaftaran-petani.html?phase=P4">4. Ubah NIK/KK</a>
+              </div>
+              <a class="card-cta" href="activity-diagram-alur-pendaftaran-petani.html">Buka Diagram Petani &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2: Pendaftaran Lahan & Luar SK Areal -->
+        <article class="gallery-card" data-cat="lahan" data-search="lahan petak sk areal luar sk permintaan areal lintas pg cluster head majority rule overlap 0 m2 satelit 30% operator gps mapper asmud asman manajer tanaman id polygon id petak fr-059 fr-073">
+          <a href="activity-diagram-alur-pendaftaran-lahan.html" class="card-preview theme-purple" tabindex="-1">
+            <div class="preview-top">
+              <span class="card-badge-num">02 · LAHAN &amp; SK AREAL</span>
+              <span class="pill pill-purple">5 Fase · 8 Swimlane</span>
+            </div>
+            <div class="mini-diagram">
+              <span class="mini-dot"></span>
+              <span class="flow-arrow">&rarr;</span>
+              <span class="mini-box" style="background:#e8deee; border-color:#d5c1e3;">Cek SK / Alih PG</span>
+              <span class="flow-arrow">&rarr;</span>
+              <span class="mini-box">Mapper + Satelit</span>
+              <span class="flow-arrow">&rarr;</span>
+              <span class="mini-box" style="background:#dbeddb; border-color:#bad8c2;">Permintaan Areal</span>
+            </div>
+          </a>
+          <div class="card-body">
+            <a href="activity-diagram-alur-pendaftaran-lahan.html" class="card-title-link">
+              <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/>
+                <line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/>
+              </svg>
+              <span>Alur Pendaftaran Lahan &amp; Penanganan Di Luar SK Areal</span>
+            </a>
+            <p class="card-desc">
+              Alur spasial penuh mulai dari lookup SK Areal (<em>majority rule</em>), survei GPX &amp; foto GPS, evaluasi Mapper (0 m² overlap &amp; satelit 30%), Dual ID, kontrak 1 tahap Asman, hingga rantai persetujuan Permintaan Areal lintas PG/Cluster.
+            </p>
+            <div class="card-metrics">
+              <span class="pill pill-gray">43 Langkah</span>
+              <span class="pill pill-gray">56 Transisi</span>
+              <span class="pill pill-blue">FR-059..073</span>
+              <span class="pill pill-amber">AC-22..36</span>
+            </div>
+            <ul class="card-highlights">
+              <li><strong>Luar SK Pencatat</strong> otomatis dialihkan prosesnya ke PG SK asal</li>
+              <li><strong>SK Missing/Conflict/Tie</strong> ditahan di gerbang Evaluasi Mapper</li>
+              <li><strong>Permintaan Areal</strong> (pasca-<code>SELESAI</code>) hingga CH Pemilik &amp; CH Pemohon</li>
+            </ul>
+            <div class="phase-jumps">
+              <div class="phase-jumps-label">Lompat Langsung ke Fase</div>
+              <div class="phase-links">
+                <a class="phase-link" href="activity-diagram-alur-pendaftaran-lahan.html?phase=P1">1. Cek SK Areal</a>
+                <a class="phase-link" href="activity-diagram-alur-pendaftaran-lahan.html?phase=P2">2. Survei GPX</a>
+                <a class="phase-link" href="activity-diagram-alur-pendaftaran-lahan.html?phase=P3">3. Mapper &amp; Hold SK</a>
+                <a class="phase-link" href="activity-diagram-alur-pendaftaran-lahan.html?phase=P4">4. Dual ID &amp; Kontrak</a>
+                <a class="phase-link" href="activity-diagram-alur-pendaftaran-lahan.html?phase=P5">5. Permintaan Areal</a>
+              </div>
+              <a class="card-cta" href="activity-diagram-alur-pendaftaran-lahan.html">Buka Diagram Lahan &amp; Luar SK &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3: Tebu Benih TS & Overbooking 2 Arah -->
+        <article class="gallery-card" data-cat="overbooking" data-search="tebu benih ts overbooking ovb bagal budchip bacip operator tanaman operator gps mapper asmud asman manager tanaman manager qc luas kebun benih kb ts-bb prodis spta tebang taksasi protas">
+          <a href="activity-diagram-alur-tebu-overbooking.html" class="card-preview theme-amber" tabindex="-1">
+            <div class="preview-top">
+              <span class="card-badge-num">03 · TS BENIH &amp; OVB</span>
+              <span class="pill pill-amber">4 Fase · 8 Swimlane</span>
+            </div>
+            <div class="mini-diagram">
+              <span class="mini-dot"></span>
+              <span class="flow-arrow">&rarr;</span>
+              <span class="mini-box">TS + Validasi Asmud</span>
+              <span class="flow-arrow">&rarr;</span>
+              <span class="mini-box" style="background:#fdecc8; border-color:#e5c887;">Mgr Tan &rarr; Mgr QC</span>
+              <span class="flow-arrow">&rarr;</span>
+              <span class="mini-box" style="background:#eee0da; border-color:#dcc1b4;">OVB 2 Arah</span>
+            </div>
+          </a>
+          <div class="card-body">
+            <a href="activity-diagram-alur-tebu-overbooking.html" class="card-title-link">
+              <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22v-7"/><path d="M9 12c-3 0-5-2.5-5-6 3.5 0 6 2 6 6"/><path d="M15 9c3 0 5-2 5-5-3.5 0-6 2-6 5"/><line x1="8" y1="22" x2="16" y2="22"/>
+              </svg>
+              <span>Alur Pendaftaran TS &amp; Overbooking 2 Arah (Benih &harr; Giling)</span>
+            </a>
+            <p class="card-desc">
+              Registrasi eksklusif kategori TS (<code>Bagal/Budchip</code>) oleh Operator Tanaman, digitasi GPS, cek Mapper, validasi atribut Asmud, pengakuan Ketersediaan Luas Kebun Benih (Ha), serta Overbooking penuh/sebagian + konsolidasi SPTA PRODIS.
+            </p>
+            <div class="card-metrics">
+              <span class="pill pill-gray">53 Langkah</span>
+              <span class="pill pill-gray">59 Transisi</span>
+              <span class="pill pill-brown">KB &harr; TS-BB</span>
+              <span class="pill pill-amber">MoM 17 Nov 2026</span>
+            </div>
+            <ul class="card-highlights">
+              <li>Ketersediaan <strong>Luas Kebun Benih (Ha)</strong> per ID Petak &amp; Kategori <code>KB</code> (tanpa <code>LOT</code>)</li>
+              <li>Overbooking Sebagian menerbitkan 1 ID Petak baru &amp; koreksi poligon Mapper</li>
+              <li>Review Asman (Asmud info saja) &rarr; <code>Manager Tanaman</code> &rarr; <code>Manager QC</code></li>
+            </ul>
+            <div class="phase-jumps">
+              <div class="phase-jumps-label">Lompat Langsung ke Fase</div>
+              <div class="phase-links">
+                <a class="phase-link" href="activity-diagram-alur-tebu-overbooking.html?phase=P1">1. Daftar TS &amp; GPS</a>
+                <a class="phase-link" href="activity-diagram-alur-tebu-overbooking.html?phase=P2">2. Validasi Asmud &amp; Kontrak</a>
+                <a class="phase-link" href="activity-diagram-alur-tebu-overbooking.html?phase=P3">3. Luas Kebun Benih</a>
+                <a class="phase-link" href="activity-diagram-alur-tebu-overbooking.html?phase=P4">4. Overbooking 2 Arah</a>
+              </div>
+              <a class="card-cta" href="activity-diagram-alur-tebu-overbooking.html">Buka Diagram TS &amp; Overbooking &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 4: Struktur Organisasi Berdasarkan Hierarki Sistem -->
+        <article class="gallery-card" data-cat="organisasi" data-search="struktur organisasi hierarki sistem rbac units pegawai supervisor_id regional head rh cluster head ch qa-ch manager qc manager tanaman gm pg asman asmud mapper operator gps operator tanaman cs tanaman juru tulis mkso kso sk direksi">
+          <a href="struktur-organisasi-hierarki-sistem.html" class="card-preview theme-purple" tabindex="-1" style="background: linear-gradient(135deg, #eef5fa, #f6f3fa);">
+            <div class="preview-top">
+              <span class="card-badge-num">04 · ORGANISASI &amp; RBAC</span>
+              <span class="pill pill-blue">7 Tier · 22 Peran Organisasi</span>
+            </div>
+            <div class="mini-diagram">
+              <span class="mini-box" style="background:#d3e5ef; border-color:#bad3e6;">HO &amp; RH</span>
+              <span class="flow-arrow">&rarr;</span>
+              <span class="mini-box" style="background:#fdecc8; border-color:#e5c887;">Cluster (CH)</span>
+              <span class="flow-arrow">&rarr;</span>
+              <span class="mini-box" style="background:#dbeddb; border-color:#bad8c2;">PG · Asman</span>
+              <span class="flow-arrow">&rarr;</span>
+              <span class="mini-box">Asmud · Tim Teknis</span>
+            </div>
+          </a>
+          <div class="card-body">
+            <a href="struktur-organisasi-hierarki-sistem.html" class="card-title-link">
+              <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="2" width="6" height="4" rx="1"/>
+                <rect x="2" y="10" width="6" height="4" rx="1"/>
+                <rect x="9" y="10" width="6" height="4" rx="1"/>
+                <rect x="16" y="10" width="6" height="4" rx="1"/>
+                <path d="M12 6v4M5 10V8h14v2"/>
+              </svg>
+              <span>Struktur Organisasi Berdasarkan Hierarki Sistem</span>
+            </a>
+            <p class="card-desc">
+              Peta organisasi interaktif dari <strong>Kantor Pusat (HO)</strong> &rarr; <strong>Regional</strong> &rarr; <strong>8 Cluster</strong> &rarr; <strong>36 PG / 15 Kebun</strong> &rarr; <strong>Asman &amp; Asmud (<code>supervisor_id</code>)</strong> &rarr; <strong>Pelaksana &amp; Mitra</strong> selaras SK Direksi 16 Juli 2026 &amp; RBAC V2.
+            </p>
+            <div class="card-metrics">
+              <span class="pill pill-gray">22 Peran Org</span>
+              <span class="pill pill-gray">22 Relasi Pohon</span>
+              <span class="pill pill-blue">units · pegawai</span>
+              <span class="pill pill-amber">SK Direksi 2026</span>
+            </div>
+            <ul class="card-highlights">
+              <li>Bagan pohon top-down ringkas (<code>T0 HO &rarr; T6 Mitra</code>)</li>
+              <li>Detail kewenangan RBAC &amp; larangan tampil di modal saat card diklik</li>
+              <li>Tersedia modal direktori <strong>8 Cluster, 36 PG &amp; 15 Kebun</strong></li>
+            </ul>
+            <div class="phase-jumps">
+              <div class="phase-jumps-label">Lompat Langsung ke Tier</div>
+              <div class="phase-links">
+                <a class="phase-link" href="struktur-organisasi-hierarki-sistem.html?phase=T0">T0. Pusat / HO</a>
+                <a class="phase-link" href="struktur-organisasi-hierarki-sistem.html?phase=T2">T2. Cluster (8)</a>
+                <a class="phase-link" href="struktur-organisasi-hierarki-sistem.html?phase=T3">T3. Pimpinan PG</a>
+                <a class="phase-link" href="struktur-organisasi-hierarki-sistem.html?phase=T4">T4. Asman &amp; QC</a>
+                <a class="phase-link" href="struktur-organisasi-hierarki-sistem.html?phase=T5">T5. Pelaksana &amp; Asmud</a>
+              </div>
+              <a class="card-cta" href="struktur-organisasi-hierarki-sistem.html">Buka Diagram Struktur Organisasi &rarr;</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section aria-label="Matriks Ringkasan Modul">
+      <div class="db-header" style="margin-bottom:16px;">
+        <div class="db-title-row">
+          <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/>
+          </svg>
+          <h2>Matriks Ringkasan Lintas Diagram</h2>
+        </div>
+        <span style="font-size:13px; color:var(--ink-muted);">Basis Spesifikasi Teknis Fase 1</span>
+      </div>
+
+      <div class="table-wrap">
+        <table class="notion-table">
+          <thead>
+            <tr>
+              <th>Diagram</th>
+              <th>Aktor Utama / Swimlane</th>
+              <th>Gerbang Kritis &amp; Pengecualian</th>
+              <th>Output / Status Kunci</th>
+              <th>Dokumen Acuan</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Pendaftaran Petani</strong></td>
+              <td>Calon Petani (Offline), CS Tanaman, Sistem, Asman PG, Asman PG Verifikasi I</td>
+              <td>Cek duplikat NIK/NPWP nasional; pengembalian di ID sama; perubahan NIK/KK hanya oleh <code>first_verified_pg_id</code></td>
+              <td>Identitas <code>VERIFIED</code>, <code>PEDAGANG = SELESAI</code>, <code>PETANI = MENUNGGU_PETAK &rarr; SELESAI</code></td>
+              <td><a href="../docs/fase-1/development/DESIGN/Alur-Pendaftaran-Petani.md" class="pill pill-gray">Alur-Pendaftaran-Petani.md</a></td>
+            </tr>
+            <tr>
+              <td><strong>2. Pendaftaran Lahan &amp; Luar SK Areal</strong></td>
+              <td>CS Tanaman, CS/Asman QC &amp; Op. GPS, Asmud, Sistem, Mapper, Asman, Mgr. Tanaman, CH &amp; Admin SK</td>
+              <td>Overlap <code>0 m²</code> + edit Web GIS; <strong>Luar SK Pencatat</strong> dialihkan ke PG SK; <code>MISSING/CONFLICT/TIE</code> ditahan Mapper; Satelit <code>&gt;30%</code> (Mgr. Tan); Rantai Permintaan Areal 1 Cluster / Lintas CH</td>
+              <td><code>ID Polygon</code> + <code>ID Petak</code> (<code>SELESAI</code>), API PRODIS/SAP, Pengalihan <code>PG Tujuan Giling</code> (1 Thn)</td>
+              <td><a href="../docs/fase-1/development/DESIGN/Alur-Pendaftaran-Lahan.md" class="pill pill-gray">Alur-Pendaftaran-Lahan.md</a></td>
+            </tr>
+            <tr>
+              <td><strong>3. Tebu Benih TS &amp; Overbooking 2 Arah</strong></td>
+              <td>Operator Tanaman, Operator GPS, Mapper, Sistem, Asman Tanaman, Asmud, Manager Tanaman, Manager QC</td>
+              <td>Validasi Atribut Asmud (<code>2.1</code>); Konsolidasi <code>SPTA</code>/tebang PRODIS untuk <code>Giling &rarr; Benih</code>; Approval <code>Mgr Tanaman &rarr; Mgr QC</code> + TTD basah Asman</td>
+              <td>Ketersediaan <code>Luas Kebun Benih (Ha)</code> per ID Petak <code>KB</code>, Petak Baru <code>TS-BB</code> / <code>KB</code>, Poligon Pecahan</td>
+              <td><a href="../docs/fase-1/development/DESIGN/Alur-Tebu-Benih-dan-Overbooking.md" class="pill pill-gray">Alur-Tebu-Benih-dan-Overbooking.md</a></td>
+            </tr>
+            <tr>
+              <td><strong>4. Struktur Organisasi &amp; Hierarki Sistem</strong></td>
+              <td>HO (Admin/Tanaman/QA), RH, Cluster (CH, QA-CH, Supply BBT), Unit PG (GM, Mgr Tan, Mgr QA, Mgr QC), Asman &amp; Asmud, CS/Opt/Mapper/GPS/QC Staff, Mitra Eksternal</td>
+              <td>Separation of Duties (<code>Manager QC &ne; QA-CH</code>, no self-approval); pengesahan 1 tahap Asman; <code>supervisor_id</code> Asmud &rarr; Asman PG sama; Rantai CH Permintaan Areal</td>
+              <td>Tree <code>units</code> anti-cycle (8 Cluster · 36 PG · 15 Kebun), Assignment Keycloak SSO &amp; Direktori Unit SK Direksi 16 Juli 2026</td>
+              <td><a href="../docs/fase-1/support/RBAC-Fase-1.md" class="pill pill-gray">RBAC-Fase-1.md</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="doc-links" aria-label="Dokumen Acuan Terkait">
+        <a class="doc-link-btn" href="../docs/fase-1/development/FSD-e-Farming-Fase-1.md">
+          <svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span>FSD e-Farming Fase 1</span>
+        </a>
+        <a class="doc-link-btn" href="../docs/fase-1/development/SRS-e-Farming-Fase-1.md">
+          <svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          <span>SRS Fase 1 (FR-054..080)</span>
+        </a>
+        <a class="doc-link-btn" href="../docs/fase-1/support/Keputusan-Baseline-Pendaftaran-Petani-dan-Lahan.md">
+          <svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span>Keputusan Baseline (I1–I7)</span>
+        </a>
+        <a class="doc-link-btn" href="../docs/fase-1/development/moduls/sk_areal/sk_areal_db.md">
+          <svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+          <span>Spesifikasi DB SK Areal</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const filterBtns = document.querySelectorAll('[data-filter]');
+      const searchInput = document.getElementById('diagram-search');
+      const cards = document.querySelectorAll('.gallery-card');
+      let currentCat = 'ALL';
+
+      function applyFilter() {
+        const q = (searchInput.value || '').trim().toLowerCase();
+        cards.forEach((card) => {
+          const catMatch = currentCat === 'ALL' || card.dataset.cat === currentCat;
+          const hay = (card.dataset.search + ' ' + card.textContent).toLowerCase();
+          const textMatch = !q || hay.includes(q);
+          card.classList.toggle('is-hidden', !(catMatch && textMatch));
+        });
+      }
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentCat = btn.dataset.filter;
+          filterBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+          applyFilter();
+        });
+      });
+
+      searchInput.addEventListener('input', applyFilter);
+    })();
+  </script>
+</body>
+</html>
